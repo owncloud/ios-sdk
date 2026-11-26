@@ -29,7 +29,7 @@
 
 @implementation OCBackgroundTask
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)backgroundTaskWithName:(nullable NSString *)name expirationHandler:(OCBackgroundTaskExpirationHandler)expirationHandler
 {
 	return ([[self alloc] initWithName:name expirationHandler:expirationHandler]);
@@ -46,7 +46,7 @@
 	return(self);
 }
 
-#pragma mark - Start and end
+// MARK: - Start and end
 - (instancetype)start
 {
 	if ([OCBackgroundManager.sharedBackgroundManager startTask:self])

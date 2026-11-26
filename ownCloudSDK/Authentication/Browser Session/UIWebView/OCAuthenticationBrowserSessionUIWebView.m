@@ -126,7 +126,7 @@
 	return (NO);
 }
 
-#pragma mark - Navigation
+// MARK: - Navigation
 - (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context
 {
 	if (context == (__bridge void *)self)
@@ -151,7 +151,7 @@
 	}];
 }
 
-#pragma mark - Web view delegate
+// MARK: - Web view delegate
 - (BOOL)webView:(UIWebView *)webView shouldStartLoadWithRequest:(NSURLRequest *)request navigationType:(UIWebViewNavigationType)navigationType
 {
 	if ([request.URL.scheme isEqual:self.scheme])

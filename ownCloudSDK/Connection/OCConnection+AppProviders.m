@@ -33,7 +33,7 @@
 
 @implementation OCConnection (AppProviders)
 
-#pragma mark - App List
+// MARK: - App List
 - (nullable NSProgress *)retrieveAppProviderListWithCompletionHandler:(void(^)(NSError * _Nullable error, OCAppProvider * _Nullable appProvider))completionHandler
 {
 	OCAppProvider *appProvider;
@@ -93,7 +93,7 @@
 	return (progress);
 }
 
-#pragma mark - Create App Document
+// MARK: - Create App Document
 - (nullable NSProgress *)createAppFileOfType:(OCAppProviderFileType *)appType in:(OCItem *)parentDirectoryItem withName:(NSString *)fileName completionHandler:(nonnull void (^)(NSError * _Nullable, OCFileID _Nullable, OCItem * _Nullable))completionHandler
 {
 	NSProgress *progress = nil;
@@ -147,7 +147,7 @@
 	return (progress);
 }
 
-#pragma mark - Open
+// MARK: - Open
 - (nullable NSProgress *)openInApp:(OCItem *)item withApp:(nullable OCAppProviderApp *)app viewMode:(nullable OCAppProviderViewMode)viewMode completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable appURL, OCHTTPMethod _Nullable httpMethod, OCHTTPHeaderFields _Nullable headerFields, OCHTTPRequestParameters _Nullable parameters, NSMutableURLRequest * _Nullable urlRequest))completionHandler
 {
 	NSProgress *progress = nil;
@@ -348,7 +348,7 @@
 	return (progress);
 }
 
-#pragma mark - Open in Web
+// MARK: - Open in Web
 - (nullable NSProgress *)openInWeb:(OCItem *)item withApp:(nullable OCAppProviderApp *)app completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable webURL))completionHandler
 {
 	NSProgress *progress = nil;

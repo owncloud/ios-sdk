@@ -34,7 +34,7 @@
 	return(nil);
 }
 
-#pragma mark - Instantiation from extension
+// MARK: - Instantiation from extension
 + (OCServerLocatorIdentifier)useServerLocatorIdentifier
 {
 	return ([self classSettingForOCClassSettingsKey:OCClassSettingsKeyServerLocatorUse]);
@@ -68,7 +68,7 @@
 	return (serverLocator);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierServerLocator);

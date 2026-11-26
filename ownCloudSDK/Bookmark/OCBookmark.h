@@ -77,29 +77,29 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong,nonatomic) NSMutableDictionary<OCBookmarkUserInfoKey, id<NSObject,NSSecureCoding>> *userInfo; //!< Dictionary for storing app-specific / custom properties alongside the bookmark
 
-#pragma mark - Creation
+// MARK: - Creation
 + (instancetype)bookmarkForURL:(NSURL *)url; //!< Creates a bookmark for the ownCloud server with the specified URL.
 
-#pragma mark - Persist / Restore
+// MARK: - Persist / Restore
 + (instancetype)bookmarkFromBookmarkData:(NSData *)bookmarkData; //!< Creates a bookmark from BookmarkData.
 - (nullable NSData *)bookmarkData; //!< Returns the BookmarkData for the bookmark, suitable for saving to disk.
 
-#pragma mark - Data replacement
+// MARK: - Data replacement
 - (void)setValuesFrom:(OCBookmark *)sourceBookmark; //!< Replaces all values in the receiving bookmark with those in the source bookmark.
 - (void)setLastUserName:(nullable NSString *)userName; //!< Replaces the internally stored fallback user name returned by .userName for when no authentication data is available.
 
-#pragma mark - Capabilities
+// MARK: - Capabilities
 @property(strong,nullable,nonatomic) NSSet<OCBookmarkCapability> *capabilities;
 - (void)addCapability:(OCBookmarkCapability)capability;
 - (void)removeCapability:(OCBookmarkCapability)capability;
 - (BOOL)hasCapability:(OCBookmarkCapability)capability;
 
-#pragma mark - Metadata storage
+// MARK: - Metadata storage
 @property(strong,nullable) NSURL *metaDataStorageURL; //!< URL to store bookmark data in (f.ex. certificates, avatar images, ..)
 
 - (nullable NSError *)storeMetadata;
 
-#pragma mark - Certificate approval
+// MARK: - Certificate approval
 - (NSNotificationName)certificateUserApprovalUpdateNotificationName; //!< Notification that gets sent if the bookmark's certificate user-approved status changed
 - (void)postCertificateUserApprovalUpdateNotification; //!< Posts a .certificateUserApprovalUpdateNotificationName notification
 

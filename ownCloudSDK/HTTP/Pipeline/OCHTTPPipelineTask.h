@@ -68,7 +68,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(assign) BOOL finished; 				//!< The task has been finished
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithRequest:(OCHTTPRequest *)request pipeline:(OCHTTPPipeline *)pipeline partition:(OCHTTPPipelinePartitionID)partitionID;
 - (instancetype)initWithRowDictionary:(NSDictionary<NSString*, id<NSObject>> *)rowDictionary;
 

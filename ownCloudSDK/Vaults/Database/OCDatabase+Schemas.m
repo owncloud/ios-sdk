@@ -33,7 +33,7 @@
 
 @implementation OCDatabase (Schemas)
 
-#pragma mark - Schemas
+// MARK: - Schemas
 - (void)addSchemas
 {
 	[self addOrUpdateCountersSchema];

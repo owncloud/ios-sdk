@@ -69,7 +69,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	}
 }
 
-#pragma mark - Item List Tasks
+// MARK: - Item List Tasks
 - (void)scheduleItemListTaskForLocation:(OCLocation *)location forDirectoryUpdateJob:(nullable OCCoreDirectoryUpdateJob *)directoryUpdateJob withMeasurement:(nullable OCMeasurement *)measurement
 {
 	BOOL putInQueue = YES;
@@ -1274,7 +1274,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	[_itemListTasksRequestQueue async:requestJob];
 }
 
-#pragma mark - Check for updates
+// MARK: - Check for updates
 - (void)startCheckingForUpdates
 {
 	[self queueBlock:^{
@@ -1639,7 +1639,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	return (_effectivePollForChangesInterval);
 }
 
-#pragma mark - Update Scan finish
+// MARK: - Update Scan finish
 - (void)_finishedUpdateScanWithError:(nullable NSError *)error foundChanges:(BOOL)foundChanges
 {
 	NSArray<OCCoreItemListFetchUpdatesCompletionHandler> *completionHandlers = nil;
@@ -1673,7 +1673,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	}
 }
 
-#pragma mark - Update Scans
+// MARK: - Update Scans
 - (void)scheduleUpdateScanForLocation:(OCLocation *)location waitForNextQueueCycle:(BOOL)waitForNextQueueCycle
 {
 	OCCoreDirectoryUpdateJob *updateJob;
@@ -1854,7 +1854,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	}
 }
 
-#pragma mark - Periodic scan coordination
+// MARK: - Periodic scan coordination
 /*
 	CONCEPT : Strategy to avoid parallel scans from several processes
 

@@ -45,10 +45,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property(assign) NSUInteger countLimit;	//!< Impose limit on the maximum number of key-value pairs. If the limit is exceeded, least recently used key-value pairs are removed first. A value of OCCacheLimitNone (default) means no limit.
 @property(assign) NSUInteger totalCostLimit;	//!< Impose limit on the maximum cost of key-value pairs. If the limit is exceeded, least recently used key-value pairs are removed first. A value of OCCacheLimitNone (default) means no limit.
 
-#pragma mark - Retrieval
+// MARK: - Retrieval
 - (nullable V)objectForKey:(K)key;
 
-#pragma mark - Modification
+// MARK: - Modification
 - (void)setObject:(V)obj forKey:(K)key;
 
 - (void)setObject:(V)obj forKey:(K)key cost:(NSUInteger)cost;
@@ -56,7 +56,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)removeObjectForKey:(K)key;
 
-#pragma mark - Cache Cleaning
+// MARK: - Cache Cleaning
 - (void)clearCache; //!< Removes all contents from the cache
 
 @end

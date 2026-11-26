@@ -48,7 +48,7 @@
 	return (self);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

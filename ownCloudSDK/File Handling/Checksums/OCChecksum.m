@@ -82,7 +82,7 @@
 	return (_headerString);
 }
 
-#pragma mark - Computation
+// MARK: - Computation
 + (void)computeForFile:(NSURL *)fileURL checksumAlgorithm:(OCChecksumAlgorithmIdentifier)algorithmIdentifier completionHandler:(OCChecksumComputationCompletionHandler)completionHandler
 {
 	OCChecksumAlgorithm *algorithm;
@@ -115,7 +115,7 @@
 	}
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (self.algorithmIdentifier.hash ^ self.checksum.hash);
@@ -143,7 +143,7 @@
 	return (NO);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -166,7 +166,7 @@
 	[coder encodeObject:_checksum forKey:@"checksum"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, algorithmIdentifier: %@, checksum: %@>", NSStringFromClass(self.class), self, _algorithmIdentifier, _checksum]);

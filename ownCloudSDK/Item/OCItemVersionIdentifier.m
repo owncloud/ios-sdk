@@ -27,7 +27,7 @@
 
 @implementation OCItemVersionIdentifier
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithFileID:(OCFileID)fileID eTag:(OCFileETag)eTag
 {
 	if ((self = [super init]) != nil)
@@ -39,7 +39,7 @@
 	return(self);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -62,7 +62,7 @@
 	return (self);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_fileID.hash ^ _eTag.hash);
@@ -80,13 +80,13 @@
 	return (NO);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (nonnull id)copyWithZone:(nullable NSZone *)zone
 {
 	return (self);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, fileID: %@, eTag: %@>", NSStringFromClass(self.class), self, _fileID, _eTag]);

@@ -31,7 +31,7 @@
 
 @implementation OCItemPolicy (OCDataItem)
 
-#pragma mark - OCDataItem & OCDataItemVersioning
+// MARK: - OCDataItem & OCDataItemVersioning
 - (OCDataItemType)dataItemType
 {
 	return (OCDataItemTypeItemPolicy);
@@ -47,7 +47,7 @@
 	return ([NSString stringWithFormat:@"%@", self.location.string]);
 }
 
-#pragma mark - OCDataConverter for OCDrives
+// MARK: - OCDataConverter for OCDrives
 + (void)load
 {
 	OCDataConverter *itemPolicyToPresentableConverter;

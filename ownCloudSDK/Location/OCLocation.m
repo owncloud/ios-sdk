@@ -85,7 +85,7 @@
 	_driveID = driveID;
 }
 
-#pragma mark - Tools
+// MARK: - Tools
 - (OCLocation *)parentLocation
 {
 	if (_parentLocation == nil)
@@ -199,7 +199,7 @@
 	return (NO);
 }
 
-#pragma mark - String composition / decomposition
+// MARK: - String composition / decomposition
 - (OCLocationString)string
 {
 	// Format: BOOKMARKUUID;DRIVEID:PATH
@@ -238,7 +238,7 @@
 	return (nil);
 }
 
-#pragma mark - En-/Decoding to opaque data
+// MARK: - En-/Decoding to opaque data
 - (OCLocationData)data
 {
 	NSError *error = nil;
@@ -265,7 +265,7 @@
 	return (location);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -292,7 +292,7 @@
 	[coder encodeObject:_fileID forKey:@"fileID"];
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCLocation *location = [OCLocation new];
@@ -305,7 +305,7 @@
 	return (location);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p%@%@>", NSStringFromClass(self.class), self,
@@ -314,7 +314,7 @@
 	]);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_driveID.hash ^ _path.hash ^ _fileID.hash);
@@ -349,7 +349,7 @@
 	return (NO);
 }
 
-#pragma mark - OCDataItem
+// MARK: - OCDataItem
 - (OCDataItemType)dataItemType
 {
 	return (OCDataItemTypeLocation);
@@ -360,14 +360,14 @@
 	return (self.string);
 }
 
-#pragma mark - OCDataItemVersioning
+// MARK: - OCDataItemVersioning
 - (OCDataItemVersion)dataItemVersion
 {
 	// Version remains the same as the reference changes when the content changes
 	return (@(0));
 }
 
-#pragma mark - OCDataConverter for OCLocation
+// MARK: - OCDataConverter for OCLocation
 + (void)load
 {
 	OCDataConverter *locationToPresentableConverter;

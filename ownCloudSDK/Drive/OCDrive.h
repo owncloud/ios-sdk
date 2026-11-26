@@ -82,18 +82,18 @@ typedef NS_ENUM(NSInteger, OCDriveDetachedState)
 
 @property(strong,nonatomic,nullable,readonly) NSArray<GAPermission *> *permissions;
 
-#pragma mark - Detached management
+// MARK: - Detached management
 @property(readonly,nonatomic) BOOL isDetached;
 @property(assign) OCDriveDetachedState detachedState;
 @property(strong,nullable) NSDate *detachedSinceDate;
 
-#pragma mark - Instantiation
+// MARK: - Instantiation
 + (instancetype)driveFromGADrive:(GADrive *)drive; //!< oCIS drive, initialized from a GADrive instance
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (BOOL)isSubstantiallyDifferentFrom:(OCDrive *)drive;
 
-#pragma mark - API Switches
+// MARK: - API Switches
 @property(assign,nonatomic) BOOL isOnKiteworksServer; //!< Returns YES if the drive is on a Kiteworks server.
 
 @end

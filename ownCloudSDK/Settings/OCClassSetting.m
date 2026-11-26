@@ -37,7 +37,7 @@
 
 @implementation OCClassSetting
 
-#pragma mark - Initializers
+// MARK: - Initializers
 + (instancetype)settingForClass:(Class<OCClassSettingsSupport>)settingsClass key:(OCClassSettingsKey)key
 {
 	static dispatch_once_t onceToken;
@@ -89,7 +89,7 @@
 	[NSNotificationCenter.defaultCenter removeObserver:self name:OCClassSettingsChangedNotification object:nil];
 }
 
-#pragma mark - Observation
+// MARK: - Observation
 - (void)addObserver:(OCClassSettingObserver)observer withOwner:(id)owner
 {
 	NSMutableArray<OCClassSettingObserver> *observers = nil;
@@ -182,7 +182,7 @@
 	}
 }
 
-#pragma mark - Convenience accessors
+// MARK: - Convenience accessors
 - (BOOL)isUserConfigurable
 {
 	return ([[OCClassSettingsUserPreferences sharedUserPreferences] userAllowedToSetKey:_settingsKey ofClass:_settingsClass]);

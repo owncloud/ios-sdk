@@ -34,7 +34,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return(OCSyncActionIdentifierCreateFolder);
 }
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithParentItem:(OCItem *)parentItem folderName:(NSString *)folderName placeholderCompletionHandler:(nullable OCCorePlaceholderCompletionHandler)placeholderCompletionHandler
 {
 	if ((self = [super initWithItem:parentItem]) != nil)
@@ -68,7 +68,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	if (self.placeholderItem != nil)
@@ -174,7 +174,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resultInstruction);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	return ([self generateLaneTagsFromItems:@[
@@ -182,7 +182,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]]);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	_folderName = [decoder decodeObjectOfClass:[NSString class] forKey:@"folderName"];

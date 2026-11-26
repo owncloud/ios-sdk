@@ -35,7 +35,7 @@
 
 @implementation OCSyncAction
 
-#pragma mark - Class properties
+// MARK: - Class properties
 + (OCSyncActionIdentifier)identifier
 {
 	return (@"invalid-sync-action-identifier");
@@ -51,7 +51,7 @@
 	return (_identifier);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithItem:(OCItem *)item
 {
 	if ((self = [self init]) != nil)
@@ -76,7 +76,7 @@
 	return (self);
 }
 
-#pragma mark - Local ID
+// MARK: - Local ID
 - (OCItem *)latestVersionOfLocalItem
 {
 	if (_localItemCached == nil)
@@ -93,7 +93,7 @@
 	return ((_localItemCached != nil) ? _localItemCached : _localItem);
 }
 
-#pragma mark - Implementation
+// MARK: - Implementation
 - (BOOL)implements:(SEL)featureSelector
 {
 	IMP rootClassIMP = method_getImplementation(class_getInstanceMethod([OCSyncAction class], featureSelector));
@@ -107,7 +107,7 @@
 	return (NO);
 }
 
-#pragma mark - Preflight and descheduling
+// MARK: - Preflight and descheduling
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 }
@@ -116,7 +116,7 @@
 {
 }
 
-#pragma mark - Scheduling and result handling
+// MARK: - Scheduling and result handling
 - (OCCoreSyncInstruction)scheduleWithContext:(OCSyncContext *)syncContext
 {
 	[syncContext transitionToState:OCSyncRecordStateProcessing withWaitConditions:nil];
@@ -184,7 +184,7 @@
 	return (OCCoreSyncInstructionNone);
 }
 
-#pragma mark - Cancellation handling
+// MARK: - Cancellation handling
 - (OCCoreSyncInstruction)cancelWithContext:(OCSyncContext *)syncContext
 {
 	[self.core _descheduleSyncRecord:syncContext.syncRecord completeWithError:syncContext.error parameter:nil];
@@ -194,7 +194,7 @@
 	return (OCCoreSyncInstructionProcessNext);
 }
 
-#pragma mark - Offline coalescation
+// MARK: - Offline coalescation
 - (NSError *)updatePreviousSyncRecord:(OCSyncRecord *)syncRecord context:(OCSyncContext *)syncContext
 {
 	return (OCError(OCErrorFeatureNotImplemented));
@@ -205,13 +205,13 @@
 	return (OCError(OCErrorFeatureNotImplemented));
 }
 
-#pragma mark - Wait condition failure handling
+// MARK: - Wait condition failure handling
 - (BOOL)recoverFromWaitCondition:(OCWaitCondition *)waitCondition failedWithError:(NSError *)error context:(OCSyncContext *)syncContext
 {
 	return (NO);
 }
 
-#pragma mark - Issue generation
+// MARK: - Issue generation
 + (NSArray<OCMessageTemplate *> *)issueTemplates
 {
 	NSMutableArray<OCMessageTemplate *> *templates = [NSMutableArray new];
@@ -258,7 +258,7 @@
 	return (issue);
 }
 
-#pragma mark - Issue handling
+// MARK: - Issue handling
 - (nullable NSError *)resolveIssue:(OCSyncIssue *)issue withChoice:(OCSyncIssueChoice *)choice context:(OCSyncContext *)syncContext
 {
 	if ([choice.identifier isEqual:OCSyncIssueChoiceIdentifierRetry])
@@ -278,7 +278,7 @@
 	return (OCError(OCErrorFeatureNotImplemented));
 }
 
-#pragma mark - Properties
+// MARK: - Properties
 - (NSData *)_archivedServerItemData
 {
 	if ((_archivedServerItemData == nil) && (_archivedServerItem != nil))
@@ -299,7 +299,7 @@
 	return (_archivedServerItem);
 }
 
-#pragma mark - Restore progress
+// MARK: - Restore progress
 - (OCItem *)itemToRestoreProgressRegistrationFor
 {
 	return (nil);
@@ -319,7 +319,7 @@
 	}
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)laneTags
 {
 	if (_laneTags == nil)
@@ -358,7 +358,7 @@
 	return (laneTags);
 }
 
-#pragma mark - NSSecureCoding
+// MARK: - NSSecureCoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -419,7 +419,7 @@
 {
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"SyncAction"]);
@@ -430,7 +430,7 @@
 	return (@[@"SyncAction", [NSStringFromClass([self class]) substringFromIndex:12]]);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	NSString *internals = self.internalsDescription;

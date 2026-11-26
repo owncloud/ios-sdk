@@ -63,7 +63,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]);
 }
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithUploadItem:(OCItem *)uploadItem parentItem:(OCItem *)parentItem filename:(NSString *)filename importFileURL:(NSURL *)importFileURL isTemporaryCopy:(BOOL)isTemporaryCopy options:(NSDictionary<OCCoreOption,id> *)options
 {
 	if ((self = [super initWithItem:uploadItem]) != nil)
@@ -94,7 +94,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	OCItem *uploadItem;
@@ -413,7 +413,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resultInstruction);
 }
 
-#pragma mark - Issue resolution
+// MARK: - Issue resolution
 - (OCItem *)_preExistingItem
 {
 	__block OCItem *itemToReplace = nil;
@@ -535,13 +535,13 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resolutionError);
 }
 
-#pragma mark - Restore progress
+// MARK: - Restore progress
 - (OCItem *)itemToRestoreProgressRegistrationFor
 {
 	return (self.localItem);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	return ([self generateLaneTagsFromItems:@[
@@ -550,7 +550,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]]);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	_filename = [decoder decodeObjectOfClass:[NSString class] forKey:@"filename"];

@@ -33,19 +33,19 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCCore (ItemList)
 
-#pragma mark - Item List Tasks
+// MARK: - Item List Tasks
 - (void)scheduleItemListTaskForLocation:(OCLocation *)location forDirectoryUpdateJob:(nullable OCCoreDirectoryUpdateJob *)directoryUpdateJob withMeasurement:(nullable OCMeasurement *)measurement;
 - (void)handleUpdatedTask:(OCCoreItemListTask *)task;
 
 - (void)queueRequestJob:(OCAsyncSequentialQueueJob)requestJob;
 
-#pragma mark - Check for updates
+// MARK: - Check for updates
 - (void)startCheckingForUpdates; //!< Checks the root directory for a changed ETag and recursively traverses the entire tree for all updated and new items.
 - (void)fetchUpdatesWithCompletionHandler:(nullable OCCoreItemListFetchUpdatesCompletionHandler)completionHandler; //!< Checks the root directory for a changed ETag and recursively traverses the entire tree for all updated and new items. Calls a completionHandler when done. On ocis systems, loads the drive list and looks for updates.
 
 - (void)_handleRetrieveItemListEvent:(OCEvent *)event sender:(id)sender;
 
-#pragma mark - Update Scans
+// MARK: - Update Scans
 - (void)scheduleUpdateScanForLocation:(OCLocation *)location waitForNextQueueCycle:(BOOL)waitForNextQueueCycle;
 - (void)recoverPendingUpdateJobs;
 

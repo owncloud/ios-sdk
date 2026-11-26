@@ -55,7 +55,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 
 @implementation OCKeyValueStore
 
-#pragma mark - Fallback
+// MARK: - Fallback
 + (NSSet<Class> *)fallbackClasses
 {
 	static dispatch_once_t onceToken;
@@ -118,7 +118,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	}
 }
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)sharedWithURL:(NSURL *)url identifier:(nullable OCKeyValueStoreIdentifier)identifier owner:(nullable id)owner
 {
 	static NSMapTable<NSString *, OCKeyValueStore *> *kvsByIdentifier;
@@ -231,7 +231,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:UIApplicationWillEnterForegroundNotification object:nil];
 }
 
-#pragma mark - Class registration
+// MARK: - Class registration
 - (void)registerClasses:(NSSet<Class> *)classes forKey:(OCKeyValueStoreKey)key
 {
 	@synchronized(self)
@@ -253,7 +253,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	}
 }
 
-#pragma mark - Storing plain values
+// MARK: - Storing plain values
 - (void)_updateObjectForKey:(OCKeyValueStoreKey)key usingModifier:(nullable id _Nullable(^)(id _Nullable existingObject, BOOL * _Nullable outDidModify))modifier object:(nullable id<NSSecureCoding>)newObject
 {
 	OCWaitInitAndStartTask(waitForUpdateToFinish);
@@ -311,7 +311,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	[self _updateObjectForKey:key usingModifier:modifier object:nil];
 }
 
-#pragma mark - Storing values in stacks
+// MARK: - Storing values in stacks
 - (void)pushObject:(nullable id<NSSecureCoding>)object onStackForKey:(OCKeyValueStoreKey)key withClaim:(OCClaim *)claim
 {
 	NSData *objectData = (object != nil) ? [NSKeyedArchiver archivedDataWithRootObject:object] : nil;
@@ -376,7 +376,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	[self storeObject:nil forKey:key];
 }
 
-#pragma mark - Reading values
+// MARK: - Reading values
 - (NSSet<Class> *)_classesForKey:(OCKeyValueStoreKey)key
 {
 	@synchronized(self)
@@ -468,7 +468,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	return (nil);
 }
 
-#pragma mark - Observation
+// MARK: - Observation
 - (void)addObserver:(OCKeyValueStoreObserver)observer forKey:(OCKeyValueStoreKey)key withOwner:(id)owner initial:(BOOL)initial
 {
 	NSMapTable<id, OCKeyValueStoreObserver> *observersByOwner;
@@ -523,7 +523,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	}
 }
 
-#pragma mark - App state tracking
+// MARK: - App state tracking
 - (void)applicationDidEnterBackground:(NSNotification *)notification
 {
 }
@@ -533,7 +533,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	[self updateFromStoreContentsAtURL:self.url];
 }
 
-#pragma mark - Update notifications
+// MARK: - Update notifications
 - (NSString *)_updateNotificationName
 {
 	if (_cachedKeyUpdateNotificationName == nil)
@@ -600,7 +600,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	}
 }
 
-#pragma mark - Read and modify store
+// MARK: - Read and modify store
 - (OCKeyValueStoreDictionary)_readStoreContentsAtURL:(NSURL *)url
 {
 	OCKeyValueStoreDictionary storeContents = nil;
@@ -822,7 +822,7 @@ typedef NSMutableDictionary<OCKeyValueStoreKey, OCKeyValueRecord *> * OCKeyValue
 	}];
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"KeyValueStore"]);

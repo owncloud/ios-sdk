@@ -34,7 +34,7 @@
 #import "OCCancelAction.h"
 #import "OCDataSourceArray.h"
 
-#pragma mark - Types
+// MARK: - Types
 typedef NS_ENUM(NSUInteger, OCQueryState)
 {
 	OCQueryStateStopped,			//!< 0: Query is not running
@@ -71,7 +71,7 @@ typedef void(^OCQueryCustomSource)(OCCore *core, OCQuery *query, OCQueryCustomRe
 
 @end
 
-#pragma mark - Query
+// MARK: - Query
 @interface OCQuery : OCCoreQuery
 {
 	BOOL _includeRootItem;
@@ -99,7 +99,7 @@ typedef void(^OCQueryCustomSource)(OCCore *core, OCQuery *query, OCQueryCustomRe
 	BOOL _needsRecomputation;
 }
 
-#pragma mark - Initializers
+// MARK: - Initializers
 // Native queries
 + (instancetype)queryForLocation:(OCLocation *)location;			//!< Query for directory
 + (instancetype)queryWithItem:(OCItem *)item;   				//!< Query for single file item
@@ -122,12 +122,12 @@ typedef void(^OCQueryCustomSource)(OCCore *core, OCQuery *query, OCQueryCustomRe
 + (instancetype)queryWithCustomSource:(OCQueryCustomSource)customSource inputFilter:(id<OCQueryFilter>)inputFilter;
 + (instancetype)queryWithCondition:(OCQueryCondition *)condition inputFilter:(nullable id<OCQueryFilter>)inputFilter; //!< Custom query for items matching the condition. An inputFilter is automatically generated from the condition. However, for best performance, an inputFilter should be supplied where possible.
 
-#pragma mark - Location
+// MARK: - Location
 @property(nullable, strong) OCLocation *queryLocation; //!< Location targeted by the query, relative to the server's root directory.
 @property(nullable, strong) OCItem *queryItem;	//!< For queries targeting single items, the item being targeted by the query.
 @property(nullable, strong) OCSyncAnchor querySinceSyncAnchor; //!< For queries targeting all changes occuring since a particular sync anchor.
 
-#pragma mark - Custom queries
+// MARK: - Custom queries
 @property(assign) BOOL isCustom; //!< YES if this is a custom query and handles updates itself via the -updateWithAddedItems:updatedItems:removedItems:.. method
 @property(nullable, copy) OCQueryCustomSource customSource; //!< Convenience block used by -provideFullQueryResultsForCore: (=> see its description for more info).
 @property(nullable, strong) id<OCQueryFilter> inputFilter; //!< (Input) filter to apply to items to determine if they should be included in the full query result set using the default -updateWithAddedItems:updatedItems:removedItems: implementation.
@@ -135,14 +135,14 @@ typedef void(^OCQueryCustomSource)(OCCore *core, OCQuery *query, OCQueryCustomRe
 - (void)modifyFullQueryResults:(BOOL(^)(NSMutableArray <OCItem *> *fullQueryResults, OCCoreItemList *(^coreItemListProvider)(void)))modificator; //!< Intended for use by -updateWithAddedItems:updatedItems:removedItems: to modify the internally stored array of result items for the query (provided as fullQueryResults). The coreItemListProvider block is provided as a convenience to retrieve a cached (!) OCCoreItemList of the supplied fullQueryResults. The block should return YES if it made changes, NO otherwise.
 - (void)updateWithAddedItems:(nullable OCCoreItemList *)addedItems updatedItems:(nullable OCCoreItemList *)updatedItems removedItems:(nullable OCCoreItemList *)removedItems; //!< OCQuery subclasses can provide their own custom updating logic for custom queries (.isCustom = YES) here. The default implementation uses .inputFilter in combination with -modifyFullQueryResults: to keep the internal full query results up-to-date.
 
-#pragma mark - State
+// MARK: - State
 @property(nonatomic,assign) OCQueryState state; //!< Current state of the query
 @property(strong,nullable) OCCancelAction *stopAction; //!< Cancel action thats invoked when the query is stopped
 
-#pragma mark - Sorting
+// MARK: - Sorting
 @property(nullable,copy,nonatomic) NSComparator sortComparator;	//!< Comparator used to sort the query results
 
-#pragma mark - Filtering
+// MARK: - Filtering
 @property(nullable,strong) NSArray <id<OCQueryFilter>> *filters; //!< (Output) filters to be applied on the query results.
 
 - (void)addFilter:(id<OCQueryFilter>)filter withIdentifier:(OCQueryFilterIdentifier)identifier;  //!< Adds a filter to the query.
@@ -150,7 +150,7 @@ typedef void(^OCQueryCustomSource)(OCCore *core, OCQuery *query, OCQueryCustomRe
 - (void)updateFilter:(id<OCQueryFilter>)filter applyChanges:(void(^)(id<OCQueryFilter> filter))applyChangesBlock; //!< Apply changes to a filter
 - (void)removeFilter:(id<OCQueryFilter>)filter; //!< Remove a filter
 
-#pragma mark - Query results
+// MARK: - Query results
 @property(nullable,strong,nonatomic) NSArray <OCItem *> *queryResults; //!< Returns an array of OCItems representing the latest results after sorting and filtering. The contents is identical to that of _processedQueryResults at the time of calling. It does not affect the contents of _lastQueryResults.
 @property(nullable,strong) OCItem *rootItem; //!< The rootItem is the item at the root of the query - representing the item at .queryLocation/.queryItem.path.
 @property(assign,nonatomic) BOOL includeRootItem; //!< If YES, the rootItem is included in the queryResults and change sets. If NO, it's only exposed via .rootItem.
@@ -158,7 +158,7 @@ typedef void(^OCQueryCustomSource)(OCCore *core, OCQuery *query, OCQueryCustomRe
 @property(nullable,strong,readonly,nonatomic) OCDataSource *queryResultsDataSource; //!< Returns a data source providing the OCItems in .queryResults. The data source is only created on demand.
 @property(assign) BOOL queryResultsDataSourceIncludesStatistics; //!< Controls whether the data source also provide an OCStatistic as special item. Ideally, this should be set before starting the query as special items currently don't trigger updates when changed independent of items. Defaults to NO.
 
-#pragma mark - Change Sets
+// MARK: - Change Sets
 @property(assign,nonatomic) BOOL hasChangesAvailable;	//!< Indicates that query result changes are available for retrieval
 @property(nullable, weak) id <OCQueryDelegate> delegate;	//!< Query Delegate that's informed about the availability of changes (optional)
 @property(nullable, copy) OCQueryChangesAvailableNotificationHandler changesAvailableNotificationHandler; //!< Block that's called whenever changes are available (optional)

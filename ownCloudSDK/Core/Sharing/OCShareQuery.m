@@ -41,7 +41,7 @@
 
 @dynamic dataSource;
 
-#pragma mark - Convenience initializers
+// MARK: - Convenience initializers
 + (instancetype)queryWithScope:(OCShareScope)scope item:(OCItem *)item
 {
 	OCShareQuery *query = [self new];
@@ -76,7 +76,7 @@
 	return (query);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -316,7 +316,7 @@
 	return (queryResults);
 }
 
-#pragma mark - Data source
+// MARK: - Data source
 - (OCDataSourceArray *)dataSource
 {
 	@synchronized(self)

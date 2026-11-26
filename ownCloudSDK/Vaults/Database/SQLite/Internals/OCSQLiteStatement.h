@@ -59,23 +59,23 @@ typedef BOOL(^OCSQLiteStatementCanceller)(OCSQLiteStatement *statement);
 - (instancetype)initWithSQLStatement:(sqlite3_stmt *)sqlStatement database:(OCSQLiteDB *)database;
 + (nullable instancetype)statementFromQuery:(NSString *)query database:(OCSQLiteDB *)database error:(NSError **)outError;
 
-#pragma mark - Binding values
+// MARK: - Binding values
 - (void)bindParameterValue:(id)value atIndex:(int)paramIdx;
 
 - (void)bindParametersFromDictionary:(NSDictionary *)parameterDictionary;
 - (void)bindParameters:(NSArray <id<NSObject>> *)values;
 
-#pragma mark - Claims
+// MARK: - Claims
 - (void)claim;
 - (void)dropClaim;
 
-#pragma mark - Resetting
+// MARK: - Resetting
 - (void)reset;
 
-#pragma mark - Cancellation
+// MARK: - Cancellation
 - (BOOL)cancel;
 
-#pragma mark - Release
+// MARK: - Release
 - (void)releaseSQLObjects;
 
 @end

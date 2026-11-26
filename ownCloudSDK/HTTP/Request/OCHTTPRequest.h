@@ -135,20 +135,20 @@ typedef NSDictionary<OCHTTPRequestResumeInfoKey,id>* OCHTTPRequestResumeInfo;
 
 @property(strong,readonly,nonatomic) NSError *error;	//!< Convenience accessor for .httpResponse.error
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)requestWithURL:(NSURL *)url;
 
-#pragma mark - Queue scheduling support
+// MARK: - Queue scheduling support
 - (void)prepareForScheduling; //!< Called directly before scheduling of a request begins.
 - (NSMutableURLRequest *)generateURLRequest; //!< Returns an NSURLRequest for this request.
 - (void)scrubForRescheduling;
 
 - (OCHTTPRequestID)recreateRequestID; //!< Creates and sets a new request ID on .identifier and the X-Request-ID header (for internal use only!)
 
-#pragma mark - Cancel support
+// MARK: - Cancel support
 - (void)cancel;
 
-#pragma mark - Access
+// MARK: - Access
 - (NSString *)valueForParameter:(NSString *)parameter;
 - (void)setValue:(NSString *)value forParameter:(NSString *)parameter;
 - (void)setValueArray:(NSArray *)valueArray apply:(NSString *(^)(id value))applyBlock forParameter:(NSString *)parameter;
@@ -163,10 +163,10 @@ typedef NSDictionary<OCHTTPRequestResumeInfoKey,id>* OCHTTPRequestResumeInfo;
 - (OCHTTPRequestStatusPolicy)policyForStatus:(OCHTTPStatusCode)statusCode;
 - (void)setPolicy:(OCHTTPRequestStatusPolicy)policy forStatus:(OCHTTPStatusCode)statusCode;
 
-#pragma mark - Response
+// MARK: - Response
 @property(strong) OCHTTPResponse *httpResponse;
 
-#pragma mark - Description
+// MARK: - Description
 + (NSString *)bodyDescriptionForURL:(NSURL *)url data:(NSData *)data headers:(NSDictionary<NSString *, NSString *> *)headers prefixed:(BOOL)prefixed bodyLength:(NSNumber **)outBodyLengthNumber altTextDescription:(NSString **)outAltTextDescription;
 + (NSString *)bodyDescriptionForURL:(NSURL *)url data:(NSData *)data headers:(NSDictionary<NSString *, NSString *> *)headers prefixed:(BOOL)prefixed;
 + (void)formatHeaders:(NSDictionary<NSString *, NSString *> *)headers withConsumer:(void(^)(NSString *, NSString *))headerConsumer;

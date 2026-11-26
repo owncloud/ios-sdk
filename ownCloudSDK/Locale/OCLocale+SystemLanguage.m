@@ -27,7 +27,7 @@
 
 @implementation OCLocale (SystemLanguage)
 
-#pragma mark - Locale
+// MARK: - Locale
 - (NSString *)acceptLanguageString
 {
 	NSArray <NSString *> *preferredLocalizations = [NSBundle preferredLocalizationsFromArray:NSBundle.mainBundle.localizations forPreferences:nil];

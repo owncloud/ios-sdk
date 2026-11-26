@@ -113,7 +113,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Reject Downloads 500
+// MARK: - Reject Downloads 500
 + (OCHostSimulator *)simulateRejectDownloads500
 {
 	// Rejects all GET requests to the WebDAV endpoint with a 500 server errror
@@ -131,7 +131,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	}]);
 }
 
-#pragma mark - Only 404
+// MARK: - Only 404
 + (OCHostSimulator *)simulateOnly404
 {
 	// Respond to all requests with a 404 server errror
@@ -142,7 +142,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	}]);
 }
 
-#pragma mark - Five seconds of 404
+// MARK: - Five seconds of 404
 + (OCHostSimulator *)fiveSecondsOf404
 {
 	static NSString *fiveSecondsOf404StartDateKey = @"fiveSecondsOf404";
@@ -168,7 +168,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	}]);
 }
 
-#pragma mark - Cookie redirection / APM simulator
+// MARK: - Cookie redirection / APM simulator
 + (instancetype)cookieRedirectSimulatorWithRequestWithoutCookiesHandler:(dispatch_block_t)requestWithoutCookiesHandler requestForCookiesHandler:(dispatch_block_t)requestForCookiesHandler requestWithCookiesHandler:(dispatch_block_t)requestWithCookiesHandler
 {
 	return ([self cookieRedirectSimulatorWithRequestWithoutCookiesHandler:requestWithoutCookiesHandler requestForCookiesHandler:requestForCookiesHandler requestWithCookiesHandler:requestWithCookiesHandler bogusTimeout:0]);
@@ -253,7 +253,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Web Finger
+// MARK: - Web Finger
 + (instancetype)webFingerSimulator
 {
 	OCHostSimulator *hostSimulator;
@@ -295,7 +295,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Auth Race Condition Simulator
+// MARK: - Auth Race Condition Simulator
 + (instancetype)authRaceConditionSimulator
 {
 	OCHostSimulator *hostSimulator;
@@ -335,7 +335,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Action Timeout
+// MARK: - Action Timeout
 + (instancetype)actionTimeoutSimulator
 {
 	OCHostSimulator *hostSimulator;

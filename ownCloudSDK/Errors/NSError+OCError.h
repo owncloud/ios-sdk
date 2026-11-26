@@ -166,11 +166,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (nullable NSDictionary *)ocErrorInfoDictionary;
 
-#pragma mark - Embedding issues
+// MARK: - Embedding issues
 - (NSError *)errorByEmbeddingIssue:(OCIssue *)issue;
 - (nullable OCIssue *)embeddedIssue;
 
-#pragma mark - Error dating
+// MARK: - Error dating
 - (NSError *)withErrorDate:(nullable NSDate *)errorDate;
 - (nullable NSDate *)errorDate;
 

@@ -35,7 +35,7 @@
 
 @implementation OCCore (ConnectionStatus)
 
-#pragma mark - Signal providers
+// MARK: - Signal providers
 - (void)addSignalProvider:(OCCoreConnectionStatusSignalProvider *)provider
 {
 	if (provider==nil) { return; }
@@ -70,7 +70,7 @@
 	}
 }
 
-#pragma mark - Connection status computation
+// MARK: - Connection status computation
 - (void)recomputeConnectionStatus
 {
 	OCCoreConnectionStatus computedConnectionStatus = OCCoreConnectionStatusOffline;
@@ -213,7 +213,7 @@
 	[self updateConnectionStatus:computedConnectionStatus withSignal:computedSignal];
 }
 
-#pragma mark - Connnection status updates
+// MARK: - Connnection status updates
 - (NSString *)_descriptionForConnectionStatus:(OCCoreConnectionStatus)status
 {
 	switch (status)
@@ -364,7 +364,7 @@
 	}
 }
 
-#pragma mark - OCConnection tracking
+// MARK: - OCConnection tracking
 - (void)connectionChangedState:(OCConnection *)connection
 {
 	BOOL hasUnsolvedIssues = NO;
@@ -465,7 +465,7 @@
 	return (defaultInstruction);
 }
 
-#pragma mark - Reporting
+// MARK: - Reporting
 - (void)reportResponseIndicatingMaintenanceMode
 {
 	[_serverStatusSignalProvider reportResponseIndicatingMaintenanceMode];

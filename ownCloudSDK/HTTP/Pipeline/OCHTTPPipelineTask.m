@@ -35,7 +35,7 @@
 @synthesize response = _response;
 @synthesize responseData = _responseData;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithRequest:(OCHTTPRequest *)request pipeline:(OCHTTPPipeline *)pipeline partition:(OCHTTPPipelinePartitionID)partitionID
 {
 	if ((self = [super init]) != nil)
@@ -114,7 +114,7 @@
 	return ((OCHTTPResponse * _Nonnull)response); // Working around a Static Analyzer bug that assumes [[OCHTTPResponse alloc] init] could return nil and triggers a false positive
 }
 
-#pragma mark - Serialized properties
+// MARK: - Serialized properties
 #define RETURN_LAZY_DESERIALIZE(valueVar,dataVar) \
 	if (valueVar == nil) \
 	{ \

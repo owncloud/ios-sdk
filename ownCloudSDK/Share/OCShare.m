@@ -44,7 +44,7 @@
 	return (self);
 }
 
-#pragma mark - Convenience constructors
+// MARK: - Convenience constructors
 + (instancetype)shareWithRecipient:(OCIdentity *)recipient location:(OCLocation *)location permissions:(NSArray<OCSharePermission *> *)permissions expiration:(NSDate *)expirationDate
 {
 	OCShare *share = [OCShare new];
@@ -96,7 +96,7 @@
 	return (share);
 }
 
-#pragma mark - Permission convenience
+// MARK: - Permission convenience
 #define BIT_ACCESSOR(getMethodName,setMethodName,flag) \
 - (BOOL)getMethodName \
 { \
@@ -183,7 +183,7 @@ BIT_ACCESSOR(canShare,	setCanShare,	OCSharePermissionsMaskShare);
 	_protectedByPassword = protectedByPassword;
 }
 
-#pragma mark - Conversions
+// MARK: - Conversions
 + (OCShareTypesMask)maskForType:(OCShareType)type
 {
 	switch (type)
@@ -214,7 +214,7 @@ BIT_ACCESSOR(canShare,	setCanShare,	OCSharePermissionsMaskShare);
 	return (OCShareTypeUnknown);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_identifier.hash ^ _token.hash ^ _itemLocation.hash ^ _owner.hash ^ _recipient.hash ^ _itemOwner.hash ^ _type);
@@ -262,7 +262,7 @@ BIT_ACCESSOR(canShare,	setCanShare,	OCSharePermissionsMaskShare);
 	return (NO);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -358,7 +358,7 @@ BIT_ACCESSOR(canShare,	setCanShare,	OCSharePermissionsMaskShare);
 	[coder encodeObject:_state forKey:@"state"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	NSString *typeAsString = nil, *permissionsString = @"", *itemTypeString = nil, *categoryAsString = nil;
@@ -455,7 +455,7 @@ BIT_ACCESSOR(canShare,	setCanShare,	OCSharePermissionsMaskShare);
 	return (_state);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCShare *copiedShare = [self.class new];

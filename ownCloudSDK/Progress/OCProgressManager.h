@@ -32,7 +32,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(class,readonly,nonatomic,strong) OCProgressManager *sharedProgressManager;
 
-#pragma mark - Registered progress objects
+// MARK: - Registered progress objects
 - (nullable OCProgress *)registeredProgressWithIdentifier:(OCProgressID)progressID;
 
 - (void)registerProgress:(OCProgress *)progress;

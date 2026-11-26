@@ -57,7 +57,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]);
 }
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithItem:(OCItem *)item requireMatch:(BOOL)requireMatch
 {
 	if ((self = [super initWithItem:item]) != nil)
@@ -71,7 +71,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	OCItem *itemToDelete;
@@ -364,7 +364,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resultInstruction);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	NSSet<OCSyncLaneTag> *laneTags = [self generateLaneTagsFromItems:@[
@@ -379,7 +379,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (laneTags);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	_requireMatch = [decoder decodeBoolForKey:@"requireMatch"];

@@ -112,7 +112,7 @@
 	return (self);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -153,7 +153,7 @@
 	[coder encodeObject:_userInfo forKey:@"userInfo"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	NSString *operatorName = nil;

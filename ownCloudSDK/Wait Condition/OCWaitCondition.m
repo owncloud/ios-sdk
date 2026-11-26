@@ -46,19 +46,19 @@
 	return (self);
 }
 
-#pragma mark - Evaluation
+// MARK: - Evaluation
 - (void)evaluateWithOptions:(nullable OCWaitConditionOptions)options completionHandler:(OCWaitConditionEvaluationResultHandler)completionHandler
 {
 	completionHandler(OCWaitConditionStateProceed, NO, nil);
 }
 
-#pragma mark - Event handling
+// MARK: - Event handling
 - (BOOL)handleEvent:(OCEvent *)event withOptions:(OCWaitConditionOptions)options sender:(id)sender
 {
 	return (NO);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

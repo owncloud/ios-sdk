@@ -38,30 +38,30 @@
 
 @implementation OCQuery
 
-#pragma mark - Location
+// MARK: - Location
 @synthesize queryLocation = _queryLocation;
 @synthesize queryItem = _queryItem;
 
-#pragma mark - State
+// MARK: - State
 @synthesize state = _state;
 
-#pragma mark - Sorting
+// MARK: - Sorting
 @synthesize sortComparator = _sortComparator;
 
-#pragma mark - Filtering
+// MARK: - Filtering
 @synthesize filters = _filters;
 
-#pragma mark - Query results
+// MARK: - Query results
 @synthesize queryResults = _queryResults;
 @synthesize rootItem = _rootItem;
 @synthesize includeRootItem = _includeRootItem;
 
-#pragma mark - Change Sets
+// MARK: - Change Sets
 @synthesize hasChangesAvailable = _hasChangesAvailable;
 @synthesize delegate = _delegate;
 @synthesize changesAvailableNotificationHandler = _changesAvailableNotificationHandler;
 
-#pragma mark - Initializers
+// MARK: - Initializers
 + (instancetype)queryForLocation:(OCLocation *)location
 {
 	OCQuery *query = [self new];
@@ -169,7 +169,7 @@
 	return (self);
 }
 
-#pragma mark - Custom queries
+// MARK: - Custom queries
 - (void)provideFullQueryResultsForCore:(OCCore *)core resultHandler:(OCQueryCustomResultHandler)resultHandler
 {
 	if (_customSource != nil)
@@ -318,7 +318,7 @@
 	}
 }
 
-#pragma mark - Sorting
+// MARK: - Sorting
 - (void)setSortComparator:(NSComparator)sortComparator
 {
 	@synchronized(self)
@@ -329,7 +329,7 @@
 	[self setNeedsRecomputation];
 }
 
-#pragma mark - Filtering
+// MARK: - Filtering
 - (void)addFilter:(id<OCQueryFilter>)filter withIdentifier:(OCQueryFilterIdentifier)identifier
 {
 	if (filter == nil) { return; }
@@ -393,7 +393,7 @@
 	[self setNeedsRecomputation];
 }
 
-#pragma mark - State
+// MARK: - State
 - (void)setState:(OCQueryState)state
 {
 	if (_state != state)
@@ -412,7 +412,7 @@
 	}
 }
 
-#pragma mark - Query results
+// MARK: - Query results
 - (NSArray<OCItem *> *)queryResults
 {
 	NSArray<OCItem *> *queryResults = nil;
@@ -427,7 +427,7 @@
 	return (queryResults);
 }
 
-#pragma mark - Data sources
+// MARK: - Data sources
 - (OCDataSource *)queryResultsDataSource
 {
 	@synchronized(self)
@@ -444,7 +444,7 @@
 	return (_queryResultsDataSource);
 }
 
-#pragma mark - Change Sets
+// MARK: - Change Sets
 - (void)setHasChangesAvailable:(BOOL)hasChangesAvailable
 {
 	BOOL sendUpdates = NO;

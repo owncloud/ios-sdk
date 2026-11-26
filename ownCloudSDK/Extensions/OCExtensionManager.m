@@ -41,7 +41,7 @@
 	return (sharedExtensionManager);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -52,7 +52,7 @@
 	return(self);
 }
 
-#pragma mark - Extension management
+// MARK: - Extension management
 - (NSArray<OCExtension *> *)extensions
 {
 	@synchronized(self)
@@ -107,7 +107,7 @@
 	}
 }
 
-#pragma mark - Matching
+// MARK: - Matching
 - (nullable NSArray <OCExtensionMatch *> *)provideExtensionsForContext:(OCExtensionContext *)context error:(NSError * _Nullable *)outError
 {
 	NSMutableArray <OCExtensionMatch *> *matches = nil;
@@ -152,7 +152,7 @@
 	});
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierExtensions);

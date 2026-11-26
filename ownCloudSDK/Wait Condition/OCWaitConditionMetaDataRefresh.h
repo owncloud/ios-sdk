@@ -31,13 +31,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCWaitConditionMetaDataRefresh : OCWaitCondition <NSSecureCoding>
 
-#pragma mark - Item path
+// MARK: - Item path
 @property(strong) OCLocation *itemLocation;
 
-#pragma mark - Metadata
+// MARK: - Metadata
 @property(strong,nullable) OCItemVersionIdentifier *itemVersionIdentifier;
 
-#pragma mark - Condition expiration
+// MARK: - Condition expiration
 @property(strong,nullable) NSDate *expirationDate;
 
 + (instancetype)waitForLocation:(OCLocation *)location versionOtherThan:(OCItemVersionIdentifier *)itemVersionIdentifier until:(NSDate * _Nullable)expirationDate;

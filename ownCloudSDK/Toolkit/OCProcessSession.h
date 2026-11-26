@@ -43,7 +43,7 @@ typedef NS_ENUM(NSInteger, OCProcessType)
 
 - (instancetype)initForProcess;
 
-#pragma mark - Serialization tools
+// MARK: - Serialization tools
 + (instancetype)processSessionFromSerializedData:(NSData *)serializedData;
 - (nullable NSData *)serializedData;
 

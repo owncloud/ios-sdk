@@ -70,7 +70,7 @@ typedef NSMutableDictionary<OCSignalUUID,OCSignalRecord*>* OCSignalManagerStorag
 	}];
 }
 
-#pragma mark - Consumer
+// MARK: - Consumer
 - (void)addConsumer:(OCSignalConsumer *)consumer
 {
 	OCSignalUUID signalUUID = consumer.signalUUID;
@@ -273,7 +273,7 @@ typedef NSMutableDictionary<OCSignalUUID,OCSignalRecord*>* OCSignalManagerStorag
 	}];
 }
 
-#pragma mark - Signals
+// MARK: - Signals
 - (void)_processRecordForSignal:(OCSignalUUID)signalUUID recordModifier:(BOOL(^)(OCSignalRecord *record))modifier
 {
 	OCAppComponentIdentifier localComponentIdentifier = OCAppIdentity.sharedAppIdentity.componentIdentifier;

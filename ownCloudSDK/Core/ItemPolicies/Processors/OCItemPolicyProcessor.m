@@ -42,13 +42,13 @@
 	return (self);
 }
 
-#pragma mark - Trigger
+// MARK: - Trigger
 - (OCItemPolicyProcessorTrigger)triggerMask
 {
 	return (OCItemPolicyProcessorTriggerItemListUpdateCompleted);
 }
 
-#pragma mark - Policy updates
+// MARK: - Policy updates
 - (void)updateWithPolicies:(nullable NSArray<OCItemPolicy *> *)policies
 {
 	NSArray<OCItemPolicy *> *applicablePolicies = nil;
@@ -89,7 +89,7 @@
 	}
 }
 
-#pragma mark - Match handling
+// MARK: - Match handling
 - (void)beginMatchingWithTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 }
@@ -102,7 +102,7 @@
 {
 }
 
-#pragma mark - Cleanup handling
+// MARK: - Cleanup handling
 - (void)beginCleanupWithTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 }
@@ -115,7 +115,7 @@
 {
 }
 
-#pragma mark - Events
+// MARK: - Events
 - (void)willEnterTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 
@@ -126,7 +126,7 @@
 
 }
 
-#pragma mark - Cleanup polices
+// MARK: - Cleanup polices
 - (BOOL)shouldAutoRemoveItemPolicy:(OCItemPolicy *)policy
 {
 	__block BOOL removePolicy = NO;
@@ -213,7 +213,7 @@
 	return (nil);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierItemPolicy);

@@ -132,7 +132,7 @@
 	}
 }
 
-#pragma mark - State
+// MARK: - State
 - (void)transitionToState:(OCSyncRecordState)state withWaitConditions:(nullable NSArray <OCWaitCondition *> *)waitConditions
 {
 	@synchronized(self)

@@ -67,15 +67,15 @@ typedef void(^OCXMLParsedObjectStreamConsumer)(OCXMLParser *parser, NSError *err
 @property(strong,nonatomic) NSMutableDictionary <NSString *, id> *options;
 @property(strong,nonatomic) NSMutableDictionary <NSString *, id> *userInfo;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithParser:(NSXMLParser *)xmlParser;
 - (instancetype)initWithData:(NSData *)xmlData;
 - (instancetype)initWithURL:(NSURL *)url;
 
-#pragma mark - Specify classes
+// MARK: - Specify classes
 - (void)addObjectCreationClasses:(NSArray <Class> *)classes;
 
-#pragma mark - Parse
+// MARK: - Parse
 - (BOOL)parse;
 - (void)abort; //!< must be called from the NSXMLParser delegate - that includes .parsedObjectStreamConsumer
 

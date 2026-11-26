@@ -28,7 +28,7 @@
 
 @implementation OCCore (CommandCreateFolder)
 
-#pragma mark - Command
+// MARK: - Command
 - (nullable NSProgress *)createFolder:(NSString *)folderName inside:(OCItem *)parentItem options:(nullable NSDictionary<OCCoreOption,id> *)options resultHandler:(nullable OCCoreActionResultHandler)resultHandler
 {
 	return ([self createFolder:folderName inside:parentItem options:options placeholderCompletionHandler:options[OCCoreOptionPlaceholderCompletionHandler] resultHandler:resultHandler]);

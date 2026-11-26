@@ -43,7 +43,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 
 @synthesize parentCertificate = _parentCertificate;
 
-#pragma mark - User Accepted Certificates
+// MARK: - User Accepted Certificates
 + (void)_mutateUserAcceptedCertificates:(void(^)(NSMutableSet<OCCertificate *> *userAcceptedCertificates, NSMutableDictionary<NSData *, OCCertificate *> *userAcceptedCertificatesBySHA256Fingerprints))mutationBlock
 {
 	static NSMutableSet<OCCertificate *> *userAcceptedCertificates;
@@ -115,7 +115,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	}];
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 + (instancetype)certificateWithCertificateRef:(SecCertificateRef)certificateRef hostName:(NSString *)hostName
 {
 	return ([[self alloc] initWithCertificateRef:certificateRef hostName:hostName]);
@@ -189,7 +189,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	}
 }
 
-#pragma mark - Getters and Setters
+// MARK: - Getters and Setters
 - (SecCertificateRef)certificateRef
 {
 	@synchronized(self)
@@ -492,7 +492,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	return (_userAcceptedDate);
 }
 
-#pragma mark - Common name
+// MARK: - Common name
 - (NSString *)commonName
 {
 	@synchronized(self)
@@ -516,7 +516,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	}
 }
 
-#pragma mark - Evaluation
+// MARK: - Evaluation
 - (void)evaluateWithCompletionHandler:(void(^)(OCCertificate *certificate, OCCertificateValidationResult validationResult, NSError *error))completionHandler
 {
 	dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
@@ -601,7 +601,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	});
 }
 
-#pragma mark - Public Key
+// MARK: - Public Key
 - (SecKeyRef)publicKey
 {
 	if (_publicKey == NULL)
@@ -643,7 +643,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	return (_publicKeyData);
 }
 
-#pragma mark - Digests
+// MARK: - Digests
 - (void)_clearFingerPrints
 {
 	_sha1FingerPrint = nil;
@@ -677,7 +677,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 }
 
 
-#pragma mark - NSSecureCoding
+// MARK: - NSSecureCoding
 + (BOOL)supportsSecureCoding
 {
 	return(YES);
@@ -712,7 +712,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	[coder encodeObject:self.parentCertificate forKey:@"parentCertificate"];
 }
 
-#pragma mark - User-Acceptance
+// MARK: - User-Acceptance
 - (void)userAccepted:(BOOL)userAccepted withReason:(nullable OCCertificateAcceptanceReason)reason description:(nullable NSString *)description
 {
 	_userAcceptedReason = reason;
@@ -721,7 +721,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	self.userAccepted = userAccepted;
 }
 
-#pragma mark - Comparisons
+// MARK: - Comparisons
 - (BOOL)hasIdenticalPublicKeyAs:(OCCertificate *)otherCertificate error:(NSError * _Nullable * _Nullable )error
 {
 	BOOL isIdentical = NO;
@@ -754,7 +754,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	return (isIdentical);
 }
 
-#pragma mark - Comparison support
+// MARK: - Comparison support
 - (BOOL)isEqual:(id)object
 {
 	if ([object isKindOfClass:[OCCertificate class]])
@@ -775,7 +775,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	return (self.certificateData.hash ^ self.hostName.hash ^ ((NSUInteger)0x1827364554637281)); // Use hash of certificateData and hostName
 }
 
-#pragma mark - Chain
+// MARK: - Chain
 - (OCCertificate *)rootCertificate
 {
 	OCCertificate *rootCertificate = self;
@@ -830,7 +830,7 @@ static NSString *OCCertificateKeychainPath = @"UserAcceptedCertificates";
 	return (previousCertificate);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p%@%@%@>", NSStringFromClass(self.class), self, ((self.hostName != nil) ? [NSString stringWithFormat:@", hostName=%@", self.hostName] : @""),  ((self.commonName != nil) ? [NSString stringWithFormat:@", commonName=%@", self.commonName] : @""), ((self.parentCertificate != nil) ? [NSString stringWithFormat:@", parent: %@", self.parentCertificate] : @"")]);

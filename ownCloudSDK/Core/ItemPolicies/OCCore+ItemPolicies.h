@@ -36,7 +36,7 @@ typedef NS_OPTIONS(NSUInteger, OCCoreItemPolicyOption)
 
 @interface OCCore (ItemPolicies)
 
-#pragma mark - Administration
+// MARK: - Administration
 - (void)addItemPolicy:(OCItemPolicy *)policy options:(OCCoreItemPolicyOption)options completionHandler:(nullable OCCoreCompletionHandler)completionHandler;
 - (void)updateItemPolicy:(OCItemPolicy *)policy options:(OCCoreItemPolicyOption)options completionHandler:(nullable OCCoreCompletionHandler)completionHandler;
 - (void)removeItemPolicy:(OCItemPolicy *)policy options:(OCCoreItemPolicyOption)options completionHandler:(nullable OCCoreCompletionHandler)completionHandler;
@@ -48,13 +48,13 @@ typedef NS_OPTIONS(NSUInteger, OCCoreItemPolicyOption)
 
 - (void)retrievePoliciesOfKind:(nullable OCItemPolicyKind)kind affectingItem:(nullable OCItem *)item includeInternal:(BOOL)includeInternal completionHandler:(void(^)(NSError * _Nullable error, NSArray<OCItemPolicy *> * _Nullable policies))completionHandler;
 
-#pragma mark - Policy application
+// MARK: - Policy application
 - (void)runProtectedPolicyProcessorsForTrigger:(OCItemPolicyProcessorTrigger)triggerMask;
 - (void)runPolicyProcessorsForTrigger:(OCItemPolicyProcessorTrigger)triggerMask;
 
 - (void)runPolicyProcessorsOnNewUpdatedAndDeletedItems:(NSArray <OCItem *> *)items forTrigger:(OCItemPolicyProcessorTrigger)triggerMask;
 
-#pragma mark - Setup & teardown
+// MARK: - Setup & teardown
 - (void)setupItemPolicies;
 - (void)teardownItemPolicies;
 

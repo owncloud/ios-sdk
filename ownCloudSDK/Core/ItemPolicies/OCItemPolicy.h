@@ -45,17 +45,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong) OCItemPolicyUUID uuid; //!< UUID of the item policy
 
-#pragma mark - Database glue
+// MARK: - Database glue
 @property(nullable,strong) OCDatabaseID databaseID; //!< OCDatabase-specific ID referencing the policy in the database
 
-#pragma mark - Identification
+// MARK: - Identification
 @property(nullable,strong) OCItemPolicyIdentifier identifier; //!< Optional identifier uniquely identifying a policy (f.ex. to re-recognize an internal policy)
 @property(nullable,strong) NSString *policyDescription; //!< Optional description of the policy (f.ex. to store a user-facing/editable description)
 
 @property(nullable,strong) OCLocation *location; //!< Optional location for use by clients of the ItemPolicy system such as AvailableOffline.
 @property(nullable,strong) OCLocalID localID; //!< Optional localID for use by clients of the ItemPolicy system such as AvailableOffline.
 
-#pragma mark - Policy definition
+// MARK: - Policy definition
 @property(strong) OCItemPolicyKind kind; //!< The kind of policy, f.ex. "AvailableOffline"
 @property(strong) OCQueryCondition *condition; //!< Query condition describing a selection of items
 

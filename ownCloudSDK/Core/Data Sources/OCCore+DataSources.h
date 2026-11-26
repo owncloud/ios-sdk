@@ -29,7 +29,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCCore (DataSources)
 
-#pragma mark - Drives data sources (event-driven)
+// MARK: - Drives data sources (event-driven)
 @property(readonly,strong,nonatomic) OCDataSource *drivesDataSource; //!< ALL drives
 @property(readonly,strong,nonatomic) OCDataSource *subscribedDrivesDataSource; //!< Drives the user is subscribed to
 @property(readonly,strong,nonatomic) OCDataSource *disabledDrivesDataSource; //!< Drives that are disabled
@@ -37,7 +37,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(readonly,strong,nonatomic) OCDataSource *shareJailDriveDataSource; //!< Shares Jail drive
 @property(readonly,strong,nonatomic) OCDataSource *projectDrivesDataSource; //!< Spaces the user is subscribed to (applies filter on .subscribedDrivesDataSource)
 
-#pragma mark - Sharing data sources (on-demand)
+// MARK: - Sharing data sources (on-demand)
 // On-demand data sources require constant polling or other additional overhead - they are only updated when they have subscribers
 // Therefore subscriptions should not be "hoarded" on on-demand data sources, but only be kept around for as long as needed - and then terminated.
 @property(readonly,strong,nonatomic) OCDataSource *sharedWithMePendingDataSource;
@@ -52,7 +52,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(class,readonly,nonatomic) NSComparator sharesSortComparator; //!< NSComparator sorting shares by name, then recipient
 
-#pragma mark - Special datasources (on-demand)
+// MARK: - Special datasources (on-demand)
 // On-demand data sources require constant polling or other additional overhead - they are only updated when they have subscribers
 // Therefore subscriptions should not be "hoarded" on on-demand data sources, but only be kept around for as long as needed - and then terminated.
 @property(readonly,strong,nonatomic) OCDataSource *favoritesDataSource;

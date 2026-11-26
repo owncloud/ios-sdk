@@ -40,7 +40,7 @@
 
 @implementation OCActivityManager
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithUpdateNotificationName:(NSString *)updateNotificationName
 {
 	if ((self = [super init]) != nil)
@@ -258,7 +258,7 @@
 	}
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (nonnull NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"ACTIVITY"]);

@@ -58,7 +58,7 @@
 	return (identity);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return ((_identifier.hash >> 1) ^ (_name.hash << 2));
@@ -78,7 +78,7 @@
 	return (NO);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCGroup *group = [OCGroup new];
@@ -89,7 +89,7 @@
 	return (group);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -112,7 +112,7 @@
 	[coder encodeObject:_name forKey:@"name"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, identifier: %@, name: %@>", NSStringFromClass(self.class), self, _identifier, _name]);

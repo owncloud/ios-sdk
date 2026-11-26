@@ -227,7 +227,7 @@
 	return (info);
 }
 
-#pragma mark - NSSecureCoding
+// MARK: - NSSecureCoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

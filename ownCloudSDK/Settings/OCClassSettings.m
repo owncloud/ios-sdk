@@ -563,7 +563,7 @@
 	return (overview);
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[ @"Settings" ]);

@@ -59,7 +59,7 @@
 
 @implementation OCConnection (Sharing)
 
-#pragma mark - Retrieval
+// MARK: - Retrieval
 - (nullable NSProgress *)retrieveSharesWithScope:(OCShareScope)scope forItem:(nullable OCItem *)item options:(nullable NSDictionary *)options completionHandler:(OCConnectionShareRetrievalCompletionHandler)completionHandler
 {
 	if (self.useDriveAPI)
@@ -269,7 +269,7 @@
 	return (progress);
 }
 
-#pragma mark - Creation and deletion
+// MARK: - Creation and deletion
 - (nullable OCProgress *)createShare:(OCShare *)share options:(nullable OCShareOptions)options resultTarget:(OCEventTarget *)eventTarget
 {
 	// OC 10
@@ -739,7 +739,7 @@
 	}
 }
 
-#pragma mark - Federated share management
+// MARK: - Federated share management
 - (nullable OCProgress *)makeDecisionOnShare:(OCShare *)share accept:(BOOL)accept resultTarget:(OCEventTarget *)eventTarget
 {
 	OCHTTPRequest *request;
@@ -842,7 +842,7 @@
 	}
 }
 
-#pragma mark - Private Link
+// MARK: - Private Link
 - (nullable NSProgress *)retrievePrivateLinkForItem:(OCItem *)item completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable privateLink))completionHandler
 {
 	if (item.privateLink != nil)

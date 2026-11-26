@@ -68,24 +68,24 @@ typedef NS_ENUM(NSInteger, OCSyncRecordState)
 	OCSignalUUID _resultSignalUUID;
 }
 
-#pragma mark - Database ID
+// MARK: - Database ID
 @property(strong,nullable) OCSyncRecordID recordID; //!< OCDatabase-specific ID referencing the sync record in the database (ephermal)
 @property(strong,readonly) OCProcessSession *originProcessSession; //!< The process session that this sync record originated in
 
-#pragma mark - Revision
+// MARK: - Revision
 @property(strong,nullable) OCSyncRecordRevision revision; //!< Revision of the sync record
 
-#pragma mark - Lane integration
+// MARK: - Lane integration
 @property(strong,nullable) OCSyncLaneID laneID; //!< The ID of the sync lane this record is scheduled on.
 @property(readonly,strong,nullable,nonatomic) NSSet<OCSyncLaneTag> *laneTags; //!< The lane tags of the record that are used to schedule it on the right sync lane.
 
-#pragma mark - Action Definition
+// MARK: - Action Definition
 @property(readonly) OCSyncActionIdentifier actionIdentifier; //!< The action
 @property(strong) OCSyncAction *action; //!< The sync action
 @property(readonly) NSDate *timestamp; //!< Time the action was triggered
 @property(readonly,nonatomic,nullable) OCLocalID localID; //!< The localID of the item targeted by the action
 
-#pragma mark - Scheduling and processing tracking
+// MARK: - Scheduling and processing tracking
 @property(readonly,nonatomic) OCSyncRecordState state; //!< Current processing state
 
 @property(strong,nullable) NSDate *inProgressSince; //!< Time since which the action is being executed
@@ -93,7 +93,7 @@ typedef NS_ENUM(NSInteger, OCSyncRecordState)
 
 @property(strong,nullable) NSArray <OCWaitCondition *> *waitConditions; //!< If state==OCSyncRecordStateProcessing, the conditions that need to be fulfilled before proceeding.
 
-#pragma mark - Result, cancel and progress handling
+// MARK: - Result, cancel and progress handling
 @property(assign) BOOL isProcessIndependent; //!< Indicates that this action can be run on any process, not only .originProcessSession
 @property(strong,nullable) OCSignalUUID resultSignalUUID; //!< Result signal to post after the sync record has been processed.
 
@@ -102,27 +102,27 @@ typedef NS_ENUM(NSInteger, OCSyncRecordState)
 
 + (OCActivityIdentifier)activityIdentifierForSyncRecordID:(OCSyncRecordID)recordID;
 
-#pragma mark - Instantiation
+// MARK: - Instantiation
 - (instancetype)initWithAction:(OCSyncAction *)action resultSignalUUID:(OCSignalUUID)resultSignalUUID;
 
-#pragma mark - Serialization / Deserialization
+// MARK: - Serialization / Deserialization
 + (instancetype)syncRecordFromSerializedData:(NSData *)serializedData;
 - (NSData *)serializedData;
 
-#pragma mark - Wait conditions
+// MARK: - Wait conditions
 - (void)addWaitCondition:(OCWaitCondition *)waitCondition;
 - (void)removeWaitCondition:(OCWaitCondition *)waitCondition;
 
 - (nullable OCWaitCondition *)waitConditionForUUID:(NSUUID *)uuid;
 
-#pragma mark - State
+// MARK: - State
 - (void)transitionToState:(OCSyncRecordState)state withWaitConditions:(nullable NSArray <OCWaitCondition *> *)waitConditions; //!< Transitions the sync record to a particular state (can be identical with the current one) while replacing the waitConditions with the provided ones. You're responsible from updating the record in the database.
 
 - (void)completeWithError:(nullable NSError *)error core:(OCCore *)core item:(nullable OCItem *)item parameter:(nullable id)parameter; //!< Calls the resultHandler and subsequently drops it. You're responsible from updating the record in the database.
 
 @property(assign) BOOL removed; //!< YES if this instance has been removed via -[OCDatabase removeSyncRecords:completionHandler:]
 
-#pragma mark - Progress convenience method
+// MARK: - Progress convenience method
 - (void)addProgress:(OCProgress *)progress;
 
 @end

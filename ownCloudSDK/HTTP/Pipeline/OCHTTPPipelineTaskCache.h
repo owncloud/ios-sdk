@@ -36,10 +36,10 @@ NS_ASSUME_NONNULL_BEGIN
 	NSMutableDictionary<OCHTTPPipelineTaskID, OCHTTPPipelineTask *> *_taskByTaskID;
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithBackend:(OCHTTPPipelineBackend *)backend;
 
-#pragma mark - Cache management
+// MARK: - Cache management
 - (void)updateWithTask:(OCHTTPPipelineTask *)task remove:(BOOL)remove;
 
 - (nullable OCHTTPPipelineTask *)cachedTaskForPipelineTaskID:(OCHTTPPipelineTaskID)taskID;

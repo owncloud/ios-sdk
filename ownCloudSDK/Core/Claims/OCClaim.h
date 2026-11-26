@@ -63,33 +63,33 @@ NS_ASSUME_NONNULL_BEGIN
 	OCClaimLockType _typeOfLock;
 }
 
-#pragma mark - Metadata
+// MARK: - Metadata
 @property(readonly,assign) OCClaimType type;	//!< The claim type
 @property(readonly,assign,nonatomic) OCClaimLockType typeOfLock; //!< The level of locking the claim was put in place for (called typeOfLock because lockType seems to conflict with some Obj-C internals)
 @property(readonly,strong) OCClaimIdentifier identifier; //!< The UUID of the claim (auto-generated on init)
 @property(readonly,assign) NSTimeInterval creationTimestamp; //!< Timestamp of the creation of the claim
 
-#pragma mark - Claim: process
+// MARK: - Claim: process
 @property(readonly,strong,nullable) OCProcessSession *processSession; //!< For OCClaimTypeProcess claims, the processSession this claim is tied to.
 
-#pragma mark - Claim: explicit identifier
+// MARK: - Claim: explicit identifier
 @property(readonly,strong,nullable) OCClaimExplicitIdentifier explicitIdentifier; //!< For OCClaimTypeExplicit claims, the explicit identifier of the claim.
 
-#pragma mark - Claim: expiry date
+// MARK: - Claim: expiry date
 @property(readonly,strong,nullable) NSDate *expiryDate; //!< For OCClaimTypeExpires claims, the date until which this claim is valid.
 
-#pragma mark - Claim: core lifetime
+// MARK: - Claim: core lifetime
 @property(readonly,strong,nullable) OCCoreRunIdentifier coreRunIdentifier; //!< For OCClaimTypeCoreLifetime claims, the date until which this claim is valid.
 
-#pragma mark - Claim: group
+// MARK: - Claim: group
 @property(readonly,assign) OCClaimGroupOperator groupOperator; //!< The operator to use to combine the claims in .groupClaims
 @property(readonly,strong,nullable) NSArray<OCClaim *> *groupClaims; //!< The claims to group using .groupOperator
 
-#pragma mark - Validation
+// MARK: - Validation
 @property(assign) BOOL inverted; //!< Inverts the validation result (YES -> NO, NO -> YES)
 @property(readonly,nonatomic) BOOL isValid;
 
-#pragma mark - Creation
+// MARK: - Creation
 + (instancetype)processClaimWithLockType:(OCClaimLockType)lockType; //!< Temporary claim; automatically expires if the process adding the claim has been terminated.
 + (instancetype)explicitClaimWithIdentifier:(NSString *)identifier lockType:(OCClaimLockType)lockType; //!< Indefinite claim; valid until it's removed using the same explicitIdentifier.
 + (instancetype)claimExpiringAtDate:(NSDate *)expiryDate withLockType:(OCClaimLockType)lockType; //!< Time-limited claim; valid until a certain date.
@@ -101,7 +101,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)claimForProcessExpiringAtDate:(NSDate *)expiryDate withLockType:(OCClaimLockType)lockType; //!< Time-limited claim; valid until the process adding the claim has been terminated or a certain date has passed, whatever comes first.
 
-#pragma mark - Operations
+// MARK: - Operations
 - (OCClaim *)combinedWithClaim:(OCClaim *)claim usingOperator:(OCClaimGroupOperator)groupOperator; //!< Combines the receiving claim with another claim and returns a new claim
 - (nullable OCClaim *)removingClaimWithIdentifier:(OCClaimIdentifier)claimIdentifier; //!< Removes a claim with the the provided claimID from the claim and returns a new claim - or nil if no claim is remaining
 - (nullable OCClaim *)removingClaimsWithExplicitIdentifier:(OCClaimExplicitIdentifier)explicitIdentifier; //!< Removes all claims with the provided explicitIdentifier from the claim and returns a new claim - or nil if no claim is remaining

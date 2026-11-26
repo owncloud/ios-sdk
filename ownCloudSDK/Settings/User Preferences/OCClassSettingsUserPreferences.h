@@ -44,7 +44,7 @@ typedef NSNumber* OCClassSettingsUserPreferencesMigrationVersion;
 - (BOOL)setValue:(nullable id<NSSecureCoding>)value forClassSettingsKey:(OCClassSettingsKey)key ofClass:(Class<OCClassSettingsSupport>)theClass;
 - (BOOL)userAllowedToSetKey:(OCClassSettingsKey)key ofClass:(Class<OCClassSettingsSupport>)theClass;
 
-#pragma mark - Versioned migration of settings
+// MARK: - Versioned migration of settings
 + (void)migrateWithIdentifier:(OCClassSettingsUserPreferencesMigrationIdentifier)identifier version:(OCClassSettingsUserPreferencesMigrationVersion)version silent:(BOOL)silent perform:(NSError * _Nullable (^)(OCClassSettingsUserPreferencesMigrationVersion _Nullable lastMigrationVersion))migration;
 
 @end

@@ -37,7 +37,7 @@
 
 @implementation OCIssue
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)issueForCertificate:(OCCertificate *)certificate validationResult:(OCCertificateValidationResult)validationResult url:(NSURL *)url level:(OCIssueLevel)level issueHandler:(OCIssueHandler)issueHandler
 {
 	return ([[self alloc] initWithCertificate:certificate validationResult:validationResult url:url level:level issueHandler:issueHandler]);
@@ -211,13 +211,13 @@
 	return(self);
 }
 
-#pragma mark - Accessors
+// MARK: - Accessors
 - (BOOL)resolvable
 {
 	return (_level != OCIssueLevelError);
 }
 
-#pragma mark - Adding issues
+// MARK: - Adding issues
 - (void)addIssue:(OCIssue *)addIssue
 {
 	if (_type == OCIssueTypeGroup)
@@ -249,7 +249,7 @@
 	}
 }
 
-#pragma mark - Multiple choice
+// MARK: - Multiple choice
 - (void)selectChoice:(OCIssueChoice *)choice
 {
 	BOOL madeDecision = NO;
@@ -302,7 +302,7 @@
 	}
 }
 
-#pragma mark - Decision management
+// MARK: - Decision management
 - (void)_childIssueMadeDecision:(OCIssue *)childIssue
 {
 	if (!_ignoreChildEvents)
@@ -440,7 +440,7 @@
 	return (descriptionString);
 }
 
-#pragma mark - Handling
+// MARK: - Handling
 - (void)appendIssueHandler:(OCIssueHandler)issueHandler
 {
 	if (_issueHandler == nil)
@@ -459,7 +459,7 @@
 	}
 }
 
-#pragma mark - Signature
+// MARK: - Signature
 - (OCIssueSignature)signature
 {
 	NSMutableString *signatureString = [NSMutableString stringWithFormat:@"%lu:%lu:%@:%@:", (unsigned long)_level, (unsigned long)_type, _localizedTitle, _localizedDescription];
@@ -499,7 +499,7 @@
 	return (signatureString);
 }
 
-#pragma mark - Filtering
+// MARK: - Filtering
 - (NSArray <OCIssue *> *)issuesWithLevelGreaterThanOrEqualTo:(OCIssueLevel)level
 {
 	return ([self.issues filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"level >= %@", @(level)]]);

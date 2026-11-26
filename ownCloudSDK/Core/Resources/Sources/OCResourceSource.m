@@ -60,7 +60,7 @@
 	}
 }
 
-#pragma mark - Event handling integration
+// MARK: - Event handling integration
 - (BOOL)shouldRegisterEventHandler
 {
 	return (NO);

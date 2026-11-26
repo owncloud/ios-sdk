@@ -77,7 +77,7 @@
 	return ([NSKeyedUnarchiver unarchiveObjectWithData:bookmarkData]);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -125,7 +125,7 @@
 	return ([NSKeyedArchiver archivedDataWithRootObject:self]);
 }
 
-#pragma mark - UUID string
+// MARK: - UUID string
 - (OCBookmarkUUIDString)uuidString
 {
 	if (_uuidString == nil)
@@ -136,7 +136,7 @@
 	return (_uuidString);
 }
 
-#pragma mark - Keychain access
+// MARK: - Keychain access
 - (NSData *)authenticationData
 {
 	if (_authenticationDataStorage == OCBookmarkAuthenticationDataStorageKeychain)
@@ -212,7 +212,7 @@
 	}
 }
 
-#pragma mark - User info
+// MARK: - User info
 - (NSMutableDictionary<NSString *,id<NSObject,NSSecureCoding>> *)userInfo
 {
 	@synchronized(self)
@@ -226,7 +226,7 @@
 	return (_userInfo);
 }
 
-#pragma mark - Convenience
+// MARK: - Convenience
 - (NSString *)userName
 {
 	if ((self.authenticationMethodIdentifier != nil) && (_authenticationData != nil))
@@ -264,7 +264,7 @@
 	return (primaryCertificate);
 }
 
-#pragma mark - Metadata storage
+// MARK: - Metadata storage
 - (NSError *)storeMetadata
 {
 	NSError *error = nil;
@@ -286,7 +286,7 @@
 	return (error);
 }
 
-#pragma mark - Avatar
+// MARK: - Avatar
 - (NSData *)avatarData
 {
 	@synchronized(self)
@@ -379,7 +379,7 @@
 	}
 }
 
-#pragma mark - Capabilities
+// MARK: - Capabilities
 - (void)addCapability:(OCBookmarkCapability)capability
 {
 	if (capability == nil)
@@ -421,7 +421,7 @@
 	return ([_capabilities containsObject:capability]);
 }
 
-#pragma mark - Certificate approval
+// MARK: - Certificate approval
 - (NSNotificationName)certificateUserApprovalUpdateNotificationName
 {
 	return ([@"OCBookmarkCertificateUserApprovalUpdateNotification." stringByAppendingString:_uuid.UUIDString]);
@@ -432,7 +432,7 @@
 	[NSNotificationCenter.defaultCenter postNotificationName:self.certificateUserApprovalUpdateNotificationName object:self];
 }
 
-#pragma mark - Data replacement
+// MARK: - Data replacement
 - (void)setValuesFrom:(OCBookmark *)sourceBookmark
 {
 	_uuid = sourceBookmark.uuid;
@@ -468,7 +468,7 @@
 	_lastUsername = userName;
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -568,7 +568,7 @@
 	// _authenticationData is not stored in the bookmark
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	NSData *authData = self.authenticationData;
@@ -600,7 +600,7 @@
 	]);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCBookmark *copiedBookmark = [OCBookmark new];
@@ -612,7 +612,7 @@
 
 @end
 
-#pragma mark - IPNotificationNames
+// MARK: - IPNotificationNames
 @implementation OCBookmark (IPNotificationNames)
 
 - (OCIPCNotificationName)coreUpdateNotificationName

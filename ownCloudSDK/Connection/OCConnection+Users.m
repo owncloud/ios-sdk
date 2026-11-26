@@ -31,7 +31,7 @@
 
 @implementation OCConnection (Users)
 
-#pragma mark - User info
+// MARK: - User info
 - (NSProgress *)retrieveLoggedInUserWithCompletionHandler:(void(^)(NSError *error, OCUser *loggedInUser))completionHandler
 {
 	return ([self retrieveLoggedInUserWithRequestCustomization:nil completionHandler:completionHandler]);

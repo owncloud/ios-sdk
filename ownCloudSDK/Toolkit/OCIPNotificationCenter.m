@@ -40,7 +40,7 @@ static BOOL sOCIPNotificationCenterLoggingEnabled = NO;
 	sOCIPNotificationCenterLoggingEnabled = loggingEnabled;
 }
 
-#pragma mark - Init / Dealloc / Singleton
+// MARK: - Init / Dealloc / Singleton
 + (OCIPNotificationCenter *)sharedNotificationCenter
 {
 	static dispatch_once_t onceToken;
@@ -78,7 +78,7 @@ static BOOL sOCIPNotificationCenterLoggingEnabled = NO;
 	}
 }
 
-#pragma mark - Low-level handling
+// MARK: - Low-level handling
 static void OCIPNotificationCenterCallback(CFNotificationCenterRef center, void *observer, CFNotificationName name, const void *object, CFDictionaryRef userInfo)
 {
 	OCIPNotificationCenter *notificationCenter = (__bridge OCIPNotificationCenter *)observer;
@@ -100,7 +100,7 @@ static void OCIPNotificationCenterCallback(CFNotificationCenterRef center, void 
 	}
 }
 
-#pragma mark - Add/Remove notification observers
+// MARK: - Add/Remove notification observers
 - (void)addObserver:(id)observer forName:(OCIPCNotificationName)name withHandler:(OCIPNotificationHandler)handler
 {
 	if (OCIPNotificationCenter.loggingEnabled)
@@ -167,7 +167,7 @@ static void OCIPNotificationCenterCallback(CFNotificationCenterRef center, void 
 	}
 }
 
-#pragma mark - Deliver notifications
+// MARK: - Deliver notifications
 - (void)deliverNotificationForName:(OCIPCNotificationName)name
 {
 	NSArray<id> *observers = nil;
@@ -229,7 +229,7 @@ static void OCIPNotificationCenterCallback(CFNotificationCenterRef center, void 
 	}
 }
 
-#pragma mark - Post notifications
+// MARK: - Post notifications
 - (void)postNotificationForName:(OCIPCNotificationName)name ignoreSelf:(BOOL)ignoreSelf
 {
 	if (OCIPNotificationCenter.loggingEnabled)
@@ -252,7 +252,7 @@ static void OCIPNotificationCenterCallback(CFNotificationCenterRef center, void 
 
 @end
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 @interface OCIPNotificationCenter (LogTagging) <OCLogTagging>
 @end
 

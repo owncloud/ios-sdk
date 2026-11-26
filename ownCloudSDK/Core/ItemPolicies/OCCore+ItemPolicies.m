@@ -238,7 +238,7 @@
 	return (nil);
 }
 
-#pragma mark - Policy processors
+// MARK: - Policy processors
 - (void)runProtectedPolicyProcessorsForTrigger:(OCItemPolicyProcessorTrigger)triggerMask
 {
 	[self beginActivity:@"Run policy processors"];
@@ -445,7 +445,7 @@
 	}
 }
 
-#pragma mark - IPC
+// MARK: - IPC
 - (OCIPCNotificationName)itemPoliciesChangedNotificationName
 {
 	return ([OCIPCNotificationNameItemPoliciesChangedPrefix stringByAppendingFormat:@".%@", self.bookmark.uuidString]);
@@ -478,7 +478,7 @@
 	[[OCIPNotificationCenter sharedNotificationCenter] removeObserver:self forName:self.itemPoliciesChangedNotificationName];
 }
 
-#pragma mark - Change notification
+// MARK: - Change notification
 - (void)postInternalItemPoliciesChangedNotificationForPolicy:(OCItemPolicy *)policy
 {
 	if ([policy.kind isEqual:OCItemPolicyKindAvailableOffline])
@@ -492,7 +492,7 @@
 	[NSNotificationCenter.defaultCenter postNotificationName:OCCoreItemPoliciesChangedNotification object:policy.kind];
 }
 
-#pragma mark - Invalidation and lazy loading
+// MARK: - Invalidation and lazy loading
 - (void)invalidateItemPolicies
 {
 	@synchronized(self->_itemPolicies)

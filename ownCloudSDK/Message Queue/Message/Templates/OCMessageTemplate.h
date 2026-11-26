@@ -35,7 +35,7 @@ typedef NSDictionary<OCMessageTemplateOptionKey,id>* OCMessageTemplateOptions;
 
 @interface OCMessageTemplate : NSObject
 
-#pragma mark - Template properties
+// MARK: - Template properties
 @property(strong) OCMessageTemplateIdentifier identifier;
 @property(strong,nullable) NSString *categoryName;
 
@@ -43,10 +43,10 @@ typedef NSDictionary<OCMessageTemplateOptionKey,id>* OCMessageTemplateOptions;
 
 @property(strong,nullable) OCMessageTemplateOptions options;
 
-#pragma mark - Template creation
+// MARK: - Template creation
 + (instancetype)templateWithIdentifier:(OCMessageTemplateIdentifier)identifier categoryName:(nullable NSString *)categoryName choices:(NSArray<OCMessageChoice *> *)choices options:(nullable OCMessageTemplateOptions)options;
 
-#pragma mark - Template management
+// MARK: - Template management
 + (void)registerTemplates:(NSArray<OCMessageTemplate *> *)syncIssueTemplates;
 + (nullable OCMessageTemplate *)templateForIdentifier:(OCMessageTemplateIdentifier)templateIdentifier;
 + (nullable NSArray<OCMessageTemplate *> *)templates;

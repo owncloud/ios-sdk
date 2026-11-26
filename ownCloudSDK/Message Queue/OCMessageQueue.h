@@ -53,34 +53,34 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong,nonatomic,readonly) NSArray<OCMessage *> *messages; //!< Messages in the queue
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithStorage:(nullable OCKeyValueStore *)storage;
 
-#pragma mark - Queue
+// MARK: - Queue
 - (void)enqueue:(OCMessage *)message; //!< Adds a message and submits it to handling - takes care of avoiding duplicates based on UUID
 - (void)dequeue:(OCMessage *)message; //!< Removes a message from the queue, cancelling presentation if its already presented
 - (void)dequeueAllMessagesForBookmarkUUID:(OCBookmarkUUID)bookmarkUUID; //!< Removes all messages from the queue targeted at bookmarkUUID.
 
 - (nullable OCMessage *)messageWithUUID:(OCMessageUUID)messageUUID; //!< Retrieves the message with the given UUID
 
-#pragma mark - Queue Handling
+// MARK: - Queue Handling
 - (void)setNeedsMessageHandling; //!< Triggers presentation and response handling
 
-#pragma mark - Issue resolution
+// MARK: - Issue resolution
 - (void)resolveIssuesForError:(NSError *)error forBookmarkUUID:(OCBookmarkUUID)bookmarkUUID; //!< Auto-resolves those issue messages where choices can be automatically picked following the resolution of an error
 - (void)resolveMessage:(OCMessage *)message withChoice:(OCMessageChoice *)choice; //!< Signals resolution of an issue message with a given choice
 
-#pragma mark - Presentation
+// MARK: - Presentation
 - (void)addPresenter:(OCMessagePresenter *)presenter NS_SWIFT_NAME(add(presenter:));
 - (void)removePresenter:(OCMessagePresenter *)presenter  NS_SWIFT_NAME(remove(presenter:));
 
 - (void)present:(OCMessage *)message withPresenter:(OCMessagePresenter *)presenter;
 
-#pragma mark - Auto resolver
+// MARK: - Auto resolver
 - (void)addAutoResolver:(id<OCMessageAutoResolver>)autoResolver NS_SWIFT_NAME(add(autoResolver:)); //!< Adds a response handler, but only keeps a weak reference.
 - (void)removeAutoResolver:(id<OCMessageAutoResolver>)autoResolver NS_SWIFT_NAME(remove(autoResolver:)); //!< Removes a response handler.
 
-#pragma mark - Response handling
+// MARK: - Response handling
 - (void)addResponseHandler:(id<OCMessageResponseHandler>)responseHandler NS_SWIFT_NAME(add(responseHandler:)); //!< Adds a response handler, but only keeps a weak reference.
 - (void)removeResponseHandler:(id<OCMessageResponseHandler>)responseHandler NS_SWIFT_NAME(remove(responseHandler:)); //!< Removes a response handler.
 

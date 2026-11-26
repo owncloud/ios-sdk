@@ -27,7 +27,7 @@
 #import "NSArray+OCFiltering.h"
 #import "OCMacros.h"
 
-#pragma mark - Record definition
+// MARK: - Record definition
 @interface OCDataSourceCompositionRecord : NSObject
 
 @property(assign) NSRange itemRange;
@@ -49,7 +49,7 @@
 
 @end
 
-#pragma mark - Composition
+// MARK: - Composition
 @interface OCDataSourceComposition ()
 {
 	NSMutableArray<OCDataSourceCompositionRecord *> *_sourceRecords;
@@ -110,7 +110,7 @@
 	return (self);
 }
 
-#pragma mark - Filter and sorting helpers
+// MARK: - Filter and sorting helpers
 + (OCDataSourceItemFilter)itemFilterWithItemRetrieval:(BOOL)itemRetrieval fromRecordFilter:(OCDataSourceItemRecordFilter)itemRecordFilter
 {
 	return (^(OCDataSource *source, OCDataItemReference itemRef) {
@@ -217,7 +217,7 @@
 	}
 }
 
-#pragma mark - Sources
+// MARK: - Sources
 - (NSMutableArray<OCDataSourceCompositionRecord *> *)_sourceRecordsForNewSources:(NSArray<OCDataSource *> *)sources
 {
 	NSMutableArray<OCDataSourceCompositionRecord *> *sourceRecords = [NSMutableArray new];
@@ -310,7 +310,7 @@
 	[self setNeedsCompositionUpdate];
 }
 
-#pragma mark - Composition
+// MARK: - Composition
 - (dispatch_queue_t)compositionQueue
 {
 	return (_compositionQueue);
@@ -507,7 +507,7 @@
 	}
 }
 
-#pragma mark - Forwarding to underlying data sources
+// MARK: - Forwarding to underlying data sources
 - (OCDataSource *)dataSourceForItemReference:(OCDataItemReference)itemRef
 {
 	@synchronized(_subscriptions)
@@ -574,7 +574,7 @@
 @end
 
 
-#pragma mark - Record implementation
+// MARK: - Record implementation
 @implementation OCDataSourceCompositionRecord
 
 - (instancetype)initWithSource:(OCDataSource *)source composition:(OCDataSourceComposition *)composition

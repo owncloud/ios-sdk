@@ -73,7 +73,7 @@
 	return (_identifier == nil);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, jobID: %@, location: %@, isForQuery: %d, representedJobIDs: %@>", NSStringFromClass(self.class), self, _identifier, _location, self.isForQuery, self.representedJobIDs]);

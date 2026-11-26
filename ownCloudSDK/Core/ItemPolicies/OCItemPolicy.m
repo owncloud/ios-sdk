@@ -73,7 +73,7 @@
 	return ([self initWithKind:kind condition:condition]);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

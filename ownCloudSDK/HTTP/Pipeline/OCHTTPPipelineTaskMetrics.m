@@ -27,7 +27,7 @@
 
 @implementation OCHTTPPipelineTaskMetrics
 
-#pragma mark - Size metrics
+// MARK: - Size metrics
 + (NSUInteger)lengthOfHeaderDictionary:(nullable NSDictionary<NSString *, NSString *> *)headerDict method:(nullable NSString *)method url:(nullable NSURL *)url
 {
 	__block NSUInteger totalLength = 0;
@@ -48,7 +48,7 @@
 	return (totalLength);
 }
 
-#pragma mark - Composition
+// MARK: - Composition
 - (instancetype)initWithURLSessionTaskMetrics:(NSURLSessionTaskMetrics *)urlSessionTaskMetrics
 {
 	if ((self = [super init]) != nil)
@@ -113,7 +113,7 @@
 	_hostname = urlSessionTask.currentRequest.URL.host;
 }
 
-#pragma mark - Computed properties
+// MARK: - Computed properties
 - (NSNumber *)receivedBytesPerSecond
 {
 	if ((_totalResponseSizeBytes != nil) && (_responseReceiveTimeInterval != nil))
@@ -144,7 +144,7 @@
 	return (nil);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

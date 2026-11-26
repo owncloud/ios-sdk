@@ -43,14 +43,14 @@ typedef BOOL(^OCHTTPCookieStorageCookieFilter)(NSHTTPCookie *cookie); //!< Cooki
 //@property(nullable,readonly,strong) OCKeyValueStore *keyValueStore;
 //@property(nullable,readonly,strong) OCKeyValueStoreKey storageKey;
 //
-//#pragma mark - Init
+//// MARK: - Init
 //- (instancetype)initWithKeyValueStore:(nullable OCKeyValueStore *)keyValueStore key:(nullable OCKeyValueStoreKey)storageKey;
 
-#pragma mark - HTTP
+// MARK: - HTTP
 - (void)addCookiesForPipeline:(nullable OCHTTPPipeline *)pipeline partitionID:(nullable OCHTTPPipelinePartitionID)partitionID toRequest:(OCHTTPRequest *)request;
 - (void)extractCookiesForPipeline:(nullable OCHTTPPipeline *)pipeline partitionID:(nullable OCHTTPPipelinePartitionID)partitionID fromResponse:(OCHTTPResponse *)response;
 
-#pragma mark - Storage
+// MARK: - Storage
 - (void)storeCookies:(NSArray<NSHTTPCookie *> *)cookies forPipeline:(nullable OCHTTPPipeline *)pipeline partitionID:(nullable OCHTTPPipelinePartitionID)partitionID;
 - (nullable NSArray<NSHTTPCookie *> *)retrieveCookiesForPipeline:(OCHTTPPipeline *)pipeline partitionID:(OCHTTPPipelinePartitionID)partitionID url:(NSURL *)url;
 

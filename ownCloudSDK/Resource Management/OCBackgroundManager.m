@@ -59,7 +59,7 @@
 	return (sharedBackgroundManager);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -85,7 +85,7 @@
 	self.delegate = nil;
 }
 
-#pragma mark - Accessors
+// MARK: - Accessors
 - (void)setDelegate:(id<OCBackgroundManagerDelegate>)delegate
 {
 	_delegate = delegate;
@@ -93,7 +93,7 @@
 	[self updateIsBackgrounded];
 }
 
-#pragma mark - Determining state
+// MARK: - Determining state
 - (BOOL)_isBackgroundedComputed
 {
 	if (OCProcessManager.isProcessExtension)
@@ -218,7 +218,7 @@
 	}
 }
 
-#pragma mark - Remaining time
+// MARK: - Remaining time
 - (NSTimeInterval)backgroundTimeRemaining
 {
 	if (_delegate != nil)
@@ -229,7 +229,7 @@
 	return (NSTimeIntervalSince1970);
 }
 
-#pragma mark - Start and end background tasks
+// MARK: - Start and end background tasks
 - (BOOL)startTask:(OCBackgroundTask *)task
 {
 	BOOL taskStarted = NO;
@@ -299,7 +299,7 @@
 	}
 }
 
-#pragma mark - Tagging
+// MARK: - Tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"BGMAN"]);

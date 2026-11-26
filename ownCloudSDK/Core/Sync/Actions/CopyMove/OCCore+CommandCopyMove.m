@@ -28,7 +28,7 @@
 
 @implementation OCCore (CommandCopyMove)
 
-#pragma mark - Commands
+// MARK: - Commands
 - (nullable NSProgress *)copyItem:(OCItem *)item to:(OCItem *)parentItem withName:(NSString *)name options:(nullable NSDictionary<OCCoreOption,id> *)options resultHandler:(nullable OCCoreActionResultHandler)resultHandler
 {
 	if ((item == nil) || (name == nil) || (parentItem == nil)) { return(nil); }

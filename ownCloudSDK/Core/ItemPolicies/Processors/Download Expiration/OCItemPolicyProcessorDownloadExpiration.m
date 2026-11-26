@@ -67,7 +67,7 @@
 	return (self);
 }
 
-#pragma mark - Parameters
+// MARK: - Parameters
 - (BOOL)enabled
 {
 	return (((NSNumber *)[self classSettingForOCClassSettingsKey:OCClassSettingsKeyItemPolicyLocalCopyExpirationEnabled]).boolValue);
@@ -85,7 +85,7 @@
 	return (60 * 60 * 24 * 7); // 7 days
 }
 
-#pragma mark - Computation
+// MARK: - Computation
 + (NSNumber *)_capacityForKey:(NSURLResourceKey)urlResourceKey error:(NSError **)outError
 {
 	NSError *error = nil;
@@ -139,7 +139,7 @@
 //	}
 //}
 
-#pragma mark - Condition creation and refresh
+// MARK: - Condition creation and refresh
 - (void)_refreshCleanupCondition
 {
 	if (self.enabled)
@@ -169,7 +169,7 @@
 	}
 }
 
-#pragma mark - Trigger
+// MARK: - Trigger
 - (OCItemPolicyProcessorTrigger)triggerMask
 {
 	if (self.enabled)
@@ -181,13 +181,13 @@
 	return (0); // Disabled
 }
 
-#pragma mark - Events
+// MARK: - Events
 - (void)willEnterTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 	[self _refreshCleanupCondition];
 }
 
-#pragma mark - Cleanup handling
+// MARK: - Cleanup handling
 - (void)performCleanupOn:(OCItem *)cleanupItem withTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 	if ((cleanupItem.activeSyncRecordIDs.count == 0) && // Make sure there's no still ongoing sync activity (like f.ex. a Delete that hasn't completed yet) before removal

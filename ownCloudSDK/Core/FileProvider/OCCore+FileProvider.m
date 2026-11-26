@@ -32,7 +32,7 @@
 
 @implementation OCCore (FileProvider)
 
-#pragma mark - Fileprovider tools
+// MARK: - Fileprovider tools
 - (void)retrieveItemFromDatabaseForLocalID:(OCLocalID)localID completionHandler:(void(^)(NSError * __nullable error, OCSyncAnchor __nullable syncAnchor, OCItem * __nullable itemFromDatabase))completionHandler
 {
 	[self queueBlock:^{
@@ -56,7 +56,7 @@
 	}];
 }
 
-#pragma mark - Singal changes for items
+// MARK: - Singal changes for items
 - (void)signalChangesToFileProviderForItems:(NSArray <OCItem *> *)changedItems
 {
 	if (self.postFileProviderNotifications)

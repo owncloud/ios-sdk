@@ -38,18 +38,18 @@ NS_ASSUME_NONNULL_BEGIN
 @property(strong) NSArray<OCBookmark *> *bookmarks;
 @property(readonly,nonatomic) NSURL *bookmarkStoreURL;
 
-#pragma mark - Shared instance
+// MARK: - Shared instance
 @property(class, readonly, strong, nonatomic) OCBookmarkManager *sharedBookmarkManager;
 
-#pragma mark - Bookmark storage
+// MARK: - Bookmark storage
 - (void)loadBookmarks;
 - (void)saveBookmarks;
 
-#pragma mark - Change notification
+// MARK: - Change notification
 - (void)postLocalChangeNotification; //!< Posts a notification to observers in the current process that the bookmark list has changed. You usually don't have to call this. OCBookmarkManager will call this method when needed, so you usually shouldn't call this method.
 - (void)postRemoteChangeNotification;//!< Posts a notification to observers in other processes that the bookmark list has changed. You usually don't have to call this. OCBookmarkManager will call this method when needed, so you usually shouldn't call this method.
 
-#pragma mark - List mutations
+// MARK: - List mutations
 - (void)addBookmark:(OCBookmark *)bookmark;
 - (void)removeBookmark:(OCBookmark *)bookmark;
 
@@ -59,10 +59,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)replaceBookmarks:(NSArray<OCBookmark *> *)bookmarks; //!< Replace current .bookmarks with the provided bookmarks, update .bookmarksDatasource and -saveBookmarks.
 
-#pragma mark - Data sources
+// MARK: - Data sources
 @property(readonly, nonatomic, strong) OCDataSource *bookmarksDatasource;
 
-#pragma mark - Acessing bookmarks
+// MARK: - Acessing bookmarks
 - (nullable OCBookmark *)bookmarkAtIndex:(NSUInteger)index;
 - (nullable OCBookmark *)bookmarkForUUID:(OCBookmarkUUID)uuid;
 - (nullable OCBookmark *)bookmarkForUUIDString:(OCBookmarkUUIDString)uuidString;

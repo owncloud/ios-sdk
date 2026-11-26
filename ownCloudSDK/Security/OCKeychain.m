@@ -27,7 +27,7 @@
 
 @implementation OCKeychain
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithAccessGroupIdentifier:(NSString *)accessGroupIdentifier
 {
 	if ((self = [super init]) != nil)
@@ -240,7 +240,7 @@
 	return (error);
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"Keychain"]);

@@ -75,7 +75,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]);
 }
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithItem:(OCItem *)item options:(NSDictionary<OCCoreOption,id> *)options
 {
 	if ((self = [super initWithItem:item]) != nil)
@@ -100,7 +100,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	OCItem *item;
@@ -767,13 +767,13 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resolutionError);
 }
 
-#pragma mark - Restore progress
+// MARK: - Restore progress
 - (OCItem *)itemToRestoreProgressRegistrationFor
 {
 	return (self.archivedServerItem);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	return ([self generateLaneTagsFromItems:@[
@@ -781,7 +781,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]]);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)internalsDescription
 {
 	if (self.options[OCCoreOptionDownloadTriggerID] != nil)
@@ -792,7 +792,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (nil);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	self.options = [decoder decodeObjectOfClasses:OCEvent.safeClasses forKey:@"options"];

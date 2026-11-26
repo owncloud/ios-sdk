@@ -51,7 +51,7 @@ typedef void(^OCChecksumVerificationCompletionHandler)(NSError *error, BOOL isVa
 - (instancetype)initFromHeaderString:(OCChecksumHeaderString)headerString;
 - (instancetype)initWithAlgorithmIdentifier:(OCChecksumAlgorithmIdentifier)algorithmIdentifier checksum:(OCChecksumString)checksum;
 
-#pragma mark - Computations
+// MARK: - Computations
 + (void)computeForFile:(NSURL *)fileURL checksumAlgorithm:(OCChecksumAlgorithmIdentifier)algorithmIdentifier completionHandler:(OCChecksumComputationCompletionHandler)completionHandler;
 - (void)verifyForFile:(NSURL *)fileURL completionHandler:(OCChecksumVerificationCompletionHandler)completionHandler;
 

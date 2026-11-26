@@ -28,7 +28,7 @@
 
 @implementation OCHTTPDAVMultistatusResponse
 
-#pragma mark - OCXMLObjectCreation conformance
+// MARK: - OCXMLObjectCreation conformance
 + (NSString *)xmlElementNameForObjectCreation
 {
 	return (@"d:response");
@@ -97,7 +97,7 @@
 	return (response);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initResponseForPath:(OCPath)path withValuesForPropByStatusCode:(NSDictionary <OCHTTPStatus *, NSDictionary <NSString *, id> *> *)valueForPropByStatusCode
 {
 	if ((self = [super init]) != nil)

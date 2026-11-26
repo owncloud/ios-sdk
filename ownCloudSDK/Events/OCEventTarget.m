@@ -40,7 +40,7 @@
 @synthesize userInfo = _userInfo;
 @synthesize ephermalUserInfo = _ephermalUserInfo;
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)eventTargetWithEventHandlerIdentifier:(OCEventHandlerIdentifier)eventHandlerIdentifier userInfo:(NSDictionary *)userInfo ephermalUserInfo:(NSDictionary *)ephermalUserInfo
 {
 	return ([[self alloc] initWithEventHandlerIdentifier:eventHandlerIdentifier userInfo:userInfo ephermalUserInfo:ephermalUserInfo]);
@@ -76,7 +76,7 @@
 	return (self);
 }
 
-#pragma mark - Event handler
+// MARK: - Event handler
 - (void)handleEvent:(OCEvent *)event sender:(id)sender
 {
 	if (_eventHandlerBlock == nil)
@@ -98,7 +98,7 @@
 	}
 }
 
-#pragma mark - Convenience
+// MARK: - Convenience
 - (void)handleError:(NSError *)error type:(OCEventType)type uuid:(nullable OCEventUUID)uuid sender:(id)sender
 {
 	OCEvent *event = [OCEvent eventForEventTarget:self type:type uuid:uuid attributes:nil];
@@ -108,7 +108,7 @@
 	[self handleEvent:event sender:sender];
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

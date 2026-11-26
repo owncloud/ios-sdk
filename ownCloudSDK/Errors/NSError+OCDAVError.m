@@ -35,7 +35,7 @@ static NSErrorUserInfoKey OCDAVErrorHeaderMessageKey = @"OCDavErrorHeaderMessage
 
 @implementation NSError (OCDAVError)
 
-#pragma mark - OCXMLObjectCreation
+// MARK: - OCXMLObjectCreation
 + (NSString *)xmlElementNameForObjectCreation
 {
 	return (@"d:error");
@@ -100,7 +100,7 @@ static NSErrorUserInfoKey OCDAVErrorHeaderMessageKey = @"OCDavErrorHeaderMessage
 	return (davError);
 }
 
-#pragma mark - Error message provider
+// MARK: - Error message provider
 + (void)load
 {
 	[self registerOCDAVErrorUserInfoValueProvider];
@@ -167,7 +167,7 @@ static NSErrorUserInfoKey OCDAVErrorHeaderMessageKey = @"OCDavErrorHeaderMessage
 }
 
 
-#pragma mark - Convenience accessors
+// MARK: - Convenience accessors
 - (BOOL)isDAVException
 {
 	return ([self.domain isEqual:OCDAVErrorDomain]);

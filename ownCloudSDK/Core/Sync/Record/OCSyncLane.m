@@ -43,7 +43,7 @@
 	return (self);
 }
 
-#pragma mark - Tag interface
+// MARK: - Tag interface
 - (BOOL)coversTags:(nullable NSSet <OCSyncLaneTag> *)tags prefixMatches:(nullable NSUInteger *)outPrefixMatches identicalTags:(nullable NSUInteger *)outIdenticalMatches
 {
 	NSUInteger identicalMatches = 0, prefixMatches = 0;
@@ -99,7 +99,7 @@
 	}
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -126,7 +126,7 @@
 	[coder encodeObject:_tags forKey:@"tags"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, identifier: %@%@, tags: %@>", NSStringFromClass(self.class), self, _identifier, ((_afterLanes.count>0) ? [NSString stringWithFormat:@", afterLanes=%@", _afterLanes] : @""), _tags]);

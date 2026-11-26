@@ -196,7 +196,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resultInstruction);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	return ([self generateLaneTagsFromItems:@[
@@ -205,7 +205,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]]);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	_updateProperties = [decoder decodeObjectOfClasses:[[NSSet alloc] initWithObjects:NSArray.class, NSString.class, nil] forKey:@"updateProperties"];

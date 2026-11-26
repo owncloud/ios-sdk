@@ -29,7 +29,7 @@
 @class OCItem;
 @class OCQueryFilter;
 
-#pragma mark - Protocol
+// MARK: - Protocol
 @protocol OCQueryFilter <NSObject>
 
 - (BOOL)query:(OCQuery *)query shouldIncludeItem:(OCItem *)item; //!< Returns YES if the item should be part of the query result, NO if it should not be.
@@ -39,11 +39,11 @@
 
 @end
 
-#pragma mark - Types
+// MARK: - Types
 typedef NSString* OCQueryFilterIdentifier; //!< NSString representing a query filter's identifier.
 typedef BOOL(^OCQueryFilterHandler)(OCQuery *query, OCQueryFilter *filter, OCItem *item);  //!< Block used to filter query results. Returns YES if an item should be included in the results, NO otherwise.
 
-#pragma mark - Convenience class
+// MARK: - Convenience class
 @interface OCQueryFilter : NSObject <OCQueryFilter>
 {
 	OCQueryFilterHandler _filterHandler;

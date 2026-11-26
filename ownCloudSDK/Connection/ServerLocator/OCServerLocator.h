@@ -35,11 +35,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCServerLocator : NSObject <OCClassSettingsSupport>
 
-#pragma mark - Locator retrieval
+// MARK: - Locator retrieval
 @property(class,nonatomic,readonly,strong,nullable) OCServerLocatorIdentifier useServerLocatorIdentifier;
 + (nullable OCServerLocator *)serverLocatorForIdentifier:(nullable OCServerLocatorIdentifier)useLocatorIdentifier;
 
-#pragma mark - Properties
+// MARK: - Properties
 @property(strong,nullable) NSURL *url;
 @property(strong,nullable) NSString *userName;
 

@@ -28,7 +28,7 @@
 
 @interface OCQuery (Internal)
 
-#pragma mark - Update full results
+// MARK: - Update full results
 - (void)setFullQueryResults:(NSMutableArray <OCItem *> *)fullQueryResults;
 - (NSMutableArray <OCItem *> *)fullQueryResults;
 
@@ -36,21 +36,21 @@
 
 - (OCCoreItemList *)fullQueryResultsItemList;
 
-#pragma mark - Data source
+// MARK: - Data source
 - (void)updateDataSourceSpecialItemsForItems:(NSArray<OCItem *> *)items;
 
-#pragma mark - Update processed results
+// MARK: - Update processed results
 - (void)updateProcessedResultsIfNeeded:(BOOL)ifNeeded;
 - (OCDataSourceState)_dataSourceState;
 
-#pragma mark - Needs recomputation
+// MARK: - Needs recomputation
 - (void)performUpdates:(dispatch_block_t)updates;
 - (void)beginUpdates;
 - (void)endUpdates;
 
 - (void)setNeedsRecomputation;
 
-#pragma mark - Queue
+// MARK: - Queue
 - (void)queueBlock:(dispatch_block_t)block;
 
 @end

@@ -31,7 +31,7 @@
 #import "OCHTTPRequest+JSON.h"
 #import "NSError+OCError.h"
 
-#pragma mark - Internal OA2 keys
+// MARK: - Internal OA2 keys
 typedef NSString* OIDCDictKeyPath;
 static OIDCDictKeyPath OIDCKeyPathClientRegistrationResponseSerialized	= @"clientRegistrationResponseSerialized";
 static OIDCDictKeyPath OIDCKeyPathClientRegistrationEndpointURL 	= @"clientRegistrationEndpointURL";
@@ -50,7 +50,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	NSString *_clientSecret;
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (void)load
 {
 	// Automatically register
@@ -97,7 +97,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	}];
 }
 
-#pragma mark - Identification
+// MARK: - Identification
 + (OCAuthenticationMethodType)type
 {
 	return (OCAuthenticationMethodTypeToken);
@@ -113,7 +113,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	return (@"OpenID Connect");
 }
 
-#pragma mark - OAuth2 extensions
+// MARK: - OAuth2 extensions
 - (NSURL *)authorizationEndpointURLForConnection:(OCConnection *)connection options:(OCAuthenticationMethodDetectionOptions)options
 {
 	NSString *authorizationEndpointURLString;
@@ -296,7 +296,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	return ([self classSettingForOCClassSettingsKey:OCAuthenticationMethodOpenIDConnectPrompt]);
 }
 
-#pragma mark - Dynamic Client Registration
+// MARK: - Dynamic Client Registration
 - (void)registerClientWithRegistrationEndpointURL:(NSURL *)registrationEndpointURL connection:(OCConnection *)connection completionHandler:(void(^)(NSError *error))completionHandler
 {
 	NSError *error = nil;
@@ -620,7 +620,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	_clientSecret = nil;
 }
 
-#pragma mark - Authentication Method Detection
+// MARK: - Authentication Method Detection
 + (NSURL *)_openIDConfigurationURLForConnection:(OCConnection *)connection options:(nullable OCAuthenticationMethodDetectionOptions)options
 {
 	OCAuthenticationMethodDetectionOptions detectionOptions = @{ OCConnectionEndpointURLOptionWellKnownSubPath : @"openid-configuration" };
@@ -737,7 +737,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	}
 }
 
-#pragma mark - Requests
+// MARK: - Requests
 - (void)sendTokenRequestToConnection:(OCConnection *)connection withParameters:(NSDictionary<NSString*,NSString*> *)parameters options:(nullable OCAuthenticationMethodDetectionOptions)options requestType:(OCAuthenticationOAuth2TokenRequestType)requestType completionHandler:(void(^)(NSError *error, NSDictionary *jsonResponseDict, NSData *authenticationData))completionHandler
 {
 	[super sendTokenRequestToConnection:connection withParameters:parameters options:options requestType:requestType completionHandler:^(NSError *error, NSDictionary *jsonResponseDict, NSData *authenticationData) {
@@ -776,7 +776,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	return ([super sendClientIDAndSecretInPOSTBodyForConnection:connection]);
 }
 
-#pragma mark - Generate bookmark authentication data
+// MARK: - Generate bookmark authentication data
 - (NSDictionary<NSString *,NSString *> *)prepareAuthorizationRequestParameters:(NSDictionary<NSString *,NSString *> *)parameters forConnection:(OCConnection *)connection options:(OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options
 {
 	NSString *username;

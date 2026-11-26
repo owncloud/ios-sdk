@@ -35,14 +35,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong) NSString *rule;
 
-#pragma mark - Creation
+// MARK: - Creation
 + (instancetype)ruleWithCertificate:(OCCertificate *)certificate newCertificate:(nullable OCCertificate *)newCertificate rule:(NSString *)rule;
 
-#pragma mark - Evaluation
+// MARK: - Evaluation
 - (void)evaluateRuleWithCompletionHandler:(void(^)(BOOL passedCheck))completionHandler; //!< Evaluates the provided rule and calls the completion handler when done.
 - (BOOL)evaluateRule; //!< Helper method to evaluate the provided rule synchronously. Use the async version instead whenever possible.
 
-#pragma mark - Computed values
+// MARK: - Computed values
 - (BOOL)certificatesHaveIdenticalParents; //!< YES if the parents of both certificate and newCertificate are identical.
 - (BOOL)parentCertificatesHaveIdenticalPublicKeys; //!< YES if the parents of both certificate and newCertificate have identical public keys.
 

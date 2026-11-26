@@ -65,7 +65,7 @@
 @class OCCoreConnectionStatusSignalProvider;
 @class OCCoreServerStatusSignalProvider;
 
-#pragma mark - Types
+// MARK: - Types
 typedef NS_ENUM(NSUInteger, OCCoreState)
 {
 	OCCoreStateStopped,	//!< The core is stopped and can't be used. (if you do, expect things to break)
@@ -142,7 +142,7 @@ typedef NSError * _Nullable (^OCCoreImportTransformation)(NSURL *sourceURL);
 typedef NSString* OCCoreOption NS_TYPED_ENUM;
 typedef id<NSObject> OCCoreItemTracking;
 
-#pragma mark - Delegate
+// MARK: - Delegate
 @protocol OCCoreDelegate <NSObject>
 
 - (void)core:(OCCore *)core handleError:(nullable NSError *)error issue:(nullable OCIssue *)issue;
@@ -152,7 +152,7 @@ typedef id<NSObject> OCCoreItemTracking;
 
 @end
 
-#pragma mark - Class
+// MARK: - Class
 @interface OCCore : NSObject <OCEventHandler, OCClassSettingsSupport, OCLogTagging, OCProgressResolver>
 {
 	OCBookmark *_bookmark;
@@ -350,31 +350,31 @@ typedef id<NSObject> OCCoreItemTracking;
 
 @property(readonly,strong,nonatomic) OCMessageQueue *messageQueue;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init NS_UNAVAILABLE; //!< Always returns nil. Please use the designated initializer instead.
 - (instancetype)initWithBookmark:(OCBookmark *)bookmark NS_DESIGNATED_INITIALIZER;
 
 - (void)unregisterEventHandler; //!< Unregisters the core as an event handler. Should only be called after the core has been stopped and called the completionHandler. This call is needed to clear the last reference to the core and remove it from memory.
 
-#pragma mark - Start / Stop Core
+// MARK: - Start / Stop Core
 - (void)startWithCompletionHandler:(nullable OCCompletionHandler)completionHandler;
 - (void)stopWithCompletionHandler:(nullable OCCompletionHandler)completionHandler;
 
-#pragma mark - Query
+// MARK: - Query
 - (void)startQuery:(OCCoreQuery *)query;	//!< Starts a query
 - (void)reloadQuery:(OCCoreQuery *)query;	//!< Asks the core to reach out to the server and request a new list of items for the query
 - (void)stopQuery:(OCCoreQuery *)query;		//!< Stops a query
 
-#pragma mark - Progress tracking
+// MARK: - Progress tracking
 - (void)registerProgress:(NSProgress *)progress forItem:(OCItem *)item;   //!< Registers a progress object for an item. Once the progress is finished, it's unregistered automatically.
 - (void)unregisterProgress:(NSProgress *)progress forItem:(OCItem *)item; //!< Unregisters a progress object for an item
 
 - (nullable NSArray<NSProgress *> *)progressForItemWithLocalID:(nullable OCLocalID)localID matchingEventType:(OCEventType)eventType; //!< Returns the registered progress objects for a specific eventType for an item. Specifying eventType OCEventTypeNone will return all registered progress objects for the item.
 
-#pragma mark - Error handling
+// MARK: - Error handling
 - (BOOL)sendError:(nullable NSError *)error issue:(nullable OCIssue *)issue; //!< If YES is returned, the error was sent to the OCCoreDelegate. If NO is returned, the error was not sent to the OCCoreDelegate.
 
-#pragma mark - Item lookup and information
+// MARK: - Item lookup and information
 - (nullable OCCoreItemTracking)trackItemAtLocation:(OCLocation *)location trackingHandler:(void(^)(NSError * _Nullable error, OCItem * _Nullable item, BOOL isInitial))trackingHandler; //!< Retrieve an item at the specified path from cache and receive updates via the trackingHandler. The returned OCCoreItemTracking object needs to be retained by the caller. Releasing it will end the tracking. This method is a convenience method wrapping cache retrieval, regular and custom queries under the hood.
 - (nullable OCCoreItemTracking)trackItemWithCondition:(OCQueryCondition *)queryCondition trackingHandler:(void(^)(NSError * _Nullable error, OCItem * _Nullable item, BOOL isInitial))trackingHandler; //!< Like -trackItemAtLocation:trackingHandler:, but backed by a query condition. The returned OCCoreItemTracking object needs to be retained by the caller. Releasing it will end the tracking.
 
@@ -384,7 +384,7 @@ typedef id<NSObject> OCCoreItemTracking;
 - (nullable OCItem *)cachedItemInParent:(OCItem *)parentItem withName:(NSString *)name isDirectory:(BOOL)isDirectory error:(__autoreleasing NSError * _Nullable * _Nullable)outError; //!< If one exists, returns the item with the provided name in the parent directory represented by parentItem.
 - (nullable NSURL *)localCopyOfItem:(OCItem *)item;		//!< Returns the local URL of the item if a local copy exists.
 
-#pragma mark - Item location & directory lifecycle
+// MARK: - Item location & directory lifecycle
 - (NSURL *)localURLForItem:(OCItem *)item;			//!< Returns the local URL of the item, including the file itself. Also returns a URL for items that don't have a local copy. Please use -localCopyOfItem: if you'd like to check for a local copy and retrieve its URL in one go.
 - (NSURL *)localParentDirectoryURLForItem:(OCItem *)item;	//!< Returns the local URL of the parent directory of the item.
 
@@ -395,7 +395,7 @@ typedef id<NSObject> OCCoreItemTracking;
 - (nullable NSError *)deleteDirectoryForItem:(OCItem *)item; 		//!< Deletes the directory for the item
 - (nullable NSError *)renameDirectoryFromItem:(OCItem *)fromItem forItem:(OCItem *)toItem adjustLocalMetadata:(BOOL)adjustLocalMetadata; //!< Renames the directory of a (placeholder) item to be usable by another item
 
-#pragma mark - Drives
+// MARK: - Drives
 @property(readonly,nonatomic) BOOL useDrives; //!< Returns YES if this account is drive-based (oCIS) rather than driven by a single WebDAV endpoint (OC10)
 
 - (void)subscribeToDrive:(OCDrive *)drive; //!< Subscribes to a drive. The metadata for subscribed drives are actively kept up-to-date. [TBD]
@@ -407,16 +407,16 @@ typedef id<NSObject> OCCoreItemTracking;
 
 @property(strong,readonly,nullable,nonatomic) OCDrive *personalDrive;
 
-#pragma mark - App Providers
+// MARK: - App Providers
 @property(readonly,nullable,nonatomic) OCAppProvider *appProvider;
 
-#pragma mark - Item usage
+// MARK: - Item usage
 - (void)registerUsageOfItem:(OCItem *)item completionHandler:(nullable OCCompletionHandler)completionHandler; //!< Registers that the item has been used by the user, updating the locally tracked OCItem.lastUsed date with the current date and time.
 
-#pragma mark - Indicating activity requiring the core
+// MARK: - Indicating activity requiring the core
 - (void)performInRunningCore:(void(^)(dispatch_block_t completionHandler))activityBlock withDescription:(NSString *)description; //!< Runs a block in the current thread while making sure OCCore will not stop before the completionHandler has been called.
 
-#pragma mark - Schedule work in the core's queue
+// MARK: - Schedule work in the core's queue
 - (void)scheduleInCoreQueue:(dispatch_block_t)block; //!< Performs a block on the core's internal queue, effectively pausing the core for the duration the block runs. Use this only if you know what you're doing.
 
 @end

@@ -38,7 +38,7 @@
 
 @implementation OCConnection (Recipients)
 
-#pragma mark - Search
+// MARK: - Search
 - (nullable NSProgress *)retrieveRecipientsForItemType:(OCItemType)itemType ofShareType:(nullable NSArray <OCShareTypeID> *)shareTypes searchTerm:(nullable NSString *)searchTerm maximumNumberOfRecipients:(NSUInteger)maximumNumberOfRecipients completionHandler:(OCConnectionRecipientsRetrievalCompletionHandler)completionHandler
 {
 	NSProgress *progress = nil;
@@ -184,7 +184,7 @@
 	}]);
 }
 
-#pragma mark - Lookup
+// MARK: - Lookup
 - (nullable NSProgress *)retrieveUserForID:(OCUserID)userID completionHandler:(OCConnectionUserRetrievalCompletionHandler)completionHandler
 {
 	// ocis-only

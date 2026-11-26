@@ -92,7 +92,7 @@
 	return (removeRecord != nil);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

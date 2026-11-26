@@ -73,7 +73,7 @@
 	return ([[NSFileManager defaultManager] fileExistsAtPath:vaultRootURL.path]);
 }
 
-#pragma mark - Fileprovider capability
+// MARK: - Fileprovider capability
 + (BOOL)hostHasFileProvider
 {
 	static BOOL didAutoDetectFromInfoPlist = NO;
@@ -95,7 +95,7 @@
 }
 
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	return (nil);
@@ -367,7 +367,7 @@
 	return (_resourceManager);
 }
 
-#pragma mark - VFS
+// MARK: - VFS
 - (OCVFSCore *)vfs
 {
 	if (_vfsCore == nil)
@@ -381,7 +381,7 @@
 	return (_vfsCore);
 }
 
-#pragma mark - Drives
+// MARK: - Drives
 - (NSArray<OCDrive *> *)activeDrives
 {
 	@synchronized(self)
@@ -792,7 +792,7 @@
 	}
 }
 
-#pragma mark - Operations
+// MARK: - Operations
 - (void)openWithCompletionHandler:(OCCompletionHandler)completionHandler
 {
 	NSError *error = nil;
@@ -960,7 +960,7 @@
 	}
 }
 
-#pragma mark - Wiping
+// MARK: - Wiping
 - (void)wipeItemAtURL:(NSURL *)itemURL returnAfterMove:(BOOL)returnAfterMove withCompletionHandler:(nullable OCCompletionHandler)inCompletionHandler
 {
 	NSURL *temporaryErasureURL = nil;
@@ -1098,7 +1098,7 @@
 }
 
 
-#pragma mark - URL and path builders
+// MARK: - URL and path builders
 - (NSURL *)localDriveRootURLForDriveID:(nullable OCDriveID)driveID
 {
 	NSURL *driveRootURL = nil;
@@ -1208,7 +1208,7 @@
 	return [[[OCAppIdentity sharedAppIdentity] appGroupContainerURL] URLByAppendingPathComponent:OCVaultPathHTTPPipeline];
 }
 
-#pragma mark - URL/path parser
+// MARK: - URL/path parser
 + (nullable OCVaultLocation *)locationForURL:(NSURL *)url
 {
 	OCVaultLocation *location = nil;

@@ -49,7 +49,7 @@ static OCUploadInfoTask OCUploadInfoTaskUpload = @"upload";
 
 @implementation OCConnection (Upload)
 
-#pragma mark - File transfer: upload
+// MARK: - File transfer: upload
 - (OCProgress *)uploadFileFromURL:(NSURL *)sourceURL withName:(NSString *)fileName to:(OCItem *)newParentDirectory replacingItem:(OCItem *)replacedItem options:(OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget
 {
 	if ((sourceURL == nil) || (newParentDirectory == nil))
@@ -163,7 +163,7 @@ static OCUploadInfoTask OCUploadInfoTaskUpload = @"upload";
 	}
 }
 
-#pragma mark - File transfer: resumable upload (TUS)
+// MARK: - File transfer: resumable upload (TUS)
 
 /*
 	TUS implementation score card:
@@ -795,7 +795,7 @@ static OCUploadInfoTask OCUploadInfoTaskUpload = @"upload";
 	return (event);
 }
 
-#pragma mark - File transfer: direct upload (PUT)
+// MARK: - File transfer: direct upload (PUT)
 - (OCProgress *)_directUploadFileFromURL:(NSURL *)sourceURL withName:(NSString *)fileName modificationDate:(NSDate *)modDate fileSize:(NSNumber *)fileSize checksum:(OCChecksum *)checksum to:(OCItem *)newParentDirectory replacingItem:(OCItem *)replacedItem options:(NSDictionary<OCConnectionOptionKey,id> *)options resultTarget:(OCEventTarget *)eventTarget
 {
 	OCActionTrackingID actionTrackingID = OCConnectionInferActionTrackingID(options, eventTarget);

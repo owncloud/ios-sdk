@@ -54,7 +54,7 @@
 	return (self);
 }
 
-#pragma mark - Store & retrieve certificates
+// MARK: - Store & retrieve certificates
 - (void)storeCertificate:(OCCertificate *)certificate forHostname:(NSString *)hostname
 {
 	if ((hostname != nil) && (hostname.length > 0))
@@ -105,7 +105,7 @@
 	}
 }
 
-#pragma mark - Remove certificates
+// MARK: - Remove certificates
 - (BOOL)removeCertificateForHostname:(NSString *)hostname
 {
 	if ((hostname != nil) && (hostname.length > 0))
@@ -131,7 +131,7 @@
 	}
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

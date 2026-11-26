@@ -44,13 +44,13 @@ typedef void(^OCIPNotificationHandler)(OCIPNotificationCenter *notificationCente
 
 @property(strong,nonatomic,readonly,class) OCIPNotificationCenter *sharedNotificationCenter;
 
-#pragma mark - Add/Remove notification observers
+// MARK: - Add/Remove notification observers
 - (void)addObserver:(id)observer forName:(OCIPCNotificationName)name withHandler:(OCIPNotificationHandler)handler;
 
 - (void)removeObserver:(id)observer forName:(OCIPCNotificationName)name;
 - (void)removeAllObserversForName:(OCIPCNotificationName)name;
 
-#pragma mark - Post notifications
+// MARK: - Post notifications
 - (void)postNotificationForName:(OCIPCNotificationName)name ignoreSelf:(BOOL)ignoreSelf;
 
 @end

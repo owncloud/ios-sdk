@@ -32,7 +32,7 @@
 @synthesize signal = _signal;
 @synthesize state = _state;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithSignal:(OCCoreConnectionStatusSignal)signal initialState:(OCCoreConnectionStatusSignalState)initialState stateProvider:(nullable OCCoreConnectionStatusSignalStateProvider)stateProvider
 {
 	if ((self = [super init]) != nil)
@@ -46,7 +46,7 @@
 	return (self);
 }
 
-#pragma mark - State accessors
+// MARK: - State accessors
 - (OCCoreConnectionStatusSignalState)state
 {
 	if (_stateProvider != nil)
@@ -75,7 +75,7 @@
 	}
 }
 
-#pragma mark - Events
+// MARK: - Events
 - (void)providerWillBeAdded
 {
 }

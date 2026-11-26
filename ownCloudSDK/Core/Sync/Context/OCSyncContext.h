@@ -60,21 +60,21 @@ NS_ASSUME_NONNULL_BEGIN
 // Wait condition collection
 @property(nullable,strong) NSMutableArray <OCWaitCondition *> *queuedWaitConditions;
 
-#pragma mark - Convenienve initializers
+// MARK: - Convenienve initializers
 + (instancetype)preflightContextWithSyncRecord:(OCSyncRecord *)syncRecord;
 + (instancetype)schedulerContextWithSyncRecord:(OCSyncRecord *)syncRecord;
 + (instancetype)descheduleContextWithSyncRecord:(OCSyncRecord *)syncRecord;
 + (instancetype)eventHandlingContextWith:(OCSyncRecord *)syncRecord event:(OCEvent *)event;
 + (instancetype)waitConditionRecoveryContextWith:(OCSyncRecord *)syncRecord;
 
-#pragma mark - Add objects
+// MARK: - Add objects
 - (void)addWaitCondition:(OCWaitCondition *)waitCondition;
 - (void)addSyncIssue:(OCSyncIssue *)syncIssue;
 
 - (void)addContextActionsCompletionHandler:(OCSyncContextActionsCompletionHandler)completionHandler; //!< Adds a block to run after the sync context actions have been completed (f.ex. updates to the database have been completed)
 - (void)runContextCompletionHandlers;
 
-#pragma mark - State
+// MARK: - State
 - (void)transitionToState:(OCSyncRecordState)state withWaitConditions:(nullable NSArray <OCWaitCondition *> *)waitConditions; //!< Convenience method, calling the same method on .syncRecord, but also adding in .queuedWaitConditins and setting updateStoredSyncRecordAfterItemUpdates to YES.
 
 - (void)completeWithError:(nullable NSError *)error core:(OCCore *)core item:(nullable OCItem *)item parameter:(nullable id)parameter; //!< Convenience method, calling the same method on .syncRecord, but also setting updateStoredSyncRecordAfterItemUpdates to YES.

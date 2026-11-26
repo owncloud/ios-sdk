@@ -49,13 +49,13 @@ typedef void(^OCClassSettingObserver)(id owner, OCClassSetting *setting, OCClass
 @property(strong,readonly) OCClassSettingsIdentifier settingsIdentifier;
 @property(strong,readonly) OCClassSettingsKey settingsKey;
 
-#pragma mark - Convenience
+// MARK: - Convenience
 @property(nonatomic,readonly) BOOL isUserConfigurable;
 
-#pragma mark - Initializers
+// MARK: - Initializers
 + (nullable instancetype)settingForClass:(Class<OCClassSettingsSupport>)settingsClass key:(OCClassSettingsKey)key;
 
-#pragma mark - Observation
+// MARK: - Observation
 - (void)addObserver:(OCClassSettingObserver)observer withOwner:(id)owner;
 - (void)removeAllObserversForOwner:(id)owner;
 

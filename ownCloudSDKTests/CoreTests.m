@@ -24,7 +24,7 @@
 
 @implementation CoreTests
 
-#pragma mark - Tests
+// MARK: - Tests
 - (void)testStartStopCoreAndEraseVault
 {
 	OCBookmark *bookmark = nil;

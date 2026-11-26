@@ -27,7 +27,7 @@
 
 @implementation OCDAVRawResponse
 
-#pragma mark - NSSecureCoding
+// MARK: - NSSecureCoding
 + (BOOL)supportsSecureCoding
 {
 	return(YES);

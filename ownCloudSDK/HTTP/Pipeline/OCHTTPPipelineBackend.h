@@ -51,11 +51,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (instancetype)initWithSQLDB:(nullable OCSQLiteDB *)sqlDB temporaryFilesRoot:(nullable NSURL *)temporaryFilesRoot;
 
-#pragma mark - Open & Close
+// MARK: - Open & Close
 - (void)openWithCompletionHandler:(OCCompletionHandler)completionHandler;
 - (void)closeWithCompletionHandler:(OCCompletionHandler)completionHandler;
 
-#pragma mark - Task access
+// MARK: - Task access
 - (NSError *)addPipelineTask:(OCHTTPPipelineTask *)task;
 - (NSError *)updatePipelineTask:(OCHTTPPipelineTask *)task;
 - (NSError *)removePipelineTask:(OCHTTPPipelineTask *)task;
@@ -76,10 +76,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)retrieveActionTrackingIDsForPartition:(OCHTTPPipelinePartitionID)partitionID resultHandler:(void(^)(NSError * _Nullable error, NSSet<OCActionTrackingID> * _Nullable trackingIDs, NSNumber * _Nullable totalNumberOfRequestsInBackend))resultHandler;
 
-#pragma mark - Debugging
+// MARK: - Debugging
 - (void)dumpDBTable;
 
-#pragma mark - Execution on DB thread
+// MARK: - Execution on DB thread
 - (void)queueBlock:(dispatch_block_t)block;
 
 @end

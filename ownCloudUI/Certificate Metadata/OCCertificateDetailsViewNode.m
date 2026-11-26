@@ -31,7 +31,7 @@
 
 @implementation OCCertificateDetailsViewNode
 
-#pragma mark - Composition
+// MARK: - Composition
 + (instancetype)nodeWithTitle:(NSString *)title value:(NSString *)value
 {
 	return ([self nodeWithTitle:title value:value certificateKey:nil]);
@@ -89,7 +89,7 @@
 	return ((_certificateKey!=nil) && ([[[self class] _fixedWidthKeys] containsObject:_certificateKey]));
 }
 
-#pragma mark - Parsing for presentation
+// MARK: - Parsing for presentation
 + (nullable NSDate *)_parsedDateFromOpenSSLString:(NSString *)openSSLDateString
 {
 	static NSDateFormatter *dateFormatter;
@@ -544,7 +544,7 @@
 	return (sections);
 }
 
-#pragma mark - Attributed string
+// MARK: - Attributed string
 + (NSAttributedString *)attributedStringWithCertificateDetails:(NSArray <OCCertificateDetailsViewNode *> *)certificateDetails colors:(NSDictionary<OCCertificateDetailsColor, UIColor *> *)colors
 {
 	NSMutableAttributedString *attributedString = [NSMutableAttributedString new];

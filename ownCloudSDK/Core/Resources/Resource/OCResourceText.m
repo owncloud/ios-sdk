@@ -28,7 +28,7 @@
 
 @implementation OCResourceText
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -51,7 +51,7 @@
 	return (self);
 }
 
-#pragma mark - Data Item
+// MARK: - Data Item
 - (OCDataItemType)dataItemType
 {
 	return (OCDataItemTypeTextResource);

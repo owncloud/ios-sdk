@@ -61,7 +61,7 @@
 	return (sharedPipelineManager);
 }
 
-#pragma mark - Set up persistent pipelines
+// MARK: - Set up persistent pipelines
 + (void)setupPersistentPipelines
 {
 	static dispatch_once_t onceToken;
@@ -80,7 +80,7 @@
 	});
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -97,7 +97,7 @@
 	return(self);
 }
 
-#pragma mark - Backend
+// MARK: - Backend
 - (NSURL *)backendRootURL
 {
 	return (OCVault.httpPipelineRootURL);
@@ -135,7 +135,7 @@
 	return (_ephermalBackend);
 }
 
-#pragma mark -
+// MARK: -
 - (void)_addRequestCompletionHandler:(OCHTTPPipelineManagerRequestCompletionHandler)completionHandler forPipelineID:(OCHTTPPipelineID)pipelineID
 {
 	NSMutableArray<OCHTTPPipelineManagerRequestCompletionHandler> *requestCompletionHandlers;
@@ -413,7 +413,7 @@
 	});
 }
 
-#pragma mark - Background session recovery
+// MARK: - Background session recovery
 - (void)setEventHandlingFinishedBlock:(dispatch_block_t)finishedBlock forURLSessionIdentifier:(NSString *)urlSessionIdentifier
 {
 	@synchronized(self)
@@ -502,7 +502,7 @@
 	return (@[@"PLManager"]);
 }
 
-#pragma mark - Miscellaneous
+// MARK: - Miscellaneous
 - (void)forceStopAllPipelinesGracefully:(BOOL)gracefully completionHandler:(dispatch_block_t)completionHandler
 {
 	dispatch_async(_adminQueue, ^{
@@ -571,7 +571,7 @@
 	});
 }
 
-#pragma mark - Progress resolution
+// MARK: - Progress resolution
 - (NSProgress *)resolveProgress:(OCProgress *)progress withContext:(nullable OCProgressResolutionContext)context
 {
 	__block NSProgress *resolvedProgress = nil;

@@ -65,11 +65,11 @@ typedef NSString* OCAppComponentIdentifier NS_TYPED_ENUM;
 	NSUserDefaults *_userDefaults;
 }
 
-#pragma mark - Device/Environment/Build Capabilities
+// MARK: - Device/Environment/Build Capabilities
 @property(readonly,nonatomic,class) BOOL supportsFileProvider;
 @property(strong,nullable) NSString *hostAppBundleIdentifier;
 
-#pragma mark - App Identifiers
+// MARK: - App Identifiers
 @property(strong,nonatomic,nullable) NSString *appIdentifierPrefix;
 
 @property(strong,nonatomic,nullable) NSString *keychainAccessGroupIdentifier;
@@ -87,18 +87,18 @@ typedef NSString* OCAppComponentIdentifier NS_TYPED_ENUM;
 @property(strong,nonatomic,readonly,nullable) NSString *sdkCommit;
 @property(strong,nonatomic,readonly,nullable) NSString *sdkVersionString;
 
-#pragma mark - App Component
+// MARK: - App Component
 @property(strong,nonatomic,readonly,nullable) OCAppComponentIdentifier componentIdentifier;
 
-#pragma mark - App Paths
+// MARK: - App Paths
 @property(strong,nonatomic,nullable) NSURL *appGroupContainerURL;
 @property(strong,nonatomic,nullable) NSURL *appGroupLogsContainerURL;
 
-#pragma mark - App Resources
+// MARK: - App Resources
 @property(strong,nonatomic,nullable) OCKeychain *keychain;
 @property(strong,nonatomic,nullable) NSUserDefaults *userDefaults;
 
-#pragma mark - Singleton
+// MARK: - Singleton
 @property(class, readonly, strong, nonatomic) OCAppIdentity *sharedAppIdentity;
 
 @end

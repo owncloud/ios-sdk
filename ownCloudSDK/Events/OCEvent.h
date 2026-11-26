@@ -125,17 +125,17 @@ typedef NSString* OCEventUUID;
 
 @property(nullable,strong) OCDatabaseID databaseID; //!< Used by OCDatabase to track an event. (ephermal)
 
-#pragma mark - Event handler registration / resolution
+// MARK: - Event handler registration / resolution
 + (void)registerEventHandler:(nullable id <OCEventHandler>)eventHandler forIdentifier:(OCEventHandlerIdentifier)eventHandlerIdentifier; //!< Registers an event handler for a particular name. Remove with a nil value for eventHandler.
 + (void)unregisterEventHandlerForIdentifier:(OCEventHandlerIdentifier)eventHandlerIdentifier; //!< Unregister an event handler.
 + (nullable id <OCEventHandler>)eventHandlerWithIdentifier:(OCEventHandlerIdentifier)eventHandlerIdentifier; //!< Retrieves the event handler stored for a particular identifier.
 
-#pragma mark - Creating events
+// MARK: - Creating events
 + (instancetype)eventForEventTarget:(OCEventTarget *)eventTarget type:(OCEventType)eventType uuid:(nullable OCEventUUID)uuid attributes:(nullable NSDictionary *)attributes; //!< Creates an event using the userInfo and ephermalUserInfo from the supplied eventTarget as well as the passed in type and attributes.
 
 + (instancetype)eventWithType:(OCEventType)eventType userInfo:(nullable NSDictionary<OCEventUserInfoKey,id<NSSecureCoding>> *)userInfo ephermalUserInfo:(nullable NSDictionary<OCEventUserInfoKey,id> *)ephermalUserInfo result:(nullable id)result; //!< Creates an event using of the specified type using the provided userInfo and ephermalUserInfo
 
-#pragma mark - Serialization tools
+// MARK: - Serialization tools
 + (nullable instancetype)eventFromSerializedData:(NSData *)serializedData;
 - (nullable NSData *)serializedData;
 

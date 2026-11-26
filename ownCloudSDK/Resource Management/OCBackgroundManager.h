@@ -45,16 +45,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(weak,nonatomic) id <OCBackgroundManagerDelegate> delegate; //!< Typically UIApplication.sharedApplication (not available in extensions)
 
-#pragma mark - Shared instance
+// MARK: - Shared instance
 @property(class,readonly,nonatomic,strong) OCBackgroundManager *sharedBackgroundManager;
 
-#pragma mark - State-based execution
+// MARK: - State-based execution
 @property(readonly) BOOL isBackgrounded;
 @property(readonly,nonatomic) NSTimeInterval backgroundTimeRemaining;
 
 - (void)scheduleBlock:(dispatch_block_t)block inBackground:(BOOL)inBackground; //!< Schedule a block for background or foreground execution. If the app is currently in that state, the block gets executed immediately. If the app is in a different state, the block is queued until the app returns to the desired state.
 
-#pragma mark - Start and end background tasks
+// MARK: - Start and end background tasks
 - (BOOL)startTask:(OCBackgroundTask *)task;
 - (void)endTask:(OCBackgroundTask *)task;
 

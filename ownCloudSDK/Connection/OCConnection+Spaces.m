@@ -35,7 +35,7 @@
 
 @implementation OCConnection (Drives)
 
-#pragma mark - Creation
+// MARK: - Creation
 - (nullable NSProgress *)createDriveWithName:(NSString *)name description:(nullable NSString *)description quota:(nullable NSNumber *)quotaBytes template:(nullable OCDriveTemplate)templateName completionHandler:(OCConnectionDriveCompletionHandler)completionHandler
 {
 	GADrive *drive = [GADrive new];
@@ -64,7 +64,7 @@
 }
 
 
-#pragma mark - Disable/Restore/Delete
+// MARK: - Disable/Restore/Delete
 - (nullable NSProgress *)_disableDeleteDrive:(OCDrive *)drive doDelete:(BOOL)doDelete completionHandler:(OCConnectionDriveManagementCompletionHandler)completionHandler
 {
 	// Reference: https://owncloud.dev/apis/http/graph/spaces/#disable-a-space-delete-drivesdrive-id
@@ -121,7 +121,7 @@
 	return ([self _disableDeleteDrive:drive doDelete:YES completionHandler:completionHandler]);
 }
 
-#pragma mark - Change attributes
+// MARK: - Change attributes
 - (nullable NSProgress *)updateDrive:(OCDrive *)drive properties:(NSDictionary<OCDriveProperty, id> *)updateProperties completionHandler:(OCConnectionDriveCompletionHandler)completionHandler
 {
 	// Reference: https://owncloud.dev/apis/http/graph/spaces/#modifying-spaces

@@ -28,7 +28,7 @@
 
 @implementation OCCore (CommandDownload)
 
-#pragma mark - Command
+// MARK: - Command
 - (nullable NSProgress *)downloadItem:(OCItem *)item options:(nullable NSDictionary<OCCoreOption,id> *)options resultHandler:(nullable OCCoreDownloadResultHandler)resultHandler
 {
 	// Enqueue sync record

@@ -40,7 +40,7 @@
 
 @synthesize executor = _executor;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	return ([self initWithQueue:dispatch_get_main_queue()]);
@@ -62,7 +62,7 @@
 	return(self);
 }
 
-#pragma mark - Job execution
+// MARK: - Job execution
 - (void)async:(OCAsyncSequentialQueueJob)job
 {
 	BOOL runNextJob = NO;

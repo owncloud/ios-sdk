@@ -93,7 +93,7 @@
 	return (resolvedProgress);
 }
 
-#pragma mark - Registered progress objects
+// MARK: - Registered progress objects
 - (nullable OCProgress *)registeredProgressWithIdentifier:(OCProgressID)progressID
 {
 	if (progressID != nil)

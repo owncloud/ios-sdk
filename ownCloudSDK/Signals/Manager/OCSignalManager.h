@@ -37,7 +37,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (instancetype)initWithKeyValueStore:(OCKeyValueStore *)keyValueStore deliveryQueue:(nullable dispatch_queue_t)deliveryQueue;
 
-#pragma mark - Consumer
+// MARK: - Consumer
 - (void)addConsumer:(OCSignalConsumer *)consumer;
 
 - (void)removeConsumer:(OCSignalConsumer *)consumer;
@@ -46,7 +46,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)removeConsumersWithComponentIdentifier:(OCAppComponentIdentifier)componentIdentifier;
 - (void)removeConsumersForSignalUUID:(OCSignalUUID)signalUUID;
 
-#pragma mark - Signals
+// MARK: - Signals
 - (void)postSignal:(OCSignal *)signal; //!< Post signal. May immediately trigger local consumers.
 
 - (void)setNeedsSignalDelivery;

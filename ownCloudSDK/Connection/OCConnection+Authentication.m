@@ -43,7 +43,7 @@ typedef NSString* OCHTTPRequestAuthDetectionID; //!< ID that is identical for tw
 
 @implementation OCConnection (Authentication)
 
-#pragma mark - Authentication
+// MARK: - Authentication
 - (void)requestSupportedAuthenticationMethodsWithOptions:(OCAuthenticationMethodDetectionOptions)options completionHandler:(void(^)(NSError *error, NSArray <OCAuthenticationMethodIdentifier> *supportedMethods))completionHandler
 {
 	NSArray <Class> *authenticationMethodClasses = [OCAuthenticationMethod registeredAuthenticationMethodClasses];

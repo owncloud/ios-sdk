@@ -133,7 +133,7 @@
 	}
 }
 
-#pragma mark - Feature support
+// MARK: - Feature support
 - (BOOL)supportsOpen
 {
 	return (self.supportsOpenDirect || self.supportsOpenInWeb);
@@ -154,7 +154,7 @@
 	return (_createURLPath != nil);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, enabled: %d%@, supported: %d%@%@%@%@%@%@>", NSStringFromClass(self.class), self,

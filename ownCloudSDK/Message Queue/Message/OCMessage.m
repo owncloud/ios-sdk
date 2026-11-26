@@ -102,13 +102,13 @@
 	return ((_originIdentifier != nil) && [_originIdentifier isEqual:OCMessageOriginIdentifierDynamic]);
 }
 
-#pragma mark - Mute
+// MARK: - Mute
 - (void)mute
 {
 	_presentedToUser = YES;
 }
 
-#pragma mark - Unified content access
+// MARK: - Unified content access
 - (NSString *)localizedTitle
 {
 	if (_syncIssue != nil)
@@ -129,7 +129,7 @@
 	return (_localizedDescription);
 }
 
-#pragma mark - Choices
+// MARK: - Choices
 - (NSArray<OCMessageChoice *> *)choices
 {
 	if (_syncIssue != nil)
@@ -153,7 +153,7 @@
 	return (nil);
 }
 
-#pragma mark - En-/Decoding
+// MARK: - En-/Decoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

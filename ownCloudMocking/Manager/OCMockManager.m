@@ -39,7 +39,7 @@
 	return (sharedMockManager);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)

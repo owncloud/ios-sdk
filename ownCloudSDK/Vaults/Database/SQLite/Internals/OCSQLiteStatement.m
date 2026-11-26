@@ -75,7 +75,7 @@
 	return(self);
 }
 
-#pragma mark - Release
+// MARK: - Release
 - (void)releaseSQLObjects
 {
 	if (_sqlStatement != NULL)
@@ -136,7 +136,7 @@
 	return (_parameterNamesByIndex);
 }
 
-#pragma mark - Binding values
+// MARK: - Binding values
 - (void)bindParameterValue:(id)value atIndex:(int)paramIdx
 {
 	if (_sqlStatement != NULL)
@@ -249,7 +249,7 @@
 	}
 }
 
-#pragma mark - Resetting
+// MARK: - Resetting
 - (void)claim
 {
 	@synchronized(OCSQLiteStatement.class)
@@ -311,7 +311,7 @@
 	return (NO);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, query: %@, native: %p, claimed: %d (total: %lu)>", NSStringFromClass(self.class), self, _query, _sqlStatement, _isClaimed, (unsigned long)_claimedCounter]);

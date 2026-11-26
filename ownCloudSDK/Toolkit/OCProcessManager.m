@@ -60,7 +60,7 @@
 
 @implementation OCProcessManager
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 + (instancetype)sharedProcessManager
 {
 	static OCProcessManager *sharedProcessManager;
@@ -161,7 +161,7 @@
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:NSExtensionHostDidBecomeActiveNotification object:nil];
 }
 
-#pragma mark - IPC
+// MARK: - IPC
 + (OCIPCNotificationName)pingNotificationNameForSession:(OCProcessSession *)session
 {
 	return ([@"OCPMPing." stringByAppendingString:session.bundleIdentifier]);
@@ -177,7 +177,7 @@
 	return ([[[OCAppIdentity sharedAppIdentity] appIdentifierPrefix] stringByAppendingString:@"OCPMSessionUpdate"]);
 }
 
-#pragma mark - State files
+// MARK: - State files
 - (NSURL *)stateFileURLForSession:(OCProcessSession *)session
 {
 	return ([_processStateDirectoryURL URLByAppendingPathComponent:session.bundleIdentifier isDirectory:NO]);
@@ -239,7 +239,7 @@
 	[self postUpdateNotification];
 }
 
-#pragma mark - State tracking
+// MARK: - State tracking
 - (void)scanSessions
 {
 	dispatch_async(dispatch_get_global_queue(QOS_CLASS_DEFAULT, 0), ^{
@@ -302,7 +302,7 @@
 	[[OCIPNotificationCenter sharedNotificationCenter] postNotificationForName:[OCProcessManager sessionsUpdatedNotification] ignoreSelf:NO];
 }
 
-#pragma mark - Events
+// MARK: - Events
 - (void)processDidFinishLaunching
 {
 	[self writeStateFileForSession:_processSession];
@@ -356,7 +356,7 @@
 	}
 }
 
-#pragma mark - Session validity
+// MARK: - Session validity
 - (BOOL)isSessionValid:(OCProcessSession *)session usingThoroughChecks:(BOOL)thoroughChecks
 {
 	if (session != nil)
@@ -423,7 +423,7 @@
 	return (NO);
 }
 
-#pragma mark - Ping
+// MARK: - Ping
 - (void)pingSession:(OCProcessSession *)session withTimeout:(NSTimeInterval)timeout completionHandler:(void(^)(BOOL responded, OCProcessSession *latestSession))completionHandler
 {
 	OCProcessPing *ping = [[OCProcessPing alloc] initWithSession:session timeout:timeout completionHandler:completionHandler];
@@ -431,7 +431,7 @@
 	[ping sendPing];
 }
 
-#pragma mark - Session identity
+// MARK: - Session identity
 - (BOOL)isSessionWithCurrentProcessBundleIdentifier:(OCProcessSession *)session
 {
 	// Returns YES if the session describes a process with the same bundle identifier as the current process
@@ -449,7 +449,7 @@
 	return ([self isSessionValid:session usingThoroughChecks:YES]);
 }
 
-#pragma mark - Finding latest
+// MARK: - Finding latest
 - (OCProcessSession *)findLatestSessionForProcessOf:(OCProcessSession *)otherSession
 {
 	OCProcessSession *latestSession;
@@ -475,7 +475,7 @@
 	return (nil);
 }
 
-#pragma mark - System boot time
+// MARK: - System boot time
 + (NSNumber *)bootTimestamp
 {
 	struct timeval bootTime;
@@ -491,7 +491,7 @@
 	return (nil);
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 - (nonnull NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"PROCMAN"]);
@@ -588,7 +588,7 @@
 	}
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 - (nonnull NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"PROCMAN", @"Ping"]);

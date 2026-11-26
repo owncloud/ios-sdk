@@ -51,7 +51,7 @@ static NSString *sProxyProgressObserver = @"OCProxyProgress";
 	return (clonedProgress);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithProgress:(NSProgress *)progress
 {
 	if ((self = [super init]) != nil)
@@ -82,7 +82,7 @@ static NSString *sProxyProgressObserver = @"OCProxyProgress";
 	[self _removeObservers];
 }
 
-#pragma mark - Add/Remove observers
+// MARK: - Add/Remove observers
 - (NSArray <NSString *> *)_observedKeyPaths
 {
 	return (@[ @"totalUnitCount", @"completedUnitCount", @"fractionCompleted", @"indeterminate", @"localizedDescription", @"localizedAdditionalDescription", @"cancellable", @"cancelled", ]);

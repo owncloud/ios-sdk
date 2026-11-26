@@ -28,7 +28,7 @@
 
 @implementation OCCore (DataSources)
 
-#pragma mark - Drive selections
+// MARK: - Drive selections
 
 - (OCDataSource *)drivesDataSource
 {
@@ -60,7 +60,7 @@
 	return (_disabledDrivesDataSource);
 }
 
-#pragma mark - Shared sort comparator
+// MARK: - Shared sort comparator
 + (NSComparator)sharesSortComparator
 {
 	static dispatch_once_t onceToken;
@@ -100,7 +100,7 @@
 	return (sharesSortComparator);
 }
 
-#pragma mark - Shared with me
+// MARK: - Shared with me
 /*
 		// Shared with user
 		shareQueryWithUser = OCShareQuery(scope: .sharedWithUser, item: nil)
@@ -479,7 +479,7 @@
 }
 
 
-#pragma mark - Shared by me
+// MARK: - Shared by me
 - (void)_updateAllSharedByMeQueryForceStop:(BOOL)forceStop
 {
 	BOOL hasSubscribers;
@@ -655,7 +655,7 @@
 	}]);
 }
 
-#pragma mark - Shared by me (to other users)
+// MARK: - Shared by me (to other users)
 - (OCDataSource *)sharedByMeDataSource
 {
 	@synchronized(self)
@@ -700,7 +700,7 @@
 	return (_sharedByMeGroupedDataSource);
 }
 
-#pragma mark - Shared by link
+// MARK: - Shared by link
 - (OCDataSource *)sharedByLinkDataSource
 {
 	@synchronized(self)
@@ -718,7 +718,7 @@
 	return (_sharedByLinkDataSource);
 }
 
-#pragma mark - Favorites
+// MARK: - Favorites
 - (OCDataSource *)favoritesDataSource
 {
 	@synchronized(self)
@@ -811,7 +811,7 @@
 	}
 }
 
-#pragma mark - Available Offline: Item Policies
+// MARK: - Available Offline: Item Policies
 - (OCDataSource *)availableOfflineItemPoliciesDataSource
 {
 	@synchronized(self)
@@ -892,7 +892,7 @@
 	}];
 }
 
-#pragma mark - Available Offline: Files
+// MARK: - Available Offline: Files
 - (OCDataSource *)availableOfflineFilesDataSource
 {
 	@synchronized(self)
@@ -974,7 +974,7 @@
 }
 
 
-#pragma mark - Polling timer
+// MARK: - Polling timer
 - (void)subscribeToPollingDatasourcesTimer:(OCCoreDataSourcePollType)pollType
 {
 	BOOL start = NO;
@@ -1061,7 +1061,7 @@
 	} copy]);
 }
 
-#pragma mark - Perform polling
+// MARK: - Perform polling
 - (void)_pollSubscribedDataSource:(OCCoreDataSourcePollType)pollType
 {
 	__weak OCCore *weakSelf = self;

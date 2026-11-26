@@ -45,22 +45,22 @@ typedef void(^OCCoreManagerOfflineOperation)(OCBookmark *bookmark, dispatch_bloc
 	NSArray<OCCoreRunIdentifier> *_activeCoresRunIdentifiersReadOnly;
 }
 
-#pragma mark - Shared instance
+// MARK: - Shared instance
 @property(class, readonly, strong, nonatomic) OCCoreManager *sharedCoreManager;
 
 @property(assign) BOOL postFileProviderNotifications;
 
 @property(readonly, nonatomic, strong) NSArray<OCCoreRunIdentifier> *activeRunIdentifiers;
 
-#pragma mark - Requesting and returning cores
+// MARK: - Requesting and returning cores
 - (void)requestCoreForBookmark:(OCBookmark *)bookmark setup:(nullable void(^)(OCCore * _Nullable core, NSError * _Nullable error))setupHandler completionHandler:(void (^)(OCCore * _Nullable core, NSError * _Nullable  error))completionHandler; //!< Request the core for this bookmark. The core is started as the first user requests it. The core has completed starting once the completionHandler was called.
 
 - (void)returnCoreForBookmark:(OCBookmark *)bookmark completionHandler:(nullable dispatch_block_t)completionHandler; //!< Return the core for this bookmark. If all users have returned the core, it is stopped.
 
-#pragma mark - Background session recovery
+// MARK: - Background session recovery
 - (void)handleEventsForBackgroundURLSession:(NSString *)identifier completionHandler:(dispatch_block_t)completionHandler; //!< Call this from -[UIApplicationDelegate application:handleEventsForBackgroundURLSession:completionHandler:].
 
-#pragma mark - Scheduling offline operations on cores
+// MARK: - Scheduling offline operations on cores
 - (void)scheduleOfflineOperation:(OCCoreManagerOfflineOperation)offlineOperation forBookmark:(OCBookmark *)bookmark; //!< Schedules an offline operation on a bookmark. Executed only when no core is using the bookmark.
 
 @end

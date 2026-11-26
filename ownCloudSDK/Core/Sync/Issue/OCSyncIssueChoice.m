@@ -62,7 +62,7 @@
 	return (self);
 }
 
-#pragma mark - En-/Decoding
+// MARK: - En-/Decoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -87,7 +87,7 @@
 	[coder encodeObject:_autoChoiceForError forKey:@"autoChoiceForError"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, identifier: %@, autoChoiceForError: %@, label: %@>", NSStringFromClass(self.class), self, self.identifier, _autoChoiceForError, self.label]);

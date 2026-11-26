@@ -31,17 +31,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCActivityManager : NSObject <OCLogTagging>
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithUpdateNotificationName:(NSString *)updateNotificationName;
 
-#pragma mark - Update notifications
+// MARK: - Update notifications
 @property(readonly,nonatomic) NSNotificationName activityUpdateNotificationName;
 
-#pragma mark - Access
+// MARK: - Access
 @property(readonly,nonatomic) NSArray <OCActivity *> *activities;
 - (nullable OCActivity *)activityForIdentifier:(OCActivityIdentifier)activityIdentifier;
 
-#pragma mark - Updating
+// MARK: - Updating
 - (void)update:(OCActivityUpdate *)update;
 
 @end

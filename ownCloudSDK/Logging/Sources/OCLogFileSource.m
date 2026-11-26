@@ -27,7 +27,7 @@
 
 @implementation OCLogFileSource
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithFILE:(FILE *)originalFile name:(NSString *)name logger:(OCLogger *)logger
 {
 	if ((self = [super initWithName:name logger:logger]) != nil)
@@ -43,7 +43,7 @@
 	[self stop];
 }
 
-#pragma mark - Start redirection
+// MARK: - Start redirection
 - (void)start
 {
 	if (_pipe == nil)

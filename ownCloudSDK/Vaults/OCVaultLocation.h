@@ -41,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong, nullable) NSArray<NSString *> *additionalPathElements;
 
-#pragma mark - VFS item ID
+// MARK: - VFS item ID
 - (nullable instancetype)initWithVFSItemID:(OCVFSItemID)vfsItemID;
 @property(readonly,nonatomic) OCVFSItemID vfsItemID;
 

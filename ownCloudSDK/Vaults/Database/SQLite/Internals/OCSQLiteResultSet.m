@@ -32,7 +32,7 @@
 
 @synthesize statement = _statement;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithStatement:(OCSQLiteStatement *)statement
 {
 	if ((self = [super init]) != nil)
@@ -51,7 +51,7 @@
 	[_statement dropClaim]; // Indicate this statement is no longer in use
 }
 
-#pragma mark - Iterating
+// MARK: - Iterating
 - (BOOL)nextRow:(NSError **)outError
 {
 	int sqErr;
@@ -124,7 +124,7 @@
 	return (nextRowDictionary);
 }
 
-#pragma mark - Access result
+// MARK: - Access result
 - (id)valueForColumn:(int)columnIdx
 {
 	id object = nil;

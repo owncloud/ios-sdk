@@ -47,7 +47,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithIdentifier:(OCLockResourceIdentifier)resourceIdentifier;
 - (void)releaseLock;
 
-#pragma mark - Internal API
+// MARK: - Internal API
 - (BOOL)keepAlive:(BOOL)force; //!< Private API, has no effect outside OCLockManager
 
 @end

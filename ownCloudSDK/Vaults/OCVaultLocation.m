@@ -29,7 +29,7 @@
 
 @implementation OCVaultLocation
 
-#pragma mark - VFS item ID
+// MARK: - VFS item ID
 - (instancetype)initWithVFSItemID:(OCVFSItemID)vfsItemID
 {
 	if ((self = [super init]) != nil)
@@ -110,7 +110,7 @@
 	return (nil);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, isVirtual: %d%@%@%@%@>", NSStringFromClass(self.class), self,

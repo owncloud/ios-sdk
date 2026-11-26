@@ -30,7 +30,7 @@
 
 @implementation OCQuery (Internal)
 
-#pragma mark - Update full results
+// MARK: - Update full results
 - (void)setFullQueryResults:(NSMutableArray <OCItem *> *)fullQueryResults
 {
 	@synchronized(self)
@@ -120,7 +120,7 @@
 	return (itemList);
 }
 
-#pragma mark - Update processed results
+// MARK: - Update processed results
 - (void)updateProcessedResultsIfNeeded:(BOOL)ifNeeded
 {
 	@synchronized(self)
@@ -237,7 +237,7 @@
 	return (OCDataSourceStateIdle);
 }
 
-#pragma mark - Needs recomputation
+// MARK: - Needs recomputation
 - (void)performUpdates:(dispatch_block_t)updates
 {
 	[self beginUpdates];
@@ -292,7 +292,7 @@
 	}
 }
 
-#pragma mark - Queue
+// MARK: - Queue
 - (void)queueBlock:(dispatch_block_t)block
 {
 	dispatch_async(_queue, block);

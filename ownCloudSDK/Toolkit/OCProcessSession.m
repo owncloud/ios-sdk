@@ -48,7 +48,7 @@
 	return (self);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -77,7 +77,7 @@
 	[coder encodeInteger:_processType forKey:@"processType"];
 }
 
-#pragma mark - Serialization tools
+// MARK: - Serialization tools
 + (instancetype)processSessionFromSerializedData:(NSData *)serializedData
 {
 	if (serializedData != nil)
@@ -102,7 +102,7 @@
 	return (serializedData);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, uuid: %@, bundleIdentifier: %@, lastActive: %@, bootTimestamp: %@, processType: %lu>", NSStringFromClass(self.class), self, _uuid, _bundleIdentifier, _lastActive, _bootTimestamp, _processType]);

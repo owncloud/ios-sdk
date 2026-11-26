@@ -40,7 +40,7 @@
 	return (ruleChecker);
 }
 
-#pragma mark - Evaluation
+// MARK: - Evaluation
 - (void)evaluateRuleWithCompletionHandler:(void(^)(BOOL passedCheck))completionHandler
 {
 	dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
@@ -79,7 +79,7 @@
 	return (passedCheck);
 }
 
-#pragma mark - Computed values
+// MARK: - Computed values
 - (id)valueForKey:(NSString *)key
 {
 	// Protect against infinite recursion attack

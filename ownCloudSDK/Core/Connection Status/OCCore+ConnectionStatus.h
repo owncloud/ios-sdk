@@ -30,14 +30,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCCore (ConnectionStatus) <OCConnectionDelegate>
 
-#pragma mark - Signal providers
+// MARK: - Signal providers
 - (void)addSignalProvider:(OCCoreConnectionStatusSignalProvider *)provider;
 - (void)removeSignalProviders;
 
-#pragma mark - Connection status updates
+// MARK: - Connection status updates
 - (void)recomputeConnectionStatus;
 
-#pragma mark - Reporting
+// MARK: - Reporting
 - (void)reportResponseIndicatingMaintenanceMode;
 
 @end

@@ -48,16 +48,16 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 
 @implementation OCCapabilities
 
-#pragma mark - Version
+// MARK: - Version
 @dynamic majorVersion;
 @dynamic minorVersion;
 @dynamic microVersion;
 
-#pragma mark - Core
+// MARK: - Core
 @dynamic pollInterval;
 @dynamic webDAVRoot;
 
-#pragma mark - Core : Status
+// MARK: - Core : Status
 @dynamic installed;
 @dynamic maintenance;
 @dynamic needsDBUpgrade;
@@ -70,18 +70,18 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 @dynamic preferredUploadChecksumType;
 @dynamic longProductVersionString;
 
-#pragma mark - DAV
+// MARK: - DAV
 @dynamic davChunkingVersion;
 @dynamic davReports;
 @dynamic davPropfindSupportsDepthInfinity;
 
-#pragma mark - Spaces
+// MARK: - Spaces
 @dynamic spacesEnabled;
 @dynamic spacesVersion;
 @dynamic spacesProjects;
 @dynamic spacesShareJail;
 
-#pragma mark - Password Policy
+// MARK: - Password Policy
 @dynamic passwordPolicyEnabled;
 @dynamic passwordPolicyMinCharacters;
 @dynamic passwordPolicyMaxCharacters;
@@ -91,11 +91,11 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 @dynamic passwordPolicyMinSpecialCharacters;
 @dynamic passwordPolicySpecialCharacters;
 
-#pragma mark - App Providers
+// MARK: - App Providers
 @dynamic appProviders;
 @dynamic latestSupportedAppProvider;
 
-#pragma mark - TUS
+// MARK: - TUS
 @dynamic tusSupported;
 @dynamic tusCapabilities;
 @dynamic tusVersions;
@@ -106,14 +106,14 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 
 @dynamic tusCapabilitiesHeader;
 
-#pragma mark - Files
+// MARK: - Files
 @dynamic supportsPrivateLinks;
 @dynamic supportsBigFileChunking;
 @dynamic blacklistedFiles;
 @dynamic supportsUndelete;
 @dynamic supportsVersioning;
 
-#pragma mark - Sharing
+// MARK: - Sharing
 @dynamic sharingAPIEnabled;
 @dynamic sharingResharing;
 @dynamic sharingGroupSharing;
@@ -124,7 +124,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 @dynamic sharingDefaultPermissions;
 @dynamic sharingSearchMinLength;
 
-#pragma mark - Sharing : Public
+// MARK: - Sharing : Public
 @dynamic publicSharingEnabled;
 @dynamic publicSharingPasswordEnforced;
 @dynamic publicSharingPasswordEnforcedForReadOnly;
@@ -146,21 +146,21 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 @dynamic publicSharingSupportsUploadOnly;
 @dynamic publicSharingDefaultLinkName;
 
-#pragma mark - Sharing : User
+// MARK: - Sharing : User
 @dynamic userSharingSendMail;
 
-#pragma mark - Sharing : User Enumeration
+// MARK: - Sharing : User Enumeration
 @dynamic userEnumerationEnabled;
 @dynamic userEnumerationGroupMembersOnly;
 
-#pragma mark - Sharing : Federation
+// MARK: - Sharing : Federation
 @dynamic federatedSharingIncoming;
 @dynamic federatedSharingOutgoing;
 
-#pragma mark - Search
+// MARK: - Search
 @dynamic serverSideSearchSupported;
 
-#pragma mark - Notifications
+// MARK: - Notifications
 @dynamic notificationEndpoints;
 
 - (instancetype)initWithRawJSON:(NSDictionary<NSString *,id> *)rawJSON
@@ -174,7 +174,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (self);
 }
 
-#pragma mark - Helpers
+// MARK: - Helpers
 - (NSNumber *)_castOrConvertToNumber:(id)value
 {
 	if ([value isKindOfClass:[NSString class]])
@@ -185,7 +185,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(value, NSNumber));
 }
 
-#pragma mark - Version
+// MARK: - Version
 - (NSNumber *)majorVersion
 {
 	return (OCTypedCast(_rawJSON[@"ocs"][@"data"][@"version"][@"major"], NSNumber));
@@ -201,7 +201,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_rawJSON[@"ocs"][@"data"][@"version"][@"micro"], NSNumber));
 }
 
-#pragma mark - Core
+// MARK: - Core
 - (NSNumber *)pollInterval
 {
 	return (OCTypedCast(_capabilities[@"core"][@"pollinterval"], NSNumber));
@@ -212,7 +212,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"core"][@"webdav-root"], NSString));
 }
 
-#pragma mark - Core : Status
+// MARK: - Core : Status
 - (OCCapabilityBool)installed
 {
 	return (OCTypedCast(_capabilities[@"core"][@"status"][@"installed"], NSNumber));
@@ -265,7 +265,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (nil);
 }
 
-#pragma mark - Checksums
+// MARK: - Checksums
 - (NSArray<OCChecksumAlgorithmIdentifier> *)supportedChecksumTypes
 {
 	return (OCTypedCast(_capabilities[@"checksums"][@"supportedTypes"], NSArray));
@@ -276,7 +276,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"checksums"][@"preferredUploadType"], NSString));
 }
 
-#pragma mark - DAV
+// MARK: - DAV
 - (NSString *)davChunkingVersion
 {
 	return (OCTypedCast(_capabilities[@"dav"][@"chunking"], NSString));
@@ -292,7 +292,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"dav"][@"propfind"][@"depth_infinity"], NSNumber));
 }
 
-#pragma mark - Spaces
+// MARK: - Spaces
 - (OCCapabilityBool)spacesEnabled
 {
 	return (OCTypedCast(_capabilities[@"spaces"][@"enabled"], NSNumber));
@@ -313,7 +313,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"spaces"][@"share_jail"], NSNumber));
 }
 
-#pragma mark - Password Policy
+// MARK: - Password Policy
 - (NSDictionary<NSString *, id> *)_passwordPolicy
 {
 	return (OCTypedCast(_capabilities[@"password_policy"], NSDictionary));
@@ -449,7 +449,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	}
 }
 
-#pragma mark - App Providers
+// MARK: - App Providers
 - (NSArray<OCAppProvider *> *)appProviders
 {
 	if (_appProviders == nil)
@@ -519,7 +519,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (_latestSupportedAppProvider);
 }
 
-#pragma mark - TUS
+// MARK: - TUS
 - (BOOL)tusSupported
 {
 	return (self.tusResumable.length > 0);
@@ -592,7 +592,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (_tusCapabilitiesHeader);
 }
 
-#pragma mark - Files
+// MARK: - Files
 - (OCCapabilityBool)supportsPrivateLinks
 {
 	return (OCTypedCast(_capabilities[@"files"][@"privateLinks"], NSNumber));
@@ -623,7 +623,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"files"][@"favorites"], NSNumber));
 }
 
-#pragma mark - Sharing
+// MARK: - Sharing
 - (OCCapabilityBool)sharingAPIEnabled
 {
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"api_enabled"], NSNumber));
@@ -674,7 +674,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return _defaultSharingSearchMinLength;
 }
 
-#pragma mark - Sharing : Public
+// MARK: - Sharing : Public
 - (OCCapabilityBool)publicSharingEnabled
 {
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"public"][@"enabled"], NSNumber));
@@ -775,13 +775,13 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"public"][@"defaultPublicLinkShareName"], NSString));
 }
 
-#pragma mark - Sharing : User
+// MARK: - Sharing : User
 - (OCCapabilityBool)userSharingSendMail
 {
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"user"][@"send_mail"], NSNumber));
 }
 
-#pragma mark - Sharing : User Enumeration
+// MARK: - Sharing : User Enumeration
 - (OCCapabilityBool)userEnumerationEnabled
 {
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"user_enumeration"][@"enabled"], NSNumber));
@@ -792,7 +792,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"user_enumeration"][@"group_members_only"], NSNumber));
 }
 
-#pragma mark - Sharing : Federation
+// MARK: - Sharing : Federation
 - (OCCapabilityBool)federatedSharingIncoming
 {
 	return (OCTypedCast(_capabilities[@"files_sharing"][@"federation"][@"incoming"], NSNumber));
@@ -814,7 +814,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (self.federatedSharingIncoming.boolValue || self.federatedSharingOutgoing.boolValue);
 }
 
-#pragma mark - Search
+// MARK: - Search
 - (BOOL)serverSideSearchSupported
 {
 	return (OCTypedCast(_capabilities[@"search"], NSDictionary) != nil);
@@ -866,7 +866,7 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	return (nil);
 }
 
-#pragma mark - Notifications
+// MARK: - Notifications
 - (NSArray<NSString *> *)notificationEndpoints
 {
 	return (OCTypedCast(_capabilities[@"notifications"][@"ocs-endpoints"], NSArray));

@@ -53,7 +53,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)pingSession:(OCProcessSession *)session withTimeout:(NSTimeInterval)timeout completionHandler:(void(^)(BOOL responded, OCProcessSession *latestSession))completionHandler;
 
-#pragma mark - System boot time
+// MARK: - System boot time
 + (nullable NSNumber *)bootTimestamp;
 
 @end

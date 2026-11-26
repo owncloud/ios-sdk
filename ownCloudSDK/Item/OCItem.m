@@ -50,7 +50,7 @@
 	return ([OCFileIDPlaceholderPrefix stringByAppendingString:NSUUID.UUID.UUIDString]);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -66,7 +66,7 @@
 	return (self);
 }
 
-#pragma mark - Placeholder
+// MARK: - Placeholder
 + (instancetype)placeholderItemOfType:(OCItemType)type
 {
 	OCItem *item = [OCItem new];
@@ -79,13 +79,13 @@
 	return (item);
 }
 
-#pragma mark - Property localization
+// MARK: - Property localization
 + (NSString *)localizedNameForProperty:(OCItemPropertyName)propertyName
 {
 	return (OCLocalizedString([@"itemProperty.%@" stringByAppendingString:propertyName], nil));
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -221,7 +221,7 @@
 	return (self);
 }
 
-#pragma mark - Serialization tools
+// MARK: - Serialization tools
 + (instancetype)itemFromSerializedData:(NSData *)serializedData;
 {
 	if (serializedData != nil)
@@ -237,7 +237,7 @@
 	return ([NSKeyedArchiver archivedDataWithRootObject:self]);
 }
 
-#pragma mark - Metadata
+// MARK: - Metadata
 - (NSString *)name
 {
 	return (self.path.lastPathComponent);
@@ -333,7 +333,7 @@
 	return (_path.parentPath);
 }
 
-#pragma mark - Thumbnails
+// MARK: - Thumbnails
 - (OCItemThumbnailAvailability)thumbnailAvailability
 {
 	if (_thumbnailAvailability == OCItemThumbnailAvailabilityInternal)
@@ -359,7 +359,7 @@
 	return (_thumbnailAvailability);
 }
 
-#pragma mark - Local attributes
+// MARK: - Local attributes
 - (BOOL)hasLocalAttributes
 {
 	BOOL hasLocalAttributes = NO;
@@ -419,7 +419,7 @@
 	}
 }
 
-#pragma mark - Cloud status
+// MARK: - Cloud status
 - (OCItemCloudStatus)cloudStatus
 {
 	if (self.localRelativePath != nil)
@@ -446,7 +446,7 @@
 	}
 }
 
-#pragma mark - Sharing
+// MARK: - Sharing
 - (BOOL)isSharedWithUser
 {
 	return ((_permissions & OCItemPermissionShared) == OCItemPermissionShared);
@@ -457,7 +457,7 @@
 	return ((_permissions & OCItemPermissionShareable) == OCItemPermissionShareable);
 }
 
-#pragma mark - Compacting
+// MARK: - Compacting
 - (BOOL)compactingAllowed
 {
 	return (!_locallyModified && 						   	// This is not a locally modified copy
@@ -467,7 +467,7 @@
 	       );
 }
 
-#pragma mark - Sync record tools
+// MARK: - Sync record tools
 - (void)addSyncRecordID:(OCSyncRecordID)syncRecordID activity:(OCItemSyncActivity)activity
 {
 	if (activity != OCItemSyncActivityNone)
@@ -689,7 +689,7 @@
 	self.fileClaim = nil;
 }
 
-#pragma mark - File tools
+// MARK: - File tools
 - (OCFile *)fileWithCore:(OCCore *)core
 {
 	OCFile *file = nil;
@@ -708,7 +708,7 @@
 	return (file);
 }
 
-#pragma mark - Version seed
+// MARK: - Version seed
 + (OCItemVersionSeed)randomSeed
 {
 	return ((NSInteger)NSDate.timeIntervalSinceReferenceDate) ^ ((NSInteger)getpid());
@@ -729,7 +729,7 @@
 	_versionSeed = (NSInteger)_localID.hash ^ OCItem.randomSeed;
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)_shareTypesDescription
 {
 	NSString *shareTypesDescription = nil;
@@ -860,7 +860,7 @@
 	return ([NSString stringWithFormat:@"<%@: %p, type: %lu, name: %@, path: %@, size: %lu bytes, MIME-Type: %@, Last modified: %@, Last used: %@, driveID: %@, fileID: %@, eTag: %@, parentID: %@, localID: %@, parentLocalID: %@%@%@%@%@%@%@%@%@%@%@%@%@%@%@%@>", NSStringFromClass(self.class), self, (unsigned long)self.type, self.name, self.path, self.size, self.mimeType, self.lastModified, self.lastUsed, self.driveID, self.fileID, self.eTag, self.parentFileID, self.localID, self.parentLocalID, ((shareTypesDescription!=nil) ? [NSString stringWithFormat:@", shareTypes: [%@]",shareTypesDescription] : @""), (self.isSharedWithUser ? @", sharedWithUser" : @""), (self.isShareable ? @", shareable" : @""), ((_owner!=nil) ? [NSString stringWithFormat:@", owner: %@", _owner] : @""), (_removed ? @", removed" : @""), (_isFavorite.boolValue ? @", favorite" : @""), (_privateLink ? [NSString stringWithFormat:@", privateLink: %@", _privateLink] : @""), (_checksums ? [NSString stringWithFormat:@", checksums: %@", _checksums] : @""), [self _tusSupportDescription], (_downloadTriggerIdentifier ? [NSString stringWithFormat:@", downloadTrigger: %@", _downloadTriggerIdentifier] : @""), ((_fileClaim!=nil) ? @", fileClaim: yes" : @""), ((_localRelativePath!=nil) ? [NSString stringWithFormat:@", localRelativePath: %@", _localRelativePath] : @""), ((_state!=OCItemStateNormal) ? [NSString stringWithFormat:@", state: %ld", (long)_state] : @""), ((_bookmarkUUID!=nil) ? [NSString stringWithFormat:@", bookmarkUUID: %@", _bookmarkUUID] : @""), [self syncActivityDescription]]);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(nullable NSZone *)zone
 {
 	OCItem *copy = [[self class] itemFromSerializedData:self.serializedData];

@@ -143,7 +143,7 @@ static NSMutableDictionary<NSString *, NSNumber *> *sOCSQliteDBSharedRunLoopThre
 	}
 }
 
-#pragma mark - Queuing and execution
+// MARK: - Queuing and execution
 - (OCRunLoopThread *)runLoopThread
 {
 	OCRunLoopThread *runLoopThread = nil;
@@ -201,7 +201,7 @@ static NSMutableDictionary<NSString *, NSNumber *> *sOCSQliteDBSharedRunLoopThre
 	return (self.runLoopThread.isCurrentThread);
 }
 
-#pragma mark - Accessors
+// MARK: - Accessors
 static int OCSQLiteDBBusyHandler(void *refCon, int count)
 {
 	OCSQLiteDB *dbObj = (__bridge OCSQLiteDB *)refCon;
@@ -256,7 +256,7 @@ static int OCSQLiteDBBusyHandler(void *refCon, int count)
 	return (_db);
 }
 
-#pragma mark - Open & Close
+// MARK: - Open & Close
 static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char *name) {
 	OCSQLiteDB *sqlDB = (__bridge OCSQLiteDB *)dbObj;
 	NSString *collationName;
@@ -386,7 +386,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	return (nil);
 }
 
-#pragma mark - Table Schemas
+// MARK: - Table Schemas
 - (void)addTableSchema:(OCSQLiteTableSchema *)schema
 {
 	if (schema==nil) { return; }
@@ -551,7 +551,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	}];
 }
 
-#pragma mark - Queries (public)
+// MARK: - Queries (public)
 - (void)executeQuery:(OCSQLiteQuery *)query
 {
 	if ([self isOnSQLiteThread])
@@ -580,7 +580,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	}
 }
 
-#pragma mark - Queries (internal)
+// MARK: - Queries (internal)
 - (NSError *)_executeSimpleSQLQuery:(NSString *)sqlQuery
 {
 	OCSQLiteStatement *statement;
@@ -973,7 +973,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 }
 
 
-#pragma mark - Statement caching
+// MARK: - Statement caching
 - (void)setCacheStatements:(BOOL)cacheStatements
 {
 	_cacheStatements = cacheStatements;
@@ -1073,7 +1073,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	return (statement);
 }
 
-#pragma mark - Debug tools
+// MARK: - Debug tools
 - (void)executeQueryString:(NSString *)queryString //!< Runs a query and logs the result. Meant to simplify debugging.
 {
 	[self executeQuery:[OCSQLiteQuery query:queryString resultHandler:^(OCSQLiteDB * _Nonnull db, NSError * _Nullable error, OCSQLiteTransaction * _Nullable transaction, OCSQLiteResultSet * _Nullable resultSet) {
@@ -1084,7 +1084,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	}]];
 }
 
-#pragma mark - WAL checkpointing
+// MARK: - WAL checkpointing
 - (void)checkpoint
 {
 	if ([self isOnSQLiteThread])
@@ -1110,7 +1110,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	OCLogVerbose(@"Checkpoint result=%d, pngLog=%d, pnCkpt=%d", walReturn, pngLog, pnCkpt);
 }
 
-#pragma mark - Background kill protection
+// MARK: - Background kill protection
 - (void)enterProcessing
 {
 	// Create background task if entering processing for the first time since leaving it (or at all)
@@ -1154,13 +1154,13 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	}
 }
 
-#pragma mark - Error handling
+// MARK: - Error handling
 - (NSError *)lastError
 {
 	return (OCSQLiteLastDBError(_db));
 }
 
-#pragma mark - Insertion Row ID
+// MARK: - Insertion Row ID
 - (NSNumber *)lastInsertRowID
 {
 	if (_db == NULL)
@@ -1188,7 +1188,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	return (nil);
 }
 
-#pragma mark - Collations
+// MARK: - Collations
 - (void)registerCollation:(OCSQLiteCollation *)collation
 {
 	if (_collationsByName == nil) { _collationsByName = [NSMutableDictionary new]; }
@@ -1223,7 +1223,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	return (collation);
 }
 
-#pragma mark - Miscellaneous
+// MARK: - Miscellaneous
 - (void)shrinkMemory
 {
 	if (_db == NULL) { return; }
@@ -1266,7 +1266,7 @@ static void collationProvider(void *dbObj, sqlite3 *db, int eTextRep, const char
 	return (previousMemoryLimit);
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"SQL"]);

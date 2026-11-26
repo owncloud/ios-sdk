@@ -189,7 +189,7 @@ static OCIPCNotificationName OCIPCNotificationNameClassSettingsUserPreferencesCh
 	self.mainDictionary = mainDictionary;
 }
 
-#pragma mark - Versioned migration of settings
+// MARK: - Versioned migration of settings
 + (void)migrateWithIdentifier:(OCClassSettingsUserPreferencesMigrationIdentifier)identifier version:(OCClassSettingsUserPreferencesMigrationVersion)version silent:(BOOL)silent perform:(NSError * _Nullable (^)(OCClassSettingsUserPreferencesMigrationVersion _Nullable lastMigrationVersion))migration
 {
 	static OCKeyValueStore *migrationsStorage = nil;
@@ -232,7 +232,7 @@ static OCIPCNotificationName OCIPCNotificationNameClassSettingsUserPreferencesCh
 	}];
 }
 
-#pragma mark - Class settings support
+// MARK: - Class settings support
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierUserPreferences);

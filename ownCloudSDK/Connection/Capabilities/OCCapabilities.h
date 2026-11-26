@@ -35,16 +35,16 @@ typedef NSNumber* OCCapabilityBool;
 
 @interface OCCapabilities : NSObject
 
-#pragma mark - Version
+// MARK: - Version
 @property(readonly,nullable,nonatomic) NSNumber *majorVersion;
 @property(readonly,nullable,nonatomic) NSNumber *minorVersion;
 @property(readonly,nullable,nonatomic) NSNumber *microVersion;
 
-#pragma mark - Core
+// MARK: - Core
 @property(readonly,nullable,nonatomic) NSNumber *pollInterval;
 @property(readonly,nullable,nonatomic) NSString *webDAVRoot;
 
-#pragma mark - Core : Status
+// MARK: - Core : Status
 @property(readonly,nullable,nonatomic) OCCapabilityBool installed;
 @property(readonly,nullable,nonatomic) OCCapabilityBool maintenance;
 @property(readonly,nullable,nonatomic) OCCapabilityBool needsDBUpgrade;
@@ -56,22 +56,22 @@ typedef NSNumber* OCCapabilityBool;
 
 @property(readonly,nullable,nonatomic) NSString *longProductVersionString;
 
-#pragma mark - Checksums
+// MARK: - Checksums
 @property(readonly,nullable,nonatomic) NSArray<OCChecksumAlgorithmIdentifier> *supportedChecksumTypes;
 @property(readonly,nullable,nonatomic) OCChecksumAlgorithmIdentifier preferredUploadChecksumType;
 
-#pragma mark - DAV
+// MARK: - DAV
 @property(readonly,nullable,nonatomic) NSString *davChunkingVersion;
 @property(readonly,nullable,nonatomic) NSArray<NSString *> *davReports;
 @property(readonly,nullable,nonatomic) OCCapabilityBool davPropfindSupportsDepthInfinity;
 
-#pragma mark - Spaces
+// MARK: - Spaces
 @property(readonly,nullable,nonatomic) OCCapabilityBool spacesEnabled;
 @property(readonly,nullable,nonatomic) NSString *spacesVersion;
 @property(readonly,nullable,nonatomic) OCCapabilityBool spacesProjects;
 @property(readonly,nullable,nonatomic) OCCapabilityBool spacesShareJail;
 
-#pragma mark - Password Policy
+// MARK: - Password Policy
 @property(readonly,nonatomic) BOOL passwordPolicyEnabled;
 @property(readonly,nullable,nonatomic) NSNumber *passwordPolicyMinCharacters;
 @property(readonly,nullable,nonatomic) NSNumber *passwordPolicyMaxCharacters;
@@ -81,11 +81,11 @@ typedef NSNumber* OCCapabilityBool;
 @property(readonly,nullable,nonatomic) NSNumber *passwordPolicyMinSpecialCharacters;
 @property(readonly,nullable,nonatomic) NSString *passwordPolicySpecialCharacters;
 
-#pragma mark - App Providers
+// MARK: - App Providers
 @property(readonly,nullable,nonatomic) NSArray<OCAppProvider *> *appProviders;
 @property(readonly,nullable,nonatomic) OCAppProvider *latestSupportedAppProvider; //!< Convenience method to return the latest supported and available app provider
 
-#pragma mark - TUS
+// MARK: - TUS
 @property(readonly,nonatomic) BOOL tusSupported;
 @property(readonly,nullable,nonatomic) OCTUSCapabilities tusCapabilities;
 @property(readonly,nullable,nonatomic) NSArray<OCTUSVersion> *tusVersions;
@@ -96,7 +96,7 @@ typedef NSNumber* OCCapabilityBool;
 
 @property(readonly,nullable,nonatomic) OCTUSHeader *tusCapabilitiesHeader; //!< .tusCapabilities translated into an OCTUSHeader
 
-#pragma mark - Files
+// MARK: - Files
 @property(readonly,nullable,nonatomic) OCCapabilityBool supportsPrivateLinks;
 @property(readonly,nullable,nonatomic) OCCapabilityBool supportsBigFileChunking;
 @property(readonly,nullable,nonatomic) NSArray<NSString *> *blacklistedFiles;
@@ -104,7 +104,7 @@ typedef NSNumber* OCCapabilityBool;
 @property(readonly,nullable,nonatomic) OCCapabilityBool supportsVersioning;
 @property(readonly,nullable,nonatomic) OCCapabilityBool supportsFavorites;
 
-#pragma mark - Sharing
+// MARK: - Sharing
 @property(readonly,nullable,nonatomic) OCCapabilityBool sharingAPIEnabled;
 @property(readonly,nullable,nonatomic) OCCapabilityBool sharingResharing;
 @property(readonly,nullable,nonatomic) OCCapabilityBool sharingGroupSharing;
@@ -116,7 +116,7 @@ typedef NSNumber* OCCapabilityBool;
 @property(readonly,nullable,nonatomic) NSNumber *sharingSearchMinLength;
 @property(readonly,class,nonatomic) NSInteger defaultSharingSearchMinLength;
 
-#pragma mark - Sharing : Public
+// MARK: - Sharing : Public
 @property(readonly,nullable,nonatomic) OCCapabilityBool publicSharingEnabled;
 @property(readonly,nullable,nonatomic) OCCapabilityBool publicSharingPasswordEnforced; //!< Controls whether a password is required for links (catch-all)
 @property(readonly,nullable,nonatomic) OCCapabilityBool publicSharingPasswordEnforcedForReadOnly; //!< Controls whether a password is required for read-only links
@@ -138,28 +138,28 @@ typedef NSNumber* OCCapabilityBool;
 @property(readonly,nullable,nonatomic) OCCapabilityBool publicSharingSupportsUploadOnly;
 @property(readonly,nullable,nonatomic) NSString *publicSharingDefaultLinkName;
 
-#pragma mark - Sharing : User
+// MARK: - Sharing : User
 @property(readonly,nullable,nonatomic) OCCapabilityBool userSharingSendMail;
 
-#pragma mark - Sharing : User Enumeration
+// MARK: - Sharing : User Enumeration
 @property(readonly,nullable,nonatomic) OCCapabilityBool userEnumerationEnabled;
 @property(readonly,nullable,nonatomic) OCCapabilityBool userEnumerationGroupMembersOnly;
 
-#pragma mark - Sharing : Federation
+// MARK: - Sharing : Federation
 @property(readonly,nullable,nonatomic) OCCapabilityBool federatedSharingIncoming;
 @property(readonly,nullable,nonatomic) OCCapabilityBool federatedSharingOutgoing;
 
 @property(readonly,nonatomic) BOOL federatedSharingSupported;
 
-#pragma mark - Search
+// MARK: - Search
 @property(readonly,nonatomic) BOOL serverSideSearchSupported; //!< Indicates if ocis-style KQL-based server-side search is available
 @property(readonly,nullable,nonatomic) NSArray<NSString *> *enabledServerSideSearchProperties; //!< Returns a list of enabled/supported server-side search properties (f.ex. "name", "mtime", "size", "mediatype", "type", "tag", "tags", "content", "scope")
 - (nullable NSArray<NSString *> *)supportedKeywordsForServerSideSearchProperty:(NSString *)searchPropertyName; //!< Returns the server-provided list of supported keywords for that property (f.ex. "document", "spreadsheet", … for "mediatype")
 
-#pragma mark - Notifications
+// MARK: - Notifications
 @property(readonly,nullable,nonatomic) NSArray<NSString *> *notificationEndpoints;
 
-#pragma mark - Raw JSON
+// MARK: - Raw JSON
 @property(readonly,strong) NSDictionary<NSString *, id> *rawJSON;
 
 - (instancetype)initWithRawJSON:(NSDictionary<NSString *, id> *)rawJSON;

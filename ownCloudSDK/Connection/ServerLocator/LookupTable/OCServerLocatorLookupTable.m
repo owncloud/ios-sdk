@@ -31,7 +31,7 @@
 
 @implementation OCServerLocatorLookupTable
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (void)load
 {
 	// Register server locator extension

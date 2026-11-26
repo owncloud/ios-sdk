@@ -29,7 +29,7 @@
 
 @implementation OCChecksumAlgorithm
 
-#pragma mark - Registration and lookup
+// MARK: - Registration and lookup
 + (NSMutableDictionary <OCChecksumAlgorithmIdentifier, Class> *)_algorithmsByIdentifier
 {
 	static dispatch_once_t onceToken;
@@ -81,7 +81,7 @@
 	}
 }
 
-#pragma mark - Algorithm interface
+// MARK: - Algorithm interface
 + (OCChecksumAlgorithmIdentifier)identifier
 {
 	return(nil);
@@ -167,7 +167,7 @@
 	return (nil);
 }
 
-#pragma mark - Algorithm implementation
+// MARK: - Algorithm implementation
 - (OCChecksum *)computeChecksumForInputStream:(NSInputStream *)inputStream error:(NSError **)error
 {
 	if (error != NULL)

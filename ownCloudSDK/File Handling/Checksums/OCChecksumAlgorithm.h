@@ -30,11 +30,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCChecksumAlgorithm : NSObject
 
-#pragma mark - Registration and lookup
+// MARK: - Registration and lookup
 + (nullable OCChecksumAlgorithm *)algorithmForIdentifier:(OCChecksumAlgorithmIdentifier)identifier;
 + (void)registerAlgorithmClass:(Class)algorithm;
 
-#pragma mark - Algorithm interface
+// MARK: - Algorithm interface
 @property(class,readonly,nonatomic) OCChecksumAlgorithmIdentifier identifier;
 
 @property(class,readonly,nonatomic) dispatch_queue_t computationQueue;
@@ -44,7 +44,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (nullable OCChecksum *)computeChecksumForData:(NSData *)data error:(NSError * _Nullable * _Nullable)error; //!< Utility method invoking -computeChecksumForInputStream:error:
 
-#pragma mark - Algorithm implementation
+// MARK: - Algorithm implementation
 - (nullable OCChecksum *)computeChecksumForInputStream:(NSInputStream *)inputStream error:(NSError * _Nullable * _Nullable )error;
 
 @end

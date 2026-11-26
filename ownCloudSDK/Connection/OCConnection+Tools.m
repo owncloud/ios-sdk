@@ -28,7 +28,7 @@
 
 @implementation OCConnection (Tools)
 
-#pragma mark - Endpoints
+// MARK: - Endpoints
 - (NSString *)pathForEndpoint:(OCConnectionEndpointID)endpoint
 {
 	if (endpoint != nil)
@@ -218,7 +218,7 @@
 }
 
 
-#pragma mark - Base URL Extract
+// MARK: - Base URL Extract
 - (NSURL *)extractBaseURLFromRedirectionTargetURL:(NSURL *)inRedirectionTargetURL originalURL:(NSURL *)inOriginalURL fallbackToRedirectionTargetURL:(BOOL)fallbackToRedirectionTargetURL
 {
 	return ([[self class] extractBaseURLFromRedirectionTargetURL:inRedirectionTargetURL originalURL:inOriginalURL originalBaseURL:[_bookmark.url absoluteURL] fallbackToRedirectionTargetURL:(BOOL)fallbackToRedirectionTargetURL]);
@@ -269,7 +269,7 @@
 	return(nil);
 }
 
-#pragma mark - Safe upgrades
+// MARK: - Safe upgrades
 + (BOOL)isAlternativeBaseURL:(NSURL *)alternativeBaseURL safeUpgradeForPreviousBaseURL:(NSURL *)baseURL
 {
 	if ((alternativeBaseURL!=nil) && (baseURL!=nil))

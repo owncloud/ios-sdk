@@ -44,7 +44,7 @@
 	return (self);
 }
 
-#pragma mark - Convenience accessors
+// MARK: - Convenience accessors
 - (BOOL)isSuccess
 {
 	return ((_code >= 200) && (_code < 300));
@@ -171,7 +171,7 @@
 	return (@(_code).stringValue);
 }
 
-#pragma mark - Error creation
+// MARK: - Error creation
 - (NSError *)error
 {
 	return ([NSError errorWithDomain:OCHTTPStatusErrorDomain code:_code userInfo:nil]);
@@ -197,13 +197,13 @@
 	return ([NSString stringWithFormat:@"<%@: %p, code: %lu>", NSStringFromClass(self.class), self, (unsigned long)_code]);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	return ([[self class] HTTPStatusWithCode:_code]);
 }
 
-#pragma mark - Hash & equality
+// MARK: - Hash & equality
 - (NSUInteger)hash
 {
 	return ([[self class] hash] ^ _code);
@@ -219,7 +219,7 @@
 	return (NO);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

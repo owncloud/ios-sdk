@@ -30,7 +30,7 @@
 
 @implementation OCConnection (Compatibility)
 
-#pragma mark - Retrieve capabilities
+// MARK: - Retrieve capabilities
 - (NSProgress *)retrieveCapabilitiesWithCompletionHandler:(void(^)(NSError * _Nullable error, OCCapabilities * _Nullable capabilities))completionHandler
 {
 	OCHTTPRequest *request;
@@ -109,7 +109,7 @@
 	return (progress);
 }
 
-#pragma mark - Version
+// MARK: - Version
 - (NSString *)serverVersion
 {
 	if (self.capabilities.version != nil)
@@ -188,7 +188,7 @@
 	return ([OCConnection serverLongProductVersionStringFromServerStatus:_serverStatus]);
 }
 
-#pragma mark - API Switches
+// MARK: - API Switches
 - (BOOL)runsServerVersionOrHigher:(NSString *)version
 {
 	return ([self.serverVersion compareVersionWith:version] >= NSOrderedSame);
@@ -204,7 +204,7 @@
 	return ([self.bookmark hasCapability:OCBookmarkCapabilityKiteworks]);
 }
 
-#pragma mark - Checks
+// MARK: - Checks
 - (NSError *)supportsServerVersion:(NSString *)serverVersion product:(NSString *)product longVersion:(NSString *)longVersion allowHiddenVersion:(BOOL)allowHiddenVersion
 {
 	NSString *minimumVersion;

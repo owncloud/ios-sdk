@@ -41,7 +41,7 @@
 
 @implementation OCCore (Sharing)
 
-#pragma mark - Share Query management
+// MARK: - Share Query management
 - (void)startShareQuery:(OCShareQuery *)shareQuery
 {
 	[self queueBlock:^{
@@ -69,7 +69,7 @@
 	}];
 }
 
-#pragma mark - Automatic polling
+// MARK: - Automatic polling
 - (void)_pollNextShareQuery
 {
 	if (self.state != OCCoreStateRunning)
@@ -158,7 +158,7 @@
 	}];
 }
 
-#pragma mark - Updating share queries
+// MARK: - Updating share queries
 - (void)_pollForSharesWithScope:(OCShareScope)scope item:(OCItem *)item completionHandler:(dispatch_block_t)completionHandler
 {
 	__weak OCCore *weakCore = self;
@@ -261,7 +261,7 @@
 	}];
 }
 
-#pragma mark - Share management
+// MARK: - Share management
 - (nullable NSProgress *)createShare:(OCShare *)share options:(nullable OCShareOptions)options completionHandler:(void(^)(NSError * _Nullable error, OCShare * _Nullable newShare))completionHandler
 {
 	OCProgress *progress;
@@ -367,7 +367,7 @@
 	return (progress.progress);
 }
 
-#pragma mark - Roles
+// MARK: - Roles
 - (void)availableShareRolesForType:(OCShareType)shareType location:(OCLocation *)location completionHandler:(OCCoreShareRoleRetrievalHandler)completionHandler
 {
 	if (!self.useDrives) {
@@ -676,13 +676,13 @@
 	return (exactMatchingRole);
 }
 
-#pragma mark - Recipient access
+// MARK: - Recipient access
 - (OCRecipientSearchController *)recipientSearchControllerForItem:(OCItem *)item
 {
 	return ([[OCRecipientSearchController alloc] initWithCore:self item:item]);
 }
 
-#pragma mark - Private link
+// MARK: - Private link
 - (nullable NSProgress *)retrievePrivateLinkForItem:(OCItem *)item completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable privateLink))completionHandler
 {
 	return ([_connection retrievePrivateLinkForItem:item completionHandler:completionHandler]);

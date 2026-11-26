@@ -47,7 +47,7 @@
 	[super tearDown];
 }
 
-#pragma mark - Infrastructure
+// MARK: - Infrastructure
 - (void)testAuthenticatioMethodAutoRegistration
 {
 	NSArray <Class> *authenticationMethodClasses;
@@ -68,7 +68,7 @@
 	}
 }
 
-#pragma mark - Basic auth
+// MARK: - Basic auth
 - (void)_performBasicAuthenticationTestWithURL:(NSURL *)url user:(NSString *)user password:(NSString *)password allowUpgrades:(BOOL)allowUpgrades expectsSuccess:(BOOL)expectsSuccess
 {
 	XCTestExpectation *receivedReplyExpectation = [self expectationWithDescription:@"Received reply"];
@@ -160,7 +160,7 @@
 	[self _performBasicAuthenticationTestWithURL:OCTestTarget.secureTargetURL user:@"nosuchuser" password:@"nosuchpass" allowUpgrades:YES expectsSuccess:NO];
 }
 
-#pragma mark - OAuth2
+// MARK: - OAuth2
 - (void)testOAuth2TokenGeneration
 {
 	XCTestExpectation *expectAuthControllerInvocation = [self expectationWithDescription:@"Auth controller invocation"];
@@ -448,7 +448,7 @@
 	OCLogDebug(@"hostSimulator=%@", hostSimulator);
 }
 
-#pragma mark - OpenID Connect
+// MARK: - OpenID Connect
 - (void)testOpenIDConnect
 {
 	// Ensure OIDC test target is available
@@ -475,7 +475,7 @@
 	[self waitForExpectationsWithTimeout:60 handler:nil];
 }
 
-#pragma mark - Detection
+// MARK: - Detection
 - (void)testAuthenticationMethodDetection
 {
 	XCTestExpectation *receivedReplyExpectation = [self expectationWithDescription:@"Received reply"];
@@ -682,7 +682,7 @@
 	XCTAssert([baseURL.absoluteString isEqual:@"https://origin.server/owncloud/"]);
 }
 
-#pragma mark - Sorting and filtering
+// MARK: - Sorting and filtering
 - (void)testAuthenticationMethodSorting
 {
 	NSArray <OCAuthenticationMethodIdentifier> *authMethods = @[ OCAuthenticationMethodIdentifierBasicAuth, @"other-method", OCAuthenticationMethodIdentifierOAuth2 ];

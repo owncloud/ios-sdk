@@ -482,7 +482,7 @@ static NSString *OCErrorIssueKey = @"OCErrorIssue";
 	return (objc_getAssociatedObject(self, (__bridge const void *)OCErrorIssueKey));
 }
 
-#pragma mark - Error dating
+// MARK: - Error dating
 - (NSError *)withErrorDate:(nullable NSDate *)errorDate
 {
 	// Take a shortcut if there's no date in the error and none to be set

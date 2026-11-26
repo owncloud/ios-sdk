@@ -44,10 +44,10 @@ typedef OCCoreConnectionStatusSignalState(^OCCoreConnectionStatusSignalStateProv
 @property(assign,nonatomic) OCCoreConnectionStatusSignalState state;
 @property(strong,nonatomic,nullable) NSString *shortDescription; //!< An optional short description describing the state.
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithSignal:(OCCoreConnectionStatusSignal)signal initialState:(OCCoreConnectionStatusSignalState)initialState stateProvider:(nullable OCCoreConnectionStatusSignalStateProvider)stateProvider;
 
-#pragma mark - Events
+// MARK: - Events
 - (void)providerWillBeAdded;
 - (void)providerWasAdded;
 - (void)providerWillBeRemoved;

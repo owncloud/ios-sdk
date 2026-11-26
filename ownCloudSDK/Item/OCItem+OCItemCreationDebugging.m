@@ -39,7 +39,7 @@ static BOOL sCreationHistoryEnabled = NO;
 	sCreationHistoryEnabled = enabled;
 }
 
-#pragma mark - Capture call stack
+// MARK: - Capture call stack
 - (void)_captureCallstack
 {
 	if (sCreationHistoryEnabled)

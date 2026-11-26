@@ -77,40 +77,40 @@ typedef void(^OCKeyValueStoreObserver)(OCKeyValueStore *store, id _Nullable owne
 @property(strong,readonly,nullable) OCKeyValueStoreIdentifier identifier;
 @property(strong,readonly) NSURL *url;
 
-#pragma mark - Fallback
+// MARK: - Fallback
 + (NSSet<Class> *)fallbackClasses; //!< Classes to use for decoding if no class has been registered for a key. Safe "Property List" classes + NSSet by default.
 
-#pragma mark - Global class registrations
+// MARK: - Global class registrations
 + (NSSet<Class> *)registeredClassesForKey:(OCKeyValueStoreKey)key;
 + (void)registerClass:(Class)objectClass forKey:(OCKeyValueStoreKey)key;
 + (void)registerClasses:(NSSet<Class> *)classes forKey:(OCKeyValueStoreKey)key;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithURL:(NSURL *)url identifier:(nullable OCKeyValueStoreIdentifier)identifier; //!< Creates a new, independent KVS instance.
 
 + (instancetype)sharedWithURL:(NSURL *)url identifier:(nullable OCKeyValueStoreIdentifier)identifier owner:(nullable id)owner; //!< Returns a shared instance for the URL + identifier combination and keeps it alive as long as at least one "owner" has not yet been deallocated.
 - (void)dropSharedFrom:(id)owner; //!< Drops the reference to the messaged KVS shared instance from owner
 
-#pragma mark - Class registration
+// MARK: - Class registration
 - (void)registerClasses:(NSSet<Class> *)classes forKey:(OCKeyValueStoreKey)key;
 - (void)registerClass:(Class)objectClass forKey:(OCKeyValueStoreKey)key;
 - (nullable NSSet<Class> *)registeredClassesForKey:(OCKeyValueStoreKey)key;
 
-#pragma mark - Storing plain values
+// MARK: - Storing plain values
 - (void)storeObject:(nullable id<NSSecureCoding>)object forKey:(OCKeyValueStoreKey)key;
 
-#pragma mark - Atomic value updates
+// MARK: - Atomic value updates
 - (void)updateObjectForKey:(OCKeyValueStoreKey)key usingModifier:(id _Nullable(^)(id _Nullable existingObject, BOOL *outDidModify))modifier;
 
-#pragma mark - Storing values in stacks
+// MARK: - Storing values in stacks
 - (void)pushObject:(nullable id<NSSecureCoding>)object onStackForKey:(OCKeyValueStoreKey)key withClaim:(OCClaim *)claim;
 - (void)popObjectWithClaimID:(OCClaimIdentifier)claimIdentifier fromStackForKey:(OCKeyValueStoreKey)key;
 - (void)flushStackForKey:(OCKeyValueStoreKey)key;
 
-#pragma mark - Reading values
+// MARK: - Reading values
 - (nullable id)readObjectForKey:(OCKeyValueStoreKey)key;
 
-#pragma mark - Observation
+// MARK: - Observation
 - (void)addObserver:(OCKeyValueStoreObserver)observer forKey:(OCKeyValueStoreKey)key withOwner:(id)owner initial:(BOOL)initial;
 - (void)removeObserverForOwner:(id)owner forKey:(OCKeyValueStoreKey)key;
 

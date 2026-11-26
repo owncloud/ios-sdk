@@ -48,7 +48,7 @@
 @synthesize resultSignalUUID = _resultSignalUUID;
 @synthesize progress = _progress;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithAction:(OCSyncAction *)action resultSignalUUID:(OCSignalUUID)resultSignalUUID
 {
 	if ((self = [self init]) != nil)
@@ -70,7 +70,7 @@
 	return (self);
 }
 
-#pragma mark - Properties
+// MARK: - Properties
 - (void)setState:(OCSyncRecordState)state
 {
 	if ((_state == OCSyncRecordStateProcessing) && (state != OCSyncRecordStateProcessing))
@@ -86,7 +86,7 @@
 	return (self.action.localItem.localID);
 }
 
-#pragma mark - Serialization
+// MARK: - Serialization
 + (instancetype)syncRecordFromSerializedData:(NSData *)serializedData
 {
 	if (serializedData==nil) { return(nil); }
@@ -129,7 +129,7 @@
 	}
 }
 
-#pragma mark - Adding / Removing wait conditions
+// MARK: - Adding / Removing wait conditions
 - (void)addWaitCondition:(OCWaitCondition *)waitCondition
 {
 	@synchronized(self)
@@ -178,7 +178,7 @@
 	return (nil);
 }
 
-#pragma mark - State
+// MARK: - State
 - (void)transitionToState:(OCSyncRecordState)state withWaitConditions:(nullable NSArray <OCWaitCondition *> *)waitConditions
 {
 	if (_state != state)
@@ -220,7 +220,7 @@
  	}
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -284,7 +284,7 @@
 	[coder encodeObject:_waitConditions forKey:@"waitConditions"];
 }
 
-#pragma mark - Activity Source
+// MARK: - Activity Source
 + (OCActivityIdentifier)activityIdentifierForSyncRecordID:(OCSyncRecordID)recordID
 {
 	return ([NSString stringWithFormat:@"syncRecord:%@", recordID]);
@@ -305,7 +305,7 @@
 	return ([[OCSyncRecordActivity alloc] initWithSyncRecord:self identifier:self.activityIdentifier]);
 }
 
-#pragma mark - Progress setup
+// MARK: - Progress setup
 - (void)setProgress:(OCProgress *)progress
 {
 	_progress = progress;
@@ -319,13 +319,13 @@
 	}
 }
 
-#pragma mark - Sync Lane support
+// MARK: - Sync Lane support
 - (NSSet<OCSyncLaneTag> *)laneTags
 {
 	return (self.action.laneTags);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, recordID: %@, actionID: %@, timestamp: %@, state: %lu, inProgressSince: %@, isProcessIndependent: %d, signalUUID: %@, action: %@>", NSStringFromClass(self.class), self, _recordID, _actionIdentifier, _timestamp, _state, _inProgressSince, _isProcessIndependent, _resultSignalUUID, _action]);

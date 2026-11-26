@@ -37,11 +37,11 @@ typedef void(^OCRetrieveUserPermissionsCompletionHandler)(NSError * _Nullable er
 
 @interface OCConnection (GraphAPI)
 
-#pragma mark - User Info
+// MARK: - User Info
 - (nullable NSProgress *)retrieveLoggedInGraphUserWithCompletionHandler:(OCRetrieveLoggedInGraphUserCompletionHandler)completionHandler;
 - (nullable NSProgress *)retrievePermissionsListForUser:(OCUser *)user withCompletionHandler:(OCRetrieveUserPermissionsCompletionHandler)completionHandler;
 
-#pragma mark - Drives
+// MARK: - Drives
 @property(strong,nullable,nonatomic) NSArray<OCDrive *> *drives; //!< Current list of known drives
 @property(strong,nullable,nonatomic) NSArray<OCShareRole *> *globalShareRoles; //!< Global list of share roles
 
@@ -50,14 +50,14 @@ typedef void(^OCRetrieveUserPermissionsCompletionHandler)(NSError * _Nullable er
 
 - (nullable NSProgress *)retrieveDriveListWithCompletionHandler:(OCRetrieveDriveListCompletionHandler)completionHandler; //!< Retrieves a list of drives and updates .drives
 
-#pragma mark - Permissions
+// MARK: - Permissions
 - (NSURL *)permissionsURLForDriveWithID:(OCDriveID)driveID fileID:(nullable OCFileID)fileID permissionID:(nullable OCShareID)shareID; //!< Returns the API URL for the provided driveID [+ fileID [+ shareID]]
 
 - (nullable NSProgress *)retrievePermissionsForLocation:(OCLocation *)location completionHandler:(OCConnectionShareRetrievalCompletionHandler)completionHandler; //!< Retrieves the permissions for a drive and returns them as OCShares. The original GAPermission objects remain available as OCShare.originGAPermission but should only be used for debugging. The passed location must contain a fileID when not querying a root path
 
 - (nullable NSArray<OCShareActionID> *)shareActionsForDrive:(OCDrive *)drive; //!< Return all allowed share actions composed from the user's role(s) and group role(s) the user is a member of
 
-#pragma mark - Share Rolees
+// MARK: - Share Rolees
 - (nullable NSProgress *)retrieveRoleDefinitionsWithCompletionHandler:(nullable OCRetrieveRoleDefinitionsCompletionHandler)completionHandler; //!< Retrieves the global list of all role definitions from the server
 
 @end

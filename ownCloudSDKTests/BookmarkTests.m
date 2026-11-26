@@ -35,7 +35,7 @@
 
 @implementation AssumptionTestObject
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -77,7 +77,7 @@
 	[super tearDown];
 }
 
-#pragma mark - Security Tests
+// MARK: - Security Tests
 - (void)testSecurityAssumptions
 {
 	// Test assumption that strings and data placed in a serialized bookmark can also be found in serialized bookmark

@@ -32,7 +32,7 @@
 	return(OCSyncActionIdentifierDeleteLocalCopy);
 }
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithItem:(OCItem *)item
 {
 	if ((self = [super initWithItem:item]) != nil)
@@ -44,7 +44,7 @@
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	OCItem *itemToDelete;
@@ -117,7 +117,7 @@
 	return (resultInstruction);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	return ([self generateLaneTagsFromItems:@[

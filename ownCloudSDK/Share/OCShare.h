@@ -82,7 +82,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(readonly,nullable,strong) GAPermission *originGAPermission; //!< The GAPermission this OCShare instance was created from. For debugging only.
 
-#pragma mark - Convenience constructors
+// MARK: - Convenience constructors
 /**
  Creates an object that can be used to create a share on the server.
 
@@ -106,7 +106,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 + (instancetype)shareWithPublicLinkToLocation:(OCLocation *)location linkName:(nullable NSString *)name permissions:(NSArray<OCSharePermission *> *)permissions password:(nullable NSString *)password expiration:(nullable NSDate *)expirationDate;
 
-#pragma mark - Conversions
+// MARK: - Conversions
 + (OCShareTypesMask)maskForType:(OCShareType)type; //!< Converts share types into mask values.
 + (OCShareType)typeForMask:(OCShareTypesMask)mask; //!< Converts single-type mask values into types. Multi-type masks are returned as OCShareTypeUnknown
 

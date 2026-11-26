@@ -27,7 +27,7 @@
 
 @implementation OCItem (VFSItem)
 
-#pragma mark - OCVFSItem
+// MARK: - OCVFSItem
 - (OCVFSItemID)vfsItemID
 {
 	if (self.isRoot)

@@ -108,7 +108,7 @@
 	return (OCTypedCast(_image, OCAvatar));
 }
 
-#pragma mark - View provider
+// MARK: - View provider
 - (void)provideViewForSize:(CGSize)size inContext:(OCViewProviderContext *)context completion:(void (^)(UIView * _Nullable))completionHandler
 {
 	if ([self.image conformsToProtocol:@protocol(OCViewProvider)])
@@ -121,7 +121,7 @@
 	completionHandler(nil);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

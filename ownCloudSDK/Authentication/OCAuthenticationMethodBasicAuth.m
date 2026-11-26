@@ -36,7 +36,7 @@ static NSString *OCAuthenticationMethodBasicAuthAuthenticationHeaderValueKey = @
 // Automatically register
 OCAuthenticationMethodAutoRegister
 
-#pragma mark - Identification
+// MARK: - Identification
 + (OCAuthenticationMethodType)type
 {
 	return (OCAuthenticationMethodTypePassphrase);
@@ -52,7 +52,7 @@ OCAuthenticationMethodAutoRegister
 	return (@"Basic Auth");
 }
 
-#pragma mark - Authentication Data Tools
+// MARK: - Authentication Data Tools
 + (NSDictionary *)_decodedAuthenticationData:(NSData *)authenticationData
 {
 	if (authenticationData == nil)
@@ -102,7 +102,7 @@ OCAuthenticationMethodAutoRegister
 	return (authenticationData);
 }
 
-#pragma mark - Authentication Data Access
+// MARK: - Authentication Data Access
 + (id)_objectForKey:(NSString *)key inAuthenticationData:(NSData *)authenticationData
 {
 	id authObject = nil;
@@ -130,7 +130,7 @@ OCAuthenticationMethodAutoRegister
 	return ([self _objectForKey:OCAuthenticationMethodPassphraseKey inAuthenticationData:authenticationData]);
 }
 
-#pragma mark - Authentication Method Detection
+// MARK: - Authentication Method Detection
 + (NSArray<OCHTTPRequest *> *)detectionRequestsForConnection:(OCConnection *)connection options:(nullable OCAuthenticationMethodDetectionOptions)options
 {
 	if (OCTypedCast(options[OCAuthenticationMethodSkipWWWAuthenticateChecksKey], NSNumber).boolValue)
@@ -154,7 +154,7 @@ OCAuthenticationMethodAutoRegister
 	[self detectAuthenticationMethodSupportBasedOnWWWAuthenticateMethod:@"Basic" forConnection:connection withServerResponses:serverResponses completionHandler:completionHandler];
 }
 
-#pragma mark - Authentication / Deauthentication ("Login / Logout")
+// MARK: - Authentication / Deauthentication ("Login / Logout")
 - (NSDictionary<NSString *, NSString *> *)authorizationHeadersForConnection:(OCConnection *)connection error:(NSError **)outError
 {
 	NSString *authorizationHeaderValue;
@@ -169,7 +169,7 @@ OCAuthenticationMethodAutoRegister
 	return (nil);
 }
 
-#pragma mark - Authentication Secret Caching
+// MARK: - Authentication Secret Caching
 - (id)loadCachedAuthenticationSecretForConnection:(OCConnection *)connection
 {
 	NSData *authenticationData = connection.bookmark.authenticationData;
@@ -181,7 +181,7 @@ OCAuthenticationMethodAutoRegister
 	return (authDataDict[OCAuthenticationMethodBasicAuthAuthenticationHeaderValueKey]);
 }
 
-#pragma mark - Handle responses before they are delivered to the request senders
+// MARK: - Handle responses before they are delivered to the request senders
 - (NSError *)handleRequest:(OCHTTPRequest *)request response:(OCHTTPResponse *)response forConnection:(OCConnection *)connection withError:(NSError *)error
 {
 	if (response.status.code == OCHTTPStatusCodeUNAUTHORIZED)
@@ -195,7 +195,7 @@ OCAuthenticationMethodAutoRegister
 	return ([super handleRequest:request response:response forConnection:connection withError:error]);
 }
 
-#pragma mark - Generate bookmark authentication data
+// MARK: - Generate bookmark authentication data
 - (void)generateBookmarkAuthenticationDataWithConnection:(OCConnection *)connection options:(OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options completionHandler:(void(^)(NSError *error, OCAuthenticationMethodIdentifier authenticationMethodIdentifier, NSData *authenticationData))completionHandler
 {
 	NSString *userName, *passPhrase;

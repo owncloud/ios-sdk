@@ -34,7 +34,7 @@ typedef void(^OCCoreItemUpdateQueryPostProcessor)(OCCore *core, OCQuery *query, 
 
 @interface OCCore (ItemUpdates)
 
-#pragma mark - Perform updates
+// MARK: - Perform updates
 - (void)performUpdatesForAddedItems:(nullable NSArray<OCItem *> *)addedItems
 		       removedItems:(nullable NSArray<OCItem *> *)removedItems
 		       updatedItems:(nullable NSArray<OCItem *> *)updatedItems

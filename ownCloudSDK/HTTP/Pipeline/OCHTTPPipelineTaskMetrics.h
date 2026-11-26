@@ -29,7 +29,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCHTTPPipelineTaskMetrics : NSObject <NSSecureCoding>
 
-#pragma mark - Time metrics
+// MARK: - Time metrics
 @property(nullable,strong) NSDate *date; //!< Date the metrics were recorded
 @property(nullable,strong) NSString *hostname; //!< Name of the host the metrics were recorded for
 
@@ -40,16 +40,16 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nullable,strong) NSNumber *serverProcessingTimeInterval; //!< Number of seconds it took between the request was fully sent and the response started to be received
 @property(nullable,strong) NSNumber *responseReceiveTimeInterval; //!< Number of seconds it took to transfer the response
 
-#pragma mark - Time stamps
+// MARK: - Time stamps
 @property(nullable,strong) NSDate *responseStartDate; //!< Date the reponse started to be received
 
-#pragma mark - Size metrics
+// MARK: - Size metrics
 @property(nullable,strong) NSNumber *totalRequestSizeBytes; //!< Total number of bytes of the request
 @property(nullable,strong) NSNumber *totalResponseSizeBytes; //!< Total number of bytes of the response
 
 + (NSUInteger)lengthOfHeaderDictionary:(nullable NSDictionary<NSString *, NSString *> *)headerDict method:(nullable NSString *)method url:(nullable NSURL *)url;
 
-#pragma mark - Computed properties
+// MARK: - Computed properties
 @property(nullable, readonly, nonatomic) NSNumber *receivedBytesPerSecond; //!< Number of bytes received per second
 @property(nullable, readonly, nonatomic) NSNumber *sentBytesPerSecond; //!< Number of bytes sent per second
 
@@ -57,7 +57,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nullable, strong) NSString *compactSummary; //!< Optional, compact summary created from -[NSURLSessionTask compactSummaryWithTask:]
 
-#pragma mark - Composition
+// MARK: - Composition
 - (instancetype)initWithURLSessionTaskMetrics:(NSURLSessionTaskMetrics *)urlSessionTaskMetrics;
 
 - (void)addMetricsFromURLSessionTaskMetrics:(NSURLSessionTaskMetrics *)urlSessionTaskMetrics;

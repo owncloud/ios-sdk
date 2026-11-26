@@ -266,7 +266,7 @@
 	return (localizedInitials);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return ((_userName.hash << 1) ^ (_displayName.hash >> 1) ^ _emailAddress.hash ^ ((_forceIsRemote != nil) ? _forceIsRemote.boolValue : 0xEF));
@@ -286,7 +286,7 @@
 	return (NO);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCUser *user = [OCUser new];
@@ -300,7 +300,7 @@
 	return (user);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -335,7 +335,7 @@
 	[coder encodeObject:self.identifier forKey:@"identifier"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, displayName: %@%@%@%@>", NSStringFromClass(self.class), self, _displayName, ((_userName!=nil) ? [NSString stringWithFormat:@", userName: %@",_userName] : @""), ((_identifier!=nil) ? [NSString stringWithFormat:@", identifier: %@",_identifier] : @""), ((_emailAddress!=nil) ? [NSString stringWithFormat:@", emailAddress: [%@]",_emailAddress] : @"")]);

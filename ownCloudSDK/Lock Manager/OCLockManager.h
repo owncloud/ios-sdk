@@ -35,10 +35,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(class,nonatomic,readonly,strong) OCLockManager *sharedLockManager;
 
-#pragma mark - Individual instances
+// MARK: - Individual instances
 - (instancetype)initWithKeyValueStore:(OCKeyValueStore *)keyValueStore;
 
-#pragma mark - Locking
+// MARK: - Locking
 - (void)requestLock:(OCLockRequest *)lockRequest; //!< Requests a lock, allowing to coordinate changes across processes.
 - (void)releaseLock:(OCLock *)lock; //!< Releases an acquired lock
 

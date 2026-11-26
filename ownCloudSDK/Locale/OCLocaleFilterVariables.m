@@ -39,7 +39,7 @@
 
 @implementation OCLocaleFilterVariables
 
-#pragma mark - Shared
+// MARK: - Shared
 + (OCLocaleFilterVariables *)shared
 {
 	static dispatch_once_t onceToken;

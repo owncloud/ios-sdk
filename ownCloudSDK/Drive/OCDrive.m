@@ -69,7 +69,7 @@
 	return (drive);
 }
 
-#pragma mark - OCDataConverter for OCDrives
+// MARK: - OCDataConverter for OCDrives
 + (void)load
 {
 	OCDataConverter *driveToPresentableConverter;
@@ -121,7 +121,7 @@
 	]];
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (BOOL)isSubstantiallyDifferentFrom:(OCDrive *)drive
 {
 	return (OCNANotEqual(drive.identifier, _identifier) ||
@@ -137,7 +137,7 @@
 	 	OCNANotEqual(drive.rootETag, self.rootETag));
 }
 
-#pragma mark - Special types
+// MARK: - Special types
 - (OCDriveSpecialType)specialType
 {
 	// Personal space, identified by type
@@ -161,7 +161,7 @@
 	return (nil);
 }
 
-#pragma mark - Overrides
+// MARK: - Overrides
 - (NSString *)name
 {
 	OCDriveSpecialType specialType = self.specialType;
@@ -184,7 +184,7 @@
 	return (_name);
 }
 
-#pragma mark - Utility accessors
+// MARK: - Utility accessors
 - (OCLocation *)rootLocation
 {
 	return ([[OCLocation alloc] initWithDriveID:_identifier path:@"/"]);
@@ -212,7 +212,7 @@
 	return (_gaDrive.root.permissions);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -263,7 +263,7 @@
 	[coder encodeBool:_isOnKiteworksServer forKey:@"isOnKiteworksServer"];
 }
 
-#pragma mark - OCDataItem / OCDataItemVersion compliance
+// MARK: - OCDataItem / OCDataItemVersion compliance
 - (OCDataItemType)dataItemType
 {
 	return (OCDataItemTypeDrive);
@@ -279,7 +279,7 @@
 	return ([NSString stringWithFormat:@"%@:%@:%@:%@:%@:%@:%@:%@:%ld:%@:%ld", _identifier, _type, _name, _desc, _davRootURL, _gaDrive.eTag, [_gaDrive specialDriveItemFor:GASpecialFolderNameImage].eTag, [_gaDrive specialDriveItemFor:GASpecialFolderNameReadme].eTag, (long)_detachedState, _detachedSinceDate, (long)self.isDisabled]);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_identifier.hash ^ _gaDrive.eTag.hash ^ _name.hash ^ _desc.hash ^ _davRootURL.hash);
@@ -295,7 +295,7 @@
 	return (NO);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p%@%@%@%@, isDetached: %d%@%@>", NSStringFromClass(self.class), self,

@@ -36,7 +36,7 @@
 
 @implementation OCCore (Thumbnails)
 
-#pragma mark - Thumbnail support
+// MARK: - Thumbnail support
 + (BOOL)thumbnailSupportedForMIMEType:(NSString *)mimeType
 {
 	static dispatch_once_t onceToken;

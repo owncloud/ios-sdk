@@ -33,7 +33,7 @@
 
 @implementation OCLocaleFilterClassSettings
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (@"locale");
@@ -59,7 +59,7 @@
 	});
 }
 
-#pragma mark - Shared
+// MARK: - Shared
 + (OCLocaleFilterClassSettings *)shared
 {
 	static dispatch_once_t onceToken;

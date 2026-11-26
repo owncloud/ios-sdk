@@ -34,7 +34,7 @@
 
 @implementation OCSyncActionCopyMove
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithItem:(OCItem *)item targetName:(NSString *)targetName targetParentItem:(OCItem *)targetParentItem isRename:(BOOL)isRename
 {
 	if ((self = [super initWithItem:item]) != nil)
@@ -66,7 +66,7 @@
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	if ((self.localItem != nil) && (self.targetParentItem != nil) && (self.targetName != nil))
@@ -536,7 +536,7 @@
 	return (resultInstruction);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	NSSet<OCSyncLaneTag> *laneTags = [self generateLaneTagsFromItems:@[
@@ -552,7 +552,7 @@
 	return (laneTags);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	_targetName = [decoder decodeObjectOfClass:[NSString class] forKey:@"targetName"];

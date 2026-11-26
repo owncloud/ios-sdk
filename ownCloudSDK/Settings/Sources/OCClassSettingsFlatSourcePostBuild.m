@@ -28,7 +28,7 @@
 
 @implementation OCClassSettingsFlatSourcePostBuild
 
-#pragma mark - Class Settings support
+// MARK: - Class Settings support
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierPostBuildSettings);
@@ -66,7 +66,7 @@
 	});
 }
 
-#pragma mark - File URL & loading
+// MARK: - File URL & loading
 - (NSURL *)postBuildSettingsFileURL
 {
 	return ([OCAppIdentity.sharedAppIdentity.appGroupContainerURL URLByAppendingPathComponent:@"postBuildSettings.plist"]);
@@ -87,7 +87,7 @@
 	return (settingsDict);
 }
 
-#pragma mark - Access and modification
+// MARK: - Access and modification
 - (nullable id)valueForFlatIdentifier:(OCClassSettingsFlatIdentifier)flatID
 {
 	return ([[self _settingsDict] objectForKey:flatID]);
@@ -135,7 +135,7 @@
 	return (nil);
 }
 
-#pragma mark - OCClassSettingsFlatSource subclassing
+// MARK: - OCClassSettingsFlatSource subclassing
 - (OCClassSettingsSourceIdentifier)settingsSourceIdentifier
 {
 	return (OCClassSettingsSourceIdentifierPostBuild);

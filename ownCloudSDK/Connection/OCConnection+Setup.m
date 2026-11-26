@@ -39,7 +39,7 @@
 
 @implementation OCConnection (Setup)
 
-#pragma mark - Prepare for setup
+// MARK: - Prepare for setup
 - (void)prepareForSetupWithOptions:(NSDictionary<OCConnectionSetupOptionKey, id> *)options completionHandler:(void(^)(OCIssue *issue, NSURL *suggestedURL, NSArray <OCAuthenticationMethodIdentifier> *supportedMethods, NSArray <OCAuthenticationMethodIdentifier> *preferredAuthenticationMethods, OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions generationOptions))completionHandler
 {
 	/*
@@ -779,7 +779,7 @@
 
 
 
-#pragma mark - Retrieve instances
+// MARK: - Retrieve instances
 - (void)retrieveAvailableInstancesWithOptions:(nullable OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options authenticationMethodIdentifier:(OCAuthenticationMethodIdentifier)authenticationMethodIdentifier authenticationData:(NSData *)authenticationData completionHandler:(void(^)(NSError * _Nullable error, NSArray<OCServerInstance *> * _Nullable availableInstances))completionHandler
 {
 	NSURL *webFingerAccountLookupURL;
@@ -899,7 +899,7 @@
 @end
 
 
-#pragma mark - Single request authentication
+// MARK: - Single request authentication
 @implementation OCAuthenticationMethod (RequestAuthentication)
 + (OCHTTPRequest *)authorizeRequest:(OCHTTPRequest *)request withAuthenticationMethodIdentifier:(OCAuthenticationMethodIdentifier)authenticationMethodIdentifier authenticationData:(NSData *)authenticationData
 {

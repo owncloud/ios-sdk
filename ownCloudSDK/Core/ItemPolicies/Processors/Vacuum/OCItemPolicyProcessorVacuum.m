@@ -57,7 +57,7 @@
 	return (self);
 }
 
-#pragma mark - Condition creation and refresh
+// MARK: - Condition creation and refresh
 - (void)_refreshCleanupCondition
 {
 	NSNumber *vacuumSyncAnchorTTLNumber;
@@ -81,20 +81,20 @@
 	]];
 }
 
-#pragma mark - Trigger
+// MARK: - Trigger
 - (OCItemPolicyProcessorTrigger)triggerMask
 {
 	return (OCItemPolicyProcessorTriggerItemListUpdateCompleted |
 		OCItemPolicyProcessorTriggerItemListUpdateCompletedWithoutChanges);
 }
 
-#pragma mark - Events
+// MARK: - Events
 - (void)willEnterTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 	[self _refreshCleanupCondition];
 }
 
-#pragma mark - Cleanup handling
+// MARK: - Cleanup handling
 - (void)performCleanupOn:(OCItem *)cleanupItem withTrigger:(OCItemPolicyProcessorTrigger)trigger
 {
 	if ((cleanupItem.activeSyncRecordIDs.count == 0) && // Make sure there's no still ongoing sync activity (like f.ex. a Delete that hasn't completed yet) before removal

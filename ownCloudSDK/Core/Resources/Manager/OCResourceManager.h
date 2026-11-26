@@ -53,15 +53,15 @@ typedef void(^OCResourceRetrieveCompletionHandler)(NSError * _Nullable error, OC
 
 - (instancetype)initWithStorage:(nullable id<OCResourceStorage>)storage;
 
-#pragma mark - Sources
+// MARK: - Sources
 - (void)addSource:(OCResourceSource *)source;
 - (void)removeSource:(OCResourceSource *)source;
 
-#pragma mark - Requests
+// MARK: - Requests
 - (void)startRequest:(OCResourceRequest *)request;
 - (void)stopRequest:(OCResourceRequest *)request;
 
-#pragma mark - Scheduler
+// MARK: - Scheduler
 - (void)setNeedsScheduling;
 
 @end

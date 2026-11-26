@@ -40,7 +40,7 @@
 	_statusPollTimer = nil;
 }
 
-#pragma mark - Status poll timer
+// MARK: - Status poll timer
 - (void)setStatusPollTimerActive:(BOOL)statusPollTimerActive
 {
 	dispatch_async(dispatch_get_main_queue(), ^{

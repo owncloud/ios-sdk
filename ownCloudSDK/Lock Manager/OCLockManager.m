@@ -28,7 +28,7 @@
 #import "OCAppIdentity.h"
 #import "NSError+OCError.h"
 
-#pragma mark - Database helper
+// MARK: - Database helper
 
 @interface OCLockDatabase : NSObject <NSSecureCoding>
 @property(strong) NSMutableDictionary<OCLockResourceIdentifier, OCLock *> *lockByResourceIdentifier;
@@ -68,7 +68,7 @@
 
 @end
 
-#pragma mark - Lock manager
+// MARK: - Lock manager
 
 @interface OCLockManager ()
 {

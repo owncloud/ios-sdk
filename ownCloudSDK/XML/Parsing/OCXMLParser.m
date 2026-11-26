@@ -32,7 +32,7 @@
 
 @implementation OCXMLParser
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -135,7 +135,7 @@
 	_xmlParser.delegate = nil;
 }
 
-#pragma mark - Specify classes
+// MARK: - Specify classes
 - (void)addObjectCreationClasses:(NSArray <Class> *)classes
 {
 	if (classes != nil)
@@ -152,7 +152,7 @@
 	}
 }
 
-#pragma mark - Properties
+// MARK: - Properties
 - (NSMutableDictionary<NSString *,id> *)userInfo
 {
 	if (_userInfo == nil)
@@ -173,7 +173,7 @@
 	return (_options);
 }
 
-#pragma mark - Parse
+// MARK: - Parse
 - (BOOL)parse
 {
 	return ([_xmlParser parse]);
@@ -184,7 +184,7 @@
 	[_xmlParser abortParsing];
 }
 
-#pragma mark - Parser delegate
+// MARK: - Parser delegate
 - (void)parserDidEndDocument:(NSXMLParser *)parser
 {
 	if (_stack.count > 0)

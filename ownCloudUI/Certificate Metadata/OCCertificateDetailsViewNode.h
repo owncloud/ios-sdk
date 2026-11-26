@@ -60,10 +60,10 @@ typedef NS_ENUM(NSInteger, OCCertificateChangeType)
  
 @property(readonly,nonatomic) BOOL useFixedWidthFont;
 
-#pragma mark - Parsing for presentation
+// MARK: - Parsing for presentation
 + (nullable NSArray <OCCertificateDetailsViewNode *> *)certificateDetailsViewNodesForCertificate:(OCCertificate *)certificate differencesFrom:(nullable OCCertificate *)previousCertificate withValidationCompletionHandler:(void(^)(NSArray <OCCertificateDetailsViewNode *> *))validationCompletionHandler;
 
-#pragma mark - Attributed string
+// MARK: - Attributed string
 + (NSAttributedString *)attributedStringWithCertificateDetails:(NSArray <OCCertificateDetailsViewNode *> *)certificateDetails colors:(nullable NSDictionary<OCCertificateDetailsColor, UIColor *> *)colors;
 
 @end

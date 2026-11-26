@@ -82,10 +82,10 @@ typedef NSString* OCCertificateAcceptanceReason NS_TYPED_ENUM;
 
 @property(nullable,strong) OCCertificate *parentCertificate; //!< Parent certificate
 
-#pragma mark - User accepted certificates
+// MARK: - User accepted certificates
 @property(nullable,strong,readonly,class,nonatomic) NSArray <OCCertificate *> *userAcceptedCertificates; //!< Collection of all certificates accepted by users.
 
-#pragma mark - Initializers
+// MARK: - Initializers
 + (instancetype)certificateWithCertificateRef:(SecCertificateRef)certificateRef hostName:(nullable NSString *)hostName;
 + (instancetype)certificateWithCertificateData:(NSData *)certificateData hostName:(nullable NSString *)hostName;
 + (instancetype)certificateWithTrustRef:(SecTrustRef)trustRef hostName:(nullable NSString *)hostName;
@@ -94,34 +94,34 @@ typedef NSString* OCCertificateAcceptanceReason NS_TYPED_ENUM;
 - (instancetype)initWithCertificateData:(NSData *)certificateData hostName:(nullable NSString *)hostName;
 - (instancetype)initWithCertificateTrustRef:(SecTrustRef)trustRef hostName:(nullable NSString *)hostName;
 
-#pragma mark - Setters / Getters (CF objects)
+// MARK: - Setters / Getters (CF objects)
 - (nullable SecCertificateRef)certificateRef;
 - (void)setCertificateRef:(nullable SecCertificateRef)certificateRef;
 
 - (nullable SecTrustRef)trustRef;
 - (void)setTrustRef:(nullable SecTrustRef)trustRef;
 
-#pragma mark - Evaluation
+// MARK: - Evaluation
 - (void)evaluateWithCompletionHandler:(void(^)(OCCertificate *certificate, OCCertificateValidationResult validationResult, NSError *error))completionHandler;
 
-#pragma mark - Public Key
+// MARK: - Public Key
 - (nullable SecKeyRef)publicKey;
 - (nullable NSData *)publicKeyDataWithError:(NSError **)error; //!< Returns public key embedded in certificate in PKCS#1 format (RSA keys) or ANSI X9.63 format (04 || X || Y [ || K]) (for elliptic curve keys)
 
-#pragma mark - Fingerprints
+// MARK: - Fingerprints
 @property(readonly,retain,nonatomic,nullable) NSData *sha1Fingerprint;
 @property(readonly,retain,nonatomic,nullable) NSData *sha256Fingerprint;
 
-#pragma mark - Chain
+// MARK: - Chain
 - (OCCertificate *)rootCertificate; //!< Returns the root certificate from the certificate's chain - or, if it has no chain, the instance itself.
 - (NSArray <OCCertificate *> *)chainInReverse:(BOOL)inReverse; //!< Returns the certificate chain, starting with the root certificate (inReverse=YES) or the certificate itself (inReverse=NO).
 
 + (nullable OCCertificate *)assembleChain:(NSArray <OCCertificate *> *)certificates; //!< Takes an array of certificates and chains them via the parentCertificate, so that the first certificate in the array is the root certificate. Returns the certificate at the end of the chain.
 
-#pragma mark - Comparisons
+// MARK: - Comparisons
 - (BOOL)hasIdenticalPublicKeyAs:(OCCertificate *)otherCertificate error:(NSError * _Nullable * _Nullable )error; //!< Returns YES if the two certificates share the same public key. Returns any error via the error parameter.
 
-#pragma mark - User-Acceptance
+// MARK: - User-Acceptance
 - (void)userAccepted:(BOOL)userAccepted withReason:(nullable OCCertificateAcceptanceReason)reason description:(nullable NSString *)description;
 
 @end

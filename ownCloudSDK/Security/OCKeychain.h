@@ -35,13 +35,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (instancetype)initWithAccessGroupIdentifier:(NSString *)accessGroupIdentifier;
 
-#pragma mark - Data interface
+// MARK: - Data interface
 - (nullable NSData *)readDataFromKeychainItemForAccount:(NSString *)account path:(NSString *)path;
 - (nullable NSError *)writeData:(nullable NSData *)data toKeychainItemForAccount:(NSString *)account path:(NSString *)path;
 - (nullable NSError *)removeKeychainItemForAccount:(NSString *)account path:(NSString *)path;
 - (nullable NSError *)wipe;
 
-#pragma mark - Object interface
+// MARK: - Object interface
 - (nullable id)readObjectFromKeychainItemForAccount:(NSString *)account path:(NSString *)path allowedClasses:(NSSet<Class> *)allowedClasses rootClass:(Class)rootClass error:(NSError * _Nullable * _Nullable)outError;
 - (nullable NSError *)writeObject:(nullable id)object toKeychainItemForAccount:(NSString *)account path:(NSString *)path;
 

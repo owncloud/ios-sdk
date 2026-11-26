@@ -27,7 +27,7 @@
 
 @interface OCDatabase (Schemas)
 
-#pragma mark - Schemas
+// MARK: - Schemas
 - (void)addSchemas;
 
 @end

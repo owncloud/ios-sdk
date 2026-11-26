@@ -94,7 +94,7 @@
 	return (nil);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_type ^ (_user.hash << 3) ^ (_group.hash >> 3) ^ (_searchResultName.hash << 1));
@@ -114,7 +114,7 @@
 	return (NO);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCIdentity *recipient = [OCIdentity new];
@@ -128,7 +128,7 @@
 	return (recipient);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -163,7 +163,7 @@
 	[coder encodeInteger:_matchType forKey:@"matchType"];
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	NSString *typeAsString = @"unknown";

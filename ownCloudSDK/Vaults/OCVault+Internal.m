@@ -33,7 +33,7 @@
 
 @implementation OCVault (Internal)
 
-#pragma mark - Compacting
+// MARK: - Compacting
 - (void)compactInContext:(nullable void(^)(void(^blockToRunInContext)(OCSyncAnchor syncAnchor, void(^updateHandler)(NSSet<OCLocalID> *updateDirectoryLocalIDs))))runInContext withSelector:(OCVaultCompactSelector)selector completionHandler:(nullable OCCompletionHandler)completionHandler
 {
 	NSURL *compactTargetURL = nil;
@@ -265,7 +265,7 @@
 	return (YES);
 }
 
-#pragma mark - File Provider
+// MARK: - File Provider
 - (nullable NSArray<OCLocalID> *)translatedParentIDsForItem:(OCItem *)item suggestedRootFolderID:(nullable OCLocalID)suggestedRootFolderID
 {
 	// Translation without VFS

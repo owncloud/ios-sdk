@@ -58,7 +58,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 
 @implementation OCCore (SyncEngine)
 
-#pragma mark - Setup & shutdown
+// MARK: - Setup & shutdown
 - (OCIPCNotificationName)notificationNameForProcessSyncRecordsTriggerForProcessSession:(OCProcessSession *)processSession
 {
 	return ([OCIPCNotificationNameProcessSyncRecordsBase stringByAppendingFormat:@":%@;%@", self.bookmark.uuidString, processSession.bundleIdentifier]);
@@ -132,7 +132,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	[self.signalManager removeConsumersWithComponentIdentifier:OCAppIdentity.sharedAppIdentity.componentIdentifier];
 }
 
-#pragma mark - Sync Anchor
+// MARK: - Sync Anchor
 - (void)retrieveLatestSyncAnchorWithCompletionHandler:(void(^)(NSError *error, OCSyncAnchor latestSyncAnchor))completionHandler
 {
 	[self.vault.database retrieveValueForCounter:OCCoreSyncAnchorCounter completionHandler:^(NSError *error, NSNumber *counterValue) {
@@ -246,7 +246,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}];
 }
 
-#pragma mark - Sync Engine
+// MARK: - Sync Engine
 - (void)performProtectedSyncBlock:(NSError *(^)(void))protectedBlock completionHandler:(void(^)(NSError *))completionHandler
 {
 	[self.vault.database increaseValueForCounter:OCCoreSyncJournalCounter withProtectedBlock:^NSError *(NSNumber *previousCounterValue, NSNumber *newCounterValue) {
@@ -266,7 +266,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}];
 }
 
-#pragma mark - Sync Lanes
+// MARK: - Sync Lanes
 - (OCSyncLane *)laneForTags:(NSSet <OCSyncLaneTag> *)tags readOnly:(BOOL)readOnly
 {
 	BOOL updatedLanes = NO;
@@ -282,7 +282,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	return (lane);
 }
 
-#pragma mark - Sync Record Scheduling
+// MARK: - Sync Record Scheduling
 - (NSProgress *)_enqueueSyncRecordWithAction:(OCSyncAction *)action cancellable:(BOOL)cancellable resultHandler:(OCCoreActionResultHandler)resultHandler
 {
 	return ([self _enqueueSyncRecordWithAction:action cancellable:cancellable preflightResultHandler:nil resultHandler:resultHandler]);
@@ -610,7 +610,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 }
 
 
-#pragma mark - Sync Action Scheduling Flow Control
+// MARK: - Sync Action Scheduling Flow Control
 - (void)addSyncReasonCountChangeObserver:(OCCoreSyncReasonCountChangeObserver)changeObserver forSyncReason:(nullable OCSyncReason)syncReason withInitial:(BOOL)withInitial
 {
 	if (syncReason != nil)
@@ -681,7 +681,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}];
 }
 
-#pragma mark - Sync Engine Processing Optimization
+// MARK: - Sync Engine Processing Optimization
 - (void)setNeedsToProcessSyncRecords
 {
 	OCLogDebug(@"setNeedsToProcessSyncRecords");
@@ -737,7 +737,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}];
 }
 
-#pragma mark - Sync Engine Processing
+// MARK: - Sync Engine Processing
 - (void)processSyncRecords
 {
 	[self beginActivity:@"process sync records"];
@@ -1494,7 +1494,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	return (error);
 }
 
-#pragma mark - Sync engine: remote status check
+// MARK: - Sync engine: remote status check
 - (void)renewActiveProcessCoreRegistration
 {
 	[self.vault.keyValueStore updateObjectForKey:OCKeyValueStoreKeyActiveProcessCores usingModifier:^NSMutableSet<OCIPCNotificationName> * _Nullable(NSMutableSet<OCIPCNotificationName> *  _Nullable activeProcessCoreIDs, BOOL * _Nonnull outDidModify) {
@@ -1596,7 +1596,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 }
 
 
-#pragma mark - Sync context handling
+// MARK: - Sync context handling
 - (void)performSyncContextActions:(OCSyncContext *)syncContext
 {
 	OCCoreItemUpdateAction beforeQueryUpdateAction = nil;
@@ -1666,7 +1666,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}
 }
 
-#pragma mark - Sync event queueing
+// MARK: - Sync event queueing
 - (void)queueSyncEvent:(OCEvent *)event sender:(id)sender
 {
 	// Sync Events arriving here typically arrive through OCHTTPPipeline -> OCConnection -> OCCore.handleEvent() - and
@@ -1766,7 +1766,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}
 }
 
-#pragma mark - Sync issue handling
+// MARK: - Sync issue handling
 - (void)resolveSyncIssue:(OCSyncIssue *)issue withChoice:(OCSyncIssueChoice *)choice userInfo:(NSDictionary<OCEventUserInfoKey, id> *)userInfo completionHandler:(nullable OCCoreSyncIssueResolutionResultHandler)completionHandler
 {
 	if (userInfo == nil)
@@ -1782,7 +1782,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	[self handleEvent:[OCEvent eventWithType:OCEventTypeIssueResponse userInfo:userInfo ephermalUserInfo:nil result:choice] sender:self];
 }
 
-#pragma mark - Sync Record wakeup
+// MARK: - Sync Record wakeup
 - (void)wakeupSyncRecord:(OCSyncRecordID)syncRecordID waitCondition:(nullable OCWaitCondition *)waitCondition userInfo:(nullable NSDictionary<OCEventUserInfoKey, id> *)userInfo result:(nullable id)result
 {
 	if (userInfo == nil)
@@ -1813,7 +1813,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	[self handleEvent:[OCEvent eventWithType:OCEventTypeWakeupSyncRecord userInfo:userInfo ephermalUserInfo:nil result:result] sender:self];
 }
 
-#pragma mark - Sync issues utilities
+// MARK: - Sync issues utilities
 - (NSError *)handleSyncRecord:(OCSyncRecord *)syncRecord error:(NSError *)error
 {
 	if (error != nil)
@@ -1841,7 +1841,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	return (NO);
 }
 
-#pragma mark - Sync action utilities
+// MARK: - Sync action utilities
 - (OCEventTarget *)_eventTargetWithSyncRecord:(OCSyncRecord *)syncRecord userInfo:(nullable NSDictionary *)userInfo ephermal:(nullable NSDictionary *)ephermalUserInfo
 {
 	OCSyncRecordID syncRecordID;
@@ -1875,7 +1875,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	return ([self _eventTargetWithSyncRecord:syncRecord userInfo:nil ephermal:nil]);
 }
 
-#pragma mark - Sync record persistence
+// MARK: - Sync record persistence
 - (void)addSyncRecords:(NSArray <OCSyncRecord *> *)syncRecords completionHandler:(nullable OCDatabaseCompletionHandler)completionHandler
 {
 	[self.database addSyncRecords:syncRecords completionHandler:^(OCDatabase *db, NSError *error) {
@@ -2055,7 +2055,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}
 }
 
-#pragma mark - Sync Status Scrubbing
+// MARK: - Sync Status Scrubbing
 - (void)scrubItemSyncStatus
 {
 	/*
@@ -2120,7 +2120,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}];
 }
 
-#pragma mark - Auto-Healing
+// MARK: - Auto-Healing
 - (void)restartStuckSyncRecordsWithFilter:(nullable NSArray<OCSyncRecord *> * _Nullable (^)(NSError * _Nullable error, NSArray<OCSyncRecord *> * _Nullable stuckRecords))filter
 {
 	[self beginActivity:@"Perform sync queue health check"];
@@ -2248,7 +2248,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}];
 }
 
-#pragma mark - Sync/TUS integration
+// MARK: - Sync/TUS integration
 - (void)connection:(OCConnection *)connection continueActionForTrackingID:(OCActionTrackingID)trackingID withResultHandler:(void(^)(NSError * _Nullable error))resultHandler
 {
 	OCSyncRecordID syncRecordID;
@@ -2277,7 +2277,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyActiveProcessCores = @"activeProcess
 	}
 }
 
-#pragma mark - Sync debugging
+// MARK: - Sync debugging
 - (void)dumpSyncJournalWithTags:(NSArray <OCLogTagName> *)tags
 {
 	if ([OCLogger logsForLevel:OCLogLevelDebug])

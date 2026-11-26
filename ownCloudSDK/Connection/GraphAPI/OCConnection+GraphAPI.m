@@ -44,7 +44,7 @@
 
 @implementation OCConnection (GraphAPI)
 
-#pragma mark - User Info
+// MARK: - User Info
 - (nullable NSProgress *)retrieveLoggedInGraphUserWithCompletionHandler:(OCRetrieveLoggedInGraphUserCompletionHandler)completionHandler
 {
 	return ([self requestODataAtURL:[[self URLForEndpoint:OCConnectionEndpointIDGraphMe options:nil] urlByAppendingQueryParameters:@{ @"$expand" : @"memberOf" } replaceExisting:NO] requireSignals:[NSSet setWithObject:OCConnectionSignalIDAuthenticationAvailable] selectEntityID:nil selectProperties:nil filterString:nil parameters:nil entityClass:GAUser.class options:nil completionHandler:^(NSError * _Nullable error, id  _Nullable response) {
@@ -121,7 +121,7 @@
 	return (progress);
 }
 
-#pragma mark - Drives
+// MARK: - Drives
 - (NSArray<OCDrive *> *)drives
 {
 	@synchronized (_drivesByID)
@@ -211,7 +211,7 @@
 	}]);
 }
 
-#pragma mark - Permissions
+// MARK: - Permissions
 - (NSURL *)permissionsURLForDriveWithID:(OCDriveID)driveID fileID:(nullable OCFileID)fileID permissionID:(nullable OCShareID)shareID
 {
 	NSURL *permissionURL;
@@ -317,7 +317,7 @@
 	return ((shareActionsSet.count > 0) ? shareActionsSet.allObjects : nil);
 }
 
-#pragma mark - Share Rolees
+// MARK: - Share Rolees
 - (NSArray<OCShareRole *> *)globalShareRoles
 {
 	@synchronized(_drivesByID)

@@ -37,7 +37,7 @@
 
 @synthesize bookmarks = _bookmarks;
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)sharedBookmarkManager
 {
 	static OCBookmarkManager *sharedManager;
@@ -75,7 +75,7 @@
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:OCBookmarkUpdatedNotification object:nil];
 }
 
-#pragma mark - Bookmark storage
+// MARK: - Bookmark storage
 - (NSURL *)bookmarkStoreURL
 {
 	return ([OCAppIdentity.sharedAppIdentity.appGroupContainerURL URLByAppendingPathComponent:@"bookmarks.dat"]);
@@ -240,7 +240,7 @@
 	[self postLocalChangeNotification];
 }
 
-#pragma mark - Change notification
+// MARK: - Change notification
 - (void)postLocalChangeNotification
 {
 	[NSNotificationCenter.defaultCenter postNotificationName:OCBookmarkManagerListChanged object:nil];
@@ -271,7 +271,7 @@
 	}
 }
 
-#pragma mark - List mutations
+// MARK: - List mutations
 - (void)addBookmark:(OCBookmark *)bookmark
 {
 	if (bookmark==nil) { return; }
@@ -350,7 +350,7 @@
 	[self saveBookmarks];
 }
 
-#pragma mark - Data sources
+// MARK: - Data sources
 - (OCDataSource *)bookmarksDatasource
 {
 	@synchronized(self)
@@ -365,7 +365,7 @@
 	return (_bookmarksDatasource);
 }
 
-#pragma mark - Acessing bookmarks
+// MARK: - Acessing bookmarks
 - (OCBookmark *)bookmarkAtIndex:(NSUInteger)index
 {
 	@synchronized(self)

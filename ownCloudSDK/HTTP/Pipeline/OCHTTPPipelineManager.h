@@ -41,20 +41,20 @@ typedef void(^OCHTTPPipelineManagerRequestCompletionHandler)(OCHTTPPipeline * _N
 @property(strong,readonly,nonatomic) OCHTTPPipelineBackend *backend; //!< Backend that persists tasks via SQLite on-disk.
 @property(strong,readonly,nonatomic) OCHTTPPipelineBackend *ephermalBackend; //!< Backend storing tasks in an in-memory SQLite db.
 
-#pragma mark - Set up persistent pipelines
+// MARK: - Set up persistent pipelines
 + (void)setupPersistentPipelines; //!< Makes sure that the pipelines OCHTTPPipelineIDLocal and OCHTTPPipelineIDBackground stay around for the lifetime of the process.
 
-#pragma mark - Requesting and returning pipelines
+// MARK: - Requesting and returning pipelines
 - (void)requestPipelineWithIdentifier:(OCHTTPPipelineID)pipelineID completionHandler:(OCHTTPPipelineManagerRequestCompletionHandler)completionHandler; //!< Request the pipeline with the provided identifier to start using it
 - (void)returnPipelineWithIdentifier:(OCHTTPPipelineID)pipelineID completionHandler:(nullable dispatch_block_t)completionHandler; //!< Return the pipeline with the provided identifier to stop using it
 
-#pragma mark - Background session recovery
+// MARK: - Background session recovery
 - (void)setEventHandlingFinishedBlock:(dispatch_block_t)finishedBlock forURLSessionIdentifier:(NSString *)urlSessionIdentifier; //!< Sets an event handling finished block to be called when all events for a NSURLSession with that identifier have been handled.
 - (dispatch_block_t)eventHandlingFinishedBlockForURLSessionIdentifier:(NSString *)urlSessionIdentifier remove:(BOOL)remove; //!< Retrieves the event handling finished block to be called when all events for a NSURLSession with that identifier have been handled. Optionally also removes it.
 
 - (void)handleEventsForBackgroundURLSession:(NSString *)sessionIdentifier completionHandler:(dispatch_block_t)completionHandler; //!< Handles events for a background URLSession with the provided sessionIdentifier and calls the completionHandler when done.
 
-#pragma mark - Miscellaneous
+// MARK: - Miscellaneous
 - (void)forceStopAllPipelinesGracefully:(BOOL)gracefully completionHandler:(dispatch_block_t)completionHandler; //!< Stops all pipelines. You should avoid this outside unit tests.
 - (void)detachAndDestroyPartitionInAllPipelines:(OCHTTPPipelinePartitionID)partitionID completionHandler:(OCCompletionHandler)completionHandler; //!< Detaches and destroys the given partition in all pipelines.
 

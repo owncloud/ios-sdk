@@ -42,7 +42,7 @@
 	proceedHandler((validationResult == OCCertificateValidationResultPassed) || (validationResult == OCCertificateValidationResultUserAccepted), validationError);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -63,7 +63,7 @@
 	[coder encodeObject:_identifier forKey:@"identifier"];
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"HTTP", @"Policy"]);

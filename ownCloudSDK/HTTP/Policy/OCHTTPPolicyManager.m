@@ -46,7 +46,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyGlobalPostprocessingPolicies = @"glo
 
 @implementation OCHTTPPolicyManager
 
-#pragma mark - Shared instance
+// MARK: - Shared instance
 + (OCHTTPPolicyManager *)sharedManager
 {
 	static OCHTTPPolicyManager *sharedManager;
@@ -85,7 +85,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyGlobalPostprocessingPolicies = @"glo
 	return (self);
 }
 
-#pragma mark - Global policies (apply to all pipelines and requests)
+// MARK: - Global policies (apply to all pipelines and requests)
 - (NSArray<OCHTTPPolicy *> *)preProcessingPolicies
 {
 	return ([_store readObjectForKey:OCKeyValueStoreKeyGlobalPreprocessingPolicies]);
@@ -106,7 +106,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyGlobalPostprocessingPolicies = @"glo
 	[_store storeObject:postProcessingPolicies forKey:OCKeyValueStoreKeyGlobalPostprocessingPolicies];
 }
 
-//#pragma mark - Partition policies
+//// MARK: - Partition policies
 //- (OCKeyValueStoreKey)_keyForPartitionID:(OCHTTPPipelinePartitionID)partitionID
 //{
 //	OCKeyValueStoreKey key = [OCKeyValueStoreKeyLocalPrefix stringByAppendingString:partitionID];
@@ -181,7 +181,7 @@ static OCKeyValueStoreKey OCKeyValueStoreKeyGlobalPostprocessingPolicies = @"glo
 //	return ([_store readObjectForKey:[self _keyForPartitionID:partitionID]]);
 //}
 
-#pragma mark - Applicable policies
+// MARK: - Applicable policies
 - (nullable NSArray<OCHTTPPolicy *> *)applicablePoliciesForPipelinePartitionID:(OCHTTPPipelinePartitionID)partitionID handler:(nullable id<OCHTTPPipelinePartitionHandler>)handler
 {
 	NSArray<OCHTTPPolicy *> *prePolicies=nil, *policies=nil, *postPolicies=nil;

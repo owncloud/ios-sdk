@@ -31,7 +31,7 @@
 @synthesize countLimit = _countLimit;
 @synthesize totalCostLimit = _totalCostLimit;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -51,7 +51,7 @@
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
 }
 
-#pragma mark - Retrieval
+// MARK: - Retrieval
 - (id)objectForKey:(id)key
 {
 	if (key == nil) { return(nil); }
@@ -70,7 +70,7 @@
 	}
 }
 
-#pragma mark - Modification
+// MARK: - Modification
 - (void)setObject:(id)obj forKey:(id)key
 {
 	if (key == nil) { return; }
@@ -158,7 +158,7 @@
 	[_recentlyUsedKeys removeObject:key];
 }
 
-#pragma mark - Cache Cleaning
+// MARK: - Cache Cleaning
 - (void)clearCache
 {
 	@synchronized(self)

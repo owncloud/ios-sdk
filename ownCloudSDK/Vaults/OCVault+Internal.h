@@ -30,10 +30,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCVault (Internal) <NSFileManagerDelegate>
 
-#pragma mark - Compacting
+// MARK: - Compacting
 - (void)compactInContext:(nullable void(^)(void(^blockToRunInContext)(OCSyncAnchor syncAnchor, void(^updateHandler)(NSSet<OCLocalID> *updateDirectoryLocalIDs))))runInContext withSelector:(OCVaultCompactSelector)selector completionHandler:(nullable OCCompletionHandler)completionHandler; //!< Compacts the vault's contents using the selector to determine which items' files to delete. If the vault is used by an online core, make sure to pass a block for runInContext that runs the passed block inside -[OCCore performProtectedSyncBlock:..] to guarantee integrity.
 
-#pragma mark - File Provider
+// MARK: - File Provider
 - (void)signalDriveChangesWithAdditions:(NSArray <OCDrive *> *)addedDrives updates:(NSArray<OCDrive *> *)updates removals:(NSArray<OCDrive *> *)removedDrives;
 - (void)signalChangesForItems:(NSArray <OCItem *> *)changedItems;
 

@@ -25,7 +25,7 @@
 
 #import <Foundation/Foundation.h>
 
-#pragma mark - iOS, iPadOS, watchOS, tvOS
+// MARK: - iOS, iPadOS, watchOS, tvOS
 
 #if TARGET_OS_IPHONE
 #import <UIKit/UIKit.h>
@@ -33,7 +33,7 @@
 #define OCView UIView
 #endif /* TARGET_OS_IPHONE */
 
-#pragma mark - macOS
+// MARK: - macOS
 
 #if TARGET_OS_OSX
 #import <AppKit/AppKit.h>

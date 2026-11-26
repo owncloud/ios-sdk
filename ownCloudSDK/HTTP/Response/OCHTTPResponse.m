@@ -30,7 +30,7 @@
 
 @synthesize bodyData = _bodyData;
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)responseWithRequest:(OCHTTPRequest *)request HTTPError:(nullable NSError *)error
 {
 	return ([[self alloc] initWithRequest:request HTTPError:error]);
@@ -66,7 +66,7 @@
 	_headerFields = httpURLResponse.allHeaderFields;
 }
 
-#pragma mark - Data receipt
+// MARK: - Data receipt
 - (void)appendDataToResponseBody:(NSData *)appendResponseBodyData // temporaryFileURL:(NSURL *)temporaryFileURL
 {
 	@synchronized(self)
@@ -102,7 +102,7 @@
 	return (_bodyData);
 }
 
-#pragma mark - Convenience accessors
+// MARK: - Convenience accessors
 - (NSURL *)redirectURL
 {
 	NSString *locationURLString;
@@ -132,7 +132,7 @@
 	return (contentType);
 }
 
-#pragma mark - Convenience body conversions
+// MARK: - Convenience body conversions
 - (NSStringEncoding)bodyStringEncodingWithFallback:(NSStringEncoding)fallbackEncoding; //!< Returns the body's string encoding - or fallbackEncoding if none was found
 {
 	NSString *textEncodingName;
@@ -241,7 +241,7 @@
 	return (responseDescription);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

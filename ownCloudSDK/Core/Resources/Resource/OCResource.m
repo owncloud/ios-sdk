@@ -53,13 +53,13 @@
 	return (_data);
 }
 
-#pragma mark - View Provider
+// MARK: - View Provider
 - (UIView *)provideViewForSize:(CGSize)size
 {
 	return (nil);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

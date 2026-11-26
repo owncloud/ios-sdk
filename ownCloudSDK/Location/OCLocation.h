@@ -59,7 +59,7 @@ typedef NS_OPTIONS(NSInteger, OCLocationType) {
 - (instancetype)initWithDriveID:(nullable OCDriveID)driveID path:(nullable OCPath)path;
 - (instancetype)initWithBookmarkUUID:(nullable OCBookmarkUUID)bookmarkUUID driveID:(nullable OCDriveID)driveID path:(nullable OCPath)path;
 
-#pragma mark - Tools
+// MARK: - Tools
 @property(strong,nullable,readonly,nonatomic) OCLocation *parentLocation; //! Returns nil if .path is nil
 @property(strong,nullable,readonly,nonatomic) OCLocation *normalizedDirectoryPathLocation;
 @property(strong,nullable,readonly,nonatomic) OCLocation *normalizedFilePathLocation;
@@ -73,11 +73,11 @@ typedef NS_OPTIONS(NSInteger, OCLocationType) {
 
 - (BOOL)isLocatedIn:(nullable OCLocation *)location;
 
-#pragma mark - En-/Decoding as unified string
+// MARK: - En-/Decoding as unified string
 @property(strong,readonly,nonatomic) OCLocationString string;
 + (nullable instancetype)fromString:(OCLocationString)string;
 
-#pragma mark - En-/Decoding to opaque data
+// MARK: - En-/Decoding to opaque data
 @property(strong,readonly,nullable,nonatomic) OCLocationData data;
 + (nullable instancetype)fromData:(OCLocationData)data;
 

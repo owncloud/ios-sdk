@@ -35,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (instancetype)initWithName:(NSString *)name logger:(OCLogger *)logger;
 
-#pragma mark - Start / Stop source
+// MARK: - Start / Stop source
 - (void)start;
 - (void)stop;
 

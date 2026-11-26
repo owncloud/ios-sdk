@@ -64,7 +64,7 @@ typedef NS_ENUM(NSInteger, OCResourceSourcePriority)
 
 - (void)provideResourceForRequest:(OCResourceRequest *)request resultHandler:(OCResourceSourceResultHandler)resultHandler; //!< Returns the resource for a request
 
-#pragma mark - Event handler convenience integration
+// MARK: - Event handler convenience integration
 @property(readonly,nonatomic) BOOL shouldRegisterEventHandler;
 
 - (void)registerEventHandler;

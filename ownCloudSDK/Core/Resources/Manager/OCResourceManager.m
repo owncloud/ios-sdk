@@ -82,7 +82,7 @@
 	}
 }
 
-#pragma mark - Sources
+// MARK: - Sources
 - (void)addSource:(OCResourceSource *)source
 {
 	@synchronized(_sourcesByType)
@@ -183,7 +183,7 @@
 	}
 }
 
-#pragma mark - Requests
+// MARK: - Requests
 - (void)startRequest:(OCResourceRequest *)request
 {
 	dispatch_async(_queue, ^{
@@ -252,7 +252,7 @@
 	[self setNeedsScheduling];
 }
 
-#pragma mark - Scheduling
+// MARK: - Scheduling
 - (void)setNeedsScheduling
 {
 	BOOL doSchedule = NO;
@@ -522,7 +522,7 @@
 	[self _queryNextSourceForJob:job];
 }
 
-#pragma mark - Storage abstraction
+// MARK: - Storage abstraction
 - (void)retrieveResourceForRequest:(OCResourceRequest *)request completionHandler:(OCResourceRetrieveCompletionHandler)completionHandler
 {
 	NSString *cacheKey = [request.type stringByAppendingFormat:@":%@", request.identifier];

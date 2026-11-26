@@ -32,7 +32,7 @@
 	return (CGSizeMake(128,128));
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

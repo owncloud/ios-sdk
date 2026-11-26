@@ -272,7 +272,7 @@ static NSURL *sDefaultLogFileURL;
 	[self cleanUpLogs:NO];
 }
 
-#pragma mark - Private methods
+// MARK: - Private methods
 
 - (void)_notifyAboutChangesInLogStorage
 {

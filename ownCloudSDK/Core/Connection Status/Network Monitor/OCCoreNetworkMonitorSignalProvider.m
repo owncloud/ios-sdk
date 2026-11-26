@@ -45,7 +45,7 @@
 	return ([super initWithSignal:OCCoreConnectionStatusSignalReachable initialState:OCCoreConnectionStatusSignalStateFalse stateProvider:nil]);
 }
 
-#pragma mark - Update state
+// MARK: - Update state
 - (void)_updateState:(nullable NSNotification *)notification
 {
 	OCNetworkMonitor *networkMonitor = OCNetworkMonitor.sharedNetworkMonitor;
@@ -93,7 +93,7 @@
 	}
 }
 
-#pragma mark - Events
+// MARK: - Events
 - (void)providerWillBeAdded
 {
 	if (!_listeningForChangesAndUpdates)

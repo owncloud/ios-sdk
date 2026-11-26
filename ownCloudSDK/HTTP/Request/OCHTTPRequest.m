@@ -35,7 +35,7 @@
 
 @synthesize bodyData = _bodyData;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -77,7 +77,7 @@
 	return (request);
 }
 
-#pragma mark - Access
+// MARK: - Access
 - (NSString *)valueForParameter:(NSString *)parameter
 {
 	if (parameter == nil) { return(nil); }
@@ -254,7 +254,7 @@
 	return (hostname);
 }
 
-#pragma mark - Queue scheduling support
+// MARK: - Queue scheduling support
 - (void)prepareForScheduling
 {
 	// Handle parameters and set effective URL
@@ -375,7 +375,7 @@
 	return (newID);
 }
 
-#pragma mark - Cancel support
+// MARK: - Cancel support
 - (void)cancel
 {
 	@synchronized(self)
@@ -387,7 +387,7 @@
 	}
 }
 
-#pragma mark - Description
+// MARK: - Description
 + (NSString *)bodyDescriptionForURL:(NSURL *)url data:(NSData *)data headers:(NSDictionary<NSString *, NSString *> *)headers prefixed:(BOOL)prefixed bodyLength:(NSNumber **)outBodyLengthNumber altTextDescription:(NSString **)outAltTextDescription
 {
 	NSString *contentType = [[headers[OCHTTPHeaderFieldNameContentType] componentsSeparatedByString:@"; "] firstObject];
@@ -636,7 +636,7 @@
 	return ([NSString stringWithFormat:@"<%@: %p, identifier: %@, method: %@, ATID: %@, url: %@, effectiveURL: %@%@%@>", NSStringFromClass(self.class), self, self.identifier, self.method, self.actionTrackingID, self.url, self.effectiveURL, ((self.bodyData != nil) ? [NSString stringWithFormat:@", bodyData=%lu bytes", self.bodyData.length] : @""), ((self.bodyURL != nil) ? [NSString stringWithFormat:@", bodyURL=%@", self.bodyURL.absoluteString] : @"")]);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

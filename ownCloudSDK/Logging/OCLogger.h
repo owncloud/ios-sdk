@@ -99,13 +99,13 @@ typedef BOOL(^OCLogFilter)(OCLogger *logger, OCLogLevel logLevel, NSString * _Nu
 
 @property(class,readonly,strong,nonatomic) OCLogger *sharedLogger;
 
-#pragma mark - Conditions
+// MARK: - Conditions
 + (BOOL)logsForLevel:(OCLogLevel)level;
 
-#pragma mark - Privacy masking
+// MARK: - Privacy masking
 + (nullable id)applyPrivacyMask:(nullable id)object;
 
-#pragma mark - Logging
+// MARK: - Logging
 - (void)appendLogLevel:(OCLogLevel)logLevel force:(BOOL)force forceSyncWrite:(BOOL)forceSyncWrite functionName:(NSString *)functionName file:(NSString *)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags message:(NSString *)formatString arguments:(va_list)args NS_FORMAT_FUNCTION(8,0);
 - (void)appendLogLevel:(OCLogLevel)logLevel force:(BOOL)force forceSyncWrite:(BOOL)forceSyncWrite functionName:(nullable NSString *)functionName file:(nullable NSString *)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags message:(NSString *)formatString, ... NS_FORMAT_FUNCTION(8,9);
 
@@ -114,23 +114,23 @@ typedef BOOL(^OCLogFilter)(OCLogger *logger, OCLogLevel logLevel, NSString * _Nu
 
 - (void)rawAppendLogLevel:(OCLogLevel)logLevel functionName:(NSString * _Nullable)functionName file:(NSString * _Nullable)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags logMessage:(NSString *)logMessage threadID:(uint64_t)threadID timestamp:(NSDate *)timestamp forceSyncWrite:(BOOL)forceSyncWrite;
 
-#pragma mark - Sources
+// MARK: - Sources
 - (void)addSource:(OCLogSource *)logSource;
 - (void)removeSource:(OCLogSource *)logSource;
 
-#pragma mark - Filters
+// MARK: - Filters
 - (void)addFilter:(OCLogFilter)filter;
 
-#pragma mark - Writers
+// MARK: - Writers
 - (void)addWriter:(OCLogWriter *)logWriter; //!< Adds a writer and opens it
 - (nullable OCLogWriter *)writerWithIdentifier:(OCLogComponentIdentifier)identifier;
 - (void)pauseWritersWithIntermittentBlock:(dispatch_block_t)intermittentBlock; //!< Pauses log writing: closes all writers, executes intermittentBlock, opens all writers, resumes logging
 
-#pragma mark - Toggles
+// MARK: - Toggles
 - (void)addToggle:(OCLogToggle *)logToggle; //!< Adds a toggle
 - (BOOL)isToggleEnabled:(OCLogComponentIdentifier)toggleIdentifier; //!< Returns YES if the toggle is enabled, NO otherwise
 
-#pragma mark - Log intro
+// MARK: - Log intro
 - (NSString *)logIntro; //!< Introductory lines to start logging (and new log files) with. Allows for app-side injection of additions via OCLogger OCLogAdditionalIntro conformance.
 
 @end

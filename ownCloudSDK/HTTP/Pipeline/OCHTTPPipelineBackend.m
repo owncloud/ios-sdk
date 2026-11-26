@@ -47,7 +47,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 
 @implementation OCHTTPPipelineBackend
 
-#pragma mark - Init & dealloc
+// MARK: - Init & dealloc
 - (instancetype)init
 {
 	return ([self initWithSQLDB:nil temporaryFilesRoot:nil]);
@@ -93,7 +93,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 
 }
 
-#pragma mark - Open & Close
+// MARK: - Open & Close
 - (void)openWithCompletionHandler:(OCCompletionHandler)completionHandler
 {
 	if (_sqlDB != nil)
@@ -208,7 +208,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 	}
 }
 
-#pragma mark - Schemas
+// MARK: - Schemas
 - (void)addSchemas
 {
 	// Version 1
@@ -292,7 +292,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 	];
 }
 
-#pragma mark - Task access
+// MARK: - Task access
 - (NSError *)addPipelineTask:(OCHTTPPipelineTask *)task
 {
 	OCTLogVerbose(@[@"enter"], @"addPipelineTask: task=%@", TaskDescription(task));
@@ -742,7 +742,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 	} completionHandler:nil];
 }
 
-#pragma mark - Storage
+// MARK: - Storage
 - (NSURL *)temporaryFilesRoot
 {
 	if (_temporaryFilesRoot == nil)
@@ -754,7 +754,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 	return (_temporaryFilesRoot);
 }
 
-#pragma mark - Debugging
+// MARK: - Debugging
 - (void)dumpDBTable
 {
 	OCSyncExec(dumpTable, {
@@ -773,7 +773,7 @@ static NSString *OCHTTPPipelineTasksTableName = @"httpPipelineTasks";
 	});
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"HTTPPipelineBackend"]);

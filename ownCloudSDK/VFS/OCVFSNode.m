@@ -161,7 +161,7 @@
 	return (OCVFSItemIDRoot);
 }
 
-#pragma mark - OCVFSItem
+// MARK: - OCVFSItem
 - (OCVFSItemID)vfsItemID
 {
 	OCVFSItemID vfsItemID = self.itemID;

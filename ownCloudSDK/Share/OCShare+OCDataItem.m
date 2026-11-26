@@ -57,7 +57,7 @@
 	return ([NSString stringWithFormat:@"%@%lx%@%@%@%d%@_%@%@%@%@", self.itemLocation.string, self.permissions, self.name, self.token, self.url, self.protectedByPassword, self.state, self.accepted, self.expirationDate, otherItemSharesVersions, self.firstRoleID]);
 }
 
-#pragma mark - OCDataConverter for OCDrives
+// MARK: - OCDataConverter for OCDrives
 + (void)load
 {
 	OCDataConverter *shareToPresentableConverter;

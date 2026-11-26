@@ -35,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nullable,strong) NSSet <OCSyncLaneID> *afterLanes; //!< The sync lanes this lane waits to complete before starting
 @property(nullable,strong) NSSet <OCSyncLaneTag> *tags;	//!< The lane tags covered by sync lane
 
-#pragma mark - Tag interface
+// MARK: - Tag interface
 - (BOOL)coversTags:(nullable NSSet <OCSyncLaneTag> *)tags prefixMatches:(nullable NSUInteger *)outPrefixMatches identicalTags:(nullable NSUInteger *)outIdenticalMatches; //!< Returns YES if the set includes any tags covered by the tags of the lane. Returns kind of matches via passed in integer pointers.
 - (void)extendWithTags:(nullable NSSet <OCSyncLaneTag> *)tags;	//!< Extends the lane's tags with the passed tags
 

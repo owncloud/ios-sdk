@@ -40,7 +40,7 @@
 	return (choice);
 }
 
-#pragma mark - En-/Decoding
+// MARK: - En-/Decoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

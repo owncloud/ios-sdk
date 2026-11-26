@@ -59,7 +59,7 @@
 	return (sharedAppIdentity);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -290,7 +290,7 @@
 	return (_userDefaults);
 }
 
-#pragma mark - Device/Environment/Build Capabilities
+// MARK: - Device/Environment/Build Capabilities
 + (BOOL)supportsFileProvider
 {
 	if (@available(iOS 14, *))

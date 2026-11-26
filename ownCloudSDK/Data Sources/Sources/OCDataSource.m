@@ -71,7 +71,7 @@
 	}
 }
 
-#pragma mark - Item retrieval
+// MARK: - Item retrieval
 - (OCDataItemRecord *)recordForItemRef:(OCDataItemReference)itemRef error:(NSError * _Nullable __autoreleasing *)error
 {
 	if (_itemRecordForReferenceProvider != nil)
@@ -98,7 +98,7 @@
 	completionHandler(OCError(OCErrorFeatureNotImplemented), nil);
 }
 
-#pragma mark - Children
+// MARK: - Children
 - (nullable OCDataSource *)dataSourceForChildrenOfItemReference:(OCDataItemReference)itemRef
 {
 	if (_childDataSourceProvider != nil)
@@ -109,7 +109,7 @@
 	return (nil);
 }
 
-#pragma mark - Caching
+// MARK: - Caching
 - (void)cacheItem:(id<OCDataItem>)item forItemRef:(OCDataItemReference)reference
 {
 	if (_cachedItems == nil)
@@ -136,7 +136,7 @@
 	[_cachedItems clearCache];
 }
 
-#pragma mark - Managing subscriptions
+// MARK: - Managing subscriptions
 - (OCDataSourceSubscription *)subscribeWithUpdateHandler:(OCDataSourceSubscriptionUpdateHandler)updateHandler onQueue:(dispatch_queue_t)updateQueue trackDifferences:(BOOL)trackDifferences performInitialUpdate:(BOOL)performInitialUpdate
 {
 	return ([self _subscribeWithUpdateHandler:updateHandler onQueue:updateQueue trackDifferences:trackDifferences performInitialUpdate:performInitialUpdate isInternal:NO]);
@@ -181,7 +181,7 @@
 	}
 }
 
-#pragma mark - Observing subscriptions
+// MARK: - Observing subscriptions
 - (void)setHasSubscriptions:(BOOL)hasSubscriptions
 {
 	@synchronized(_subscriptionObserversByOwner)
@@ -222,7 +222,7 @@
 	}
 }
 
-#pragma mark - Managing content
+// MARK: - Managing content
 - (void)setItemReferences:(nullable NSArray<OCDataItemReference> *)itemRefs updated:(nullable NSSet<OCDataItemReference> *)updatedItemRefs
 {
 	@synchronized (_subscriptions)

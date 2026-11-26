@@ -38,7 +38,7 @@
 
 @synthesize image = _image;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -165,7 +165,7 @@
 	return (imageAlreadyLoaded);
 }
 
-#pragma mark - Scaled version
+// MARK: - Scaled version
 - (BOOL)requestImageForSize:(CGSize)requestedMaximumSizeInPoints scale:(CGFloat)scale withCompletionHandler:(void (^)(OCImage * _Nullable ocImage, NSError * _Nullable error, CGSize, UIImage * _Nullable image))completionHandler
 {
 	CGSize requestedMaximumSizeInPixels;
@@ -289,7 +289,7 @@
 }
 
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

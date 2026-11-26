@@ -27,7 +27,7 @@
 
 @implementation OCQueryChangeSet
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithQueryResult:(NSArray <OCItem *> *)queryResult relativeTo:(NSArray <OCItem *> *)previousQueryResult
 {
 	if ((self = [super init]) != nil)
@@ -42,7 +42,7 @@
 	return(self);
 }
 
-#pragma mark - Change set enumeration
+// MARK: - Change set enumeration
 - (void)enumerateChangesUsingBlock:(OCQueryChangeSetEnumerator)enumerator
 {
 	if (_containsChanges)

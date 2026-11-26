@@ -59,10 +59,10 @@ typedef void(^OCQueryChangeSetEnumerator)(OCQueryChangeSet *changeSet, OCQueryCh
 
 @property(strong,nullable) OCSyncAnchor syncAnchor;		//!< For sync anchor queries, the sync anchor at the time of the changeset
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithQueryResult:(NSArray <OCItem *> *)queryResult relativeTo:(nullable NSArray <OCItem *> *)previousQueryResult;
 
-#pragma mark - Change set enumeration
+// MARK: - Change set enumeration
 - (void)enumerateChangesUsingBlock:(OCQueryChangeSetEnumerator)enumerator; //!< Can be used to enumerate
 
 @end

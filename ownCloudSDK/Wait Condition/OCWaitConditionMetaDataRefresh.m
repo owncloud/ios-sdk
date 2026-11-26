@@ -170,7 +170,7 @@
 	completionHandler(state, NO, nil);
 }
 
-#pragma mark - Event handling
+// MARK: - Event handling
 - (BOOL)handleEvent:(OCEvent *)event withOptions:(OCWaitConditionOptions)options sender:(id)sender
 {
 	if (event.eventType == OCEventTypeWakeupSyncRecord)
@@ -186,7 +186,7 @@
 	return (_expirationDate);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

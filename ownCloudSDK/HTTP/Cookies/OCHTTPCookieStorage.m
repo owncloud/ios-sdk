@@ -68,7 +68,7 @@ typedef NSString* OCHTTPCookieName;
 //	return (self);
 //}
 
-#pragma mark - HTTP
+// MARK: - HTTP
 - (void)addCookiesForPipeline:(OCHTTPPipeline *)pipeline partitionID:(OCHTTPPipelinePartitionID)partitionID toRequest:(OCHTTPRequest *)request
 {
 	NSArray<NSHTTPCookie *> *cookies;
@@ -113,7 +113,7 @@ typedef NSString* OCHTTPCookieName;
 }
 
 
-#pragma mark - Storage
+// MARK: - Storage
 //- (void)storeCookies:(NSArray<NSHTTPCookie *> *)cookies forPipeline:(nullable OCHTTPPipeline *)pipeline partitionID:(nullable OCHTTPPipelinePartitionID)partitionID
 //{
 //	if (cookies.count == 0) { return; }
@@ -294,7 +294,7 @@ typedef NSString* OCHTTPCookieName;
 	}
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"Cookies"]);

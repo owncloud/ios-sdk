@@ -27,7 +27,7 @@
 
 @implementation OCLogSource
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithName:(NSString *)name logger:(OCLogger *)logger
 {
 	if ((self = [super init]) != nil)
@@ -39,7 +39,7 @@
 	return (self);
 }
 
-#pragma mark - Start / Stop source
+// MARK: - Start / Stop source
 - (void)start
 {
 }

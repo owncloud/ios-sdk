@@ -30,7 +30,7 @@
 
 @implementation OCCore (NameConflicts)
 
-#pragma mark - Name conflict resolution
+// MARK: - Name conflict resolution
 - (void)suggestUnusedNameBasedOn:(NSString *)itemName atLocation:(OCLocation *)location isDirectory:(BOOL)isDirectory usingNameStyle:(OCCoreDuplicateNameStyle)style filteredBy:(nullable OCCoreUnusedNameSuggestionFilter)filter resultHandler:(OCCoreUnusedNameSuggestionResultHandler)resultHandler
 {
 	[self queueBlock:^{

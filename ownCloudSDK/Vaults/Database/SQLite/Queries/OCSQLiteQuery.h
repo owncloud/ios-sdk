@@ -37,29 +37,29 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(copy) OCSQLiteDBResultHandler resultHandler;
 
-#pragma mark - Queries
+// MARK: - Queries
 + (nullable instancetype)query:(OCSQLiteQueryString)sqlQuery withParameters:(nullable NSArray <id<NSObject>> *)parameters resultHandler:(nullable OCSQLiteDBResultHandler)resultHandler;
 + (nullable instancetype)query:(OCSQLiteQueryString)sqlQuery withNamedParameters:(nullable NSDictionary <NSString *, id<NSObject>> *)parameters resultHandler:(nullable OCSQLiteDBResultHandler)resultHandler;
 + (nullable instancetype)query:(OCSQLiteQueryString)sqlQuery resultHandler:(nullable OCSQLiteDBResultHandler)resultHandler;
 
-#pragma mark - SELECT query builder
+// MARK: - SELECT query builder
 + (nullable instancetype)querySelectingColumns:(nullable NSArray<NSString *> *)columnNames fromTable:(NSString *)tableName where:(nullable NSDictionary <NSString *, id<NSObject>> *)matchValues orderBy:(nullable NSString *)orderBy limit:(nullable NSString *)limit resultHandler:(OCSQLiteDBResultHandler)resultHandler;
 + (nullable instancetype)querySelectingColumns:(nullable NSArray<NSString *> *)columnNames fromTable:(NSString *)tableName where:(nullable NSDictionary <NSString *, id<NSObject>> *)matchValues resultHandler:(OCSQLiteDBResultHandler)resultHandler;
 + (nullable instancetype)querySelectingColumns:(nullable NSArray<NSString *> *)columnNames fromTable:(NSString *)tableName where:(nullable NSDictionary <NSString *, id<NSObject>> *)matchValues orderBy:(nullable NSString *)orderBy resultHandler:(OCSQLiteDBResultHandler)resultHandler;
 
-#pragma mark - INSERT query builder
+// MARK: - INSERT query builder
 + (nullable instancetype)queryInsertingIntoTable:(NSString *)tableName rowValues:(NSDictionary <NSString *, id<NSObject>> *)rowValues resultHandler:(nullable OCSQLiteDBInsertionHandler)resultHandler;
 + (nullable instancetype)queryInsertingOrReplacingIntoTable:(NSString *)tableName rowValues:(NSDictionary <NSString *, id<NSObject>> *)rowValues resultHandler:(OCSQLiteDBInsertionHandler)resultHandler;
 
-#pragma mark - UPDATE query builder
+// MARK: - UPDATE query builder
 + (nullable instancetype)queryUpdatingRowsWhere:(NSDictionary <NSString *, id<NSObject>> *)matchValues inTable:(NSString *)tableName withRowValues:(NSDictionary <NSString *, id<NSObject>> *)rowValues completionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler;
 + (nullable instancetype)queryUpdatingRowWithID:(NSNumber *)rowID inTable:(NSString *)tableName withRowValues:(NSDictionary <NSString *, id<NSObject>> *)rowValues completionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler;
 
-#pragma mark - DELETE query builder
+// MARK: - DELETE query builder
 + (nullable instancetype)queryDeletingRowsWhere:(NSDictionary <NSString *, id<NSObject>> *)matchValues fromTable:(NSString *)tableName completionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler;
 + (nullable instancetype)queryDeletingRowWithID:(NSNumber *)rowID fromTable:(NSString *)tableName completionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler;
 
-#pragma mark - Cancellation
+// MARK: - Cancellation
 @property(assign) BOOL cancelled;
 
 - (BOOL)cancel;

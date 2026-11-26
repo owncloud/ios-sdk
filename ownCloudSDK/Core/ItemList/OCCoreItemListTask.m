@@ -45,7 +45,7 @@
 
 @implementation OCCoreItemListTask
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -410,7 +410,7 @@
 	}
 }
 
-#pragma mark - Activity source
+// MARK: - Activity source
 - (OCActivityIdentifier)activityIdentifier
 {
 	if (_activityIdentifier == nil)

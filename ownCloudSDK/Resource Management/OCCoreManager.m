@@ -45,7 +45,7 @@
 
 @synthesize postFileProviderNotifications = _postFileProviderNotifications;
 
-#pragma mark - Shared instance
+// MARK: - Shared instance
 + (instancetype)sharedCoreManager
 {
 	static dispatch_once_t onceToken;
@@ -79,7 +79,7 @@
 	return(self);
 }
 
-#pragma mark - Admin queues
+// MARK: - Admin queues
 - (dispatch_queue_t)_adminQueueForBookmark:(OCBookmark *)bookmark
 {
 	dispatch_queue_t adminQueue = nil;
@@ -101,7 +101,7 @@
 	return (adminQueue);
 }
 
-#pragma mark - Requesting and returning cores
+// MARK: - Requesting and returning cores
 - (void)requestCoreForBookmark:(OCBookmark *)bookmark setup:(nullable void(^)(OCCore *core, NSError *))setupHandler completionHandler:(void (^)(OCCore *core, NSError *error))completionHandler
 {
 	OCLogDebug(@"queuing core request for bookmark %@", bookmark);
@@ -332,7 +332,7 @@
 	}
 }
 
-#pragma mark - Background session recovery
+// MARK: - Background session recovery
 - (void)handleEventsForBackgroundURLSession:(NSString *)identifier completionHandler:(dispatch_block_t)completionHandler
 {
 	OCLogDebug(@"Handle events for background URL session: %@", identifier);
@@ -340,7 +340,7 @@
 	[OCHTTPPipelineManager.sharedPipelineManager handleEventsForBackgroundURLSession:identifier completionHandler:completionHandler];
 }
 
-#pragma mark - Scheduling offline operations on cores
+// MARK: - Scheduling offline operations on cores
 - (void)scheduleOfflineOperation:(OCCoreManagerOfflineOperation)offlineOperation forBookmark:(OCBookmark *)bookmark
 {
 	OCLogDebug(@"scheduling offline operation for bookmark %@", bookmark);
@@ -402,7 +402,7 @@
 	}
 }
 
-#pragma mark - Progress resolution
+// MARK: - Progress resolution
 - (id<OCProgressResolver>)resolverForPathElement:(OCProgressPathElementIdentifier)pathElementIdentifier withContext:(OCProgressResolutionContext)context
 {
 	NSUUID *pathUUID;
@@ -418,7 +418,7 @@
 	return (nil);
 }
 
-#pragma mark - Active run identifiers
+// MARK: - Active run identifiers
 - (NSArray<OCCoreRunIdentifier> *)activeRunIdentifiers
 {
 	@synchronized(self)
@@ -432,7 +432,7 @@
 	return (_activeCoresRunIdentifiersReadOnly);
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"CORE", @"Manager"]);

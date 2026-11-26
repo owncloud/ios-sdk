@@ -53,7 +53,7 @@
 	return (self);
 }
 
-#pragma mark - Segmentation
+// MARK: - Segmentation
 - (nullable OCTUSJobSegment *)requestSegmentFromOffset:(NSUInteger)offset withSize:(NSUInteger)size error:(NSError * _Nullable * _Nullable)outError
 {
 	if ((_lastSegment != nil) && (_lastSegment.offset == offset) && (_lastSegment.size == size) && _lastSegment.isValid)
@@ -214,7 +214,7 @@
 	return (nil);
 }
 
-#pragma mark - Destroy
+// MARK: - Destroy
 - (void)destroy
 {
 	if (_segmentFolderURL != nil)
@@ -240,7 +240,7 @@
 	return (YES);
 }
 
-#pragma mark - NSSecureCoding
+// MARK: - NSSecureCoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

@@ -42,7 +42,7 @@
 	return (@(_versionSeed ^ ((self.syncActivity << 8) | self.cloudStatus)));
 }
 
-#pragma mark - OCDataConverter for OCDrives
+// MARK: - OCDataConverter for OCDrives
 + (void)load
 {
 	OCDataConverter *itemToPresentableConverter;

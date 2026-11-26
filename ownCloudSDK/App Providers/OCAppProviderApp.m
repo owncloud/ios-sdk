@@ -94,7 +94,7 @@
 	return (OCTypedCast(self.iconResourceRequest.resource, OCResourceImage).image.image);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p%@%@%@>", NSStringFromClass(self.class), self,

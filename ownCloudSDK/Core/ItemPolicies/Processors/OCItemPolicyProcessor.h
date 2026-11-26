@@ -70,26 +70,26 @@ typedef NS_OPTIONS(NSUInteger, OCItemPolicyProcessorTrigger)
 
 - (instancetype)initWithKind:(OCItemPolicyKind)kind core:(OCCore *)core;
 
-#pragma mark - Policy updates
+// MARK: - Policy updates
 - (void)updateWithPolicies:(nullable NSArray<OCItemPolicy *> *)policies; //!< Called whenever policies have been updated. The processor is responsible for filtering and using them.
 
 - (void)performPreflightOnPoliciesWithTrigger:(OCItemPolicyProcessorTrigger)trigger withItems:(nullable NSArray<OCItem *> *)newUpdatedAndRemovedItems; //!< Called on matching triggers, before -willEnterTrigger:, to give the OCItemPolicyProcessor an opportunity to refresh the policies without triggering an OCItemPolicyProcessorTriggerPoliciesChanged event
 
-#pragma mark - Match handling
+// MARK: - Match handling
 - (void)beginMatchingWithTrigger:(OCItemPolicyProcessorTrigger)trigger;
 - (void)performActionOn:(OCItem *)matchingItem withTrigger:(OCItemPolicyProcessorTrigger)trigger;
 - (void)endMatchingWithTrigger:(OCItemPolicyProcessorTrigger)trigger;
 
-#pragma mark - Cleanup handling
+// MARK: - Cleanup handling
 - (void)beginCleanupWithTrigger:(OCItemPolicyProcessorTrigger)trigger;
 - (void)performCleanupOn:(OCItem *)cleanupItem withTrigger:(OCItemPolicyProcessorTrigger)trigger;
 - (void)endCleanupWithTrigger:(OCItemPolicyProcessorTrigger)trigger;
 
-#pragma mark - Events
+// MARK: - Events
 - (void)willEnterTrigger:(OCItemPolicyProcessorTrigger)trigger;
 - (void)didPassTrigger:(OCItemPolicyProcessorTrigger)trigger;
 
-#pragma mark - Cleanup policies
+// MARK: - Cleanup policies
 - (void)performPoliciesAutoRemoval;
 - (BOOL)shouldAutoRemoveItemPolicy:(OCItemPolicy *)itemPolicy; //!< Return YES if the item policy should be auto-removed
 - (nullable OCItemPolicy *)attemptRecoveryOfPolicy:(OCItemPolicy *)itemPolicy; //!< Return nil to remove the policy, an updated/replacement OCItemPolicy to keep the policy

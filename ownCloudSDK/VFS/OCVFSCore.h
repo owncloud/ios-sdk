@@ -45,7 +45,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(weak,nullable) id<OCVFSCoreDelegate> delegate;
 
-#pragma mark - Public interface
+// MARK: - Public interface
 - (void)addNodes:(NSArray<OCVFSNode *> *)nodes; //!< Adds nodes
 - (void)removeNodes:(NSArray<OCVFSNode *> *)nodes; //!< Removes nodes
 
@@ -62,7 +62,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (nullable OCVFSItemID)composeVFSItemIDForOCItemWithBookmarkUUID:(OCBookmarkUUIDString)bookmarkUUIDString driveID:(OCDriveID)driveID localID:(OCLocalID)localID;
 
-#pragma mark - Internals
+// MARK: - Internals
 - (OCVFSNode *)nodeAtPath:(OCPath)vfsPath;
 - (OCVFSNode *)driveRootNodeForLocation:(OCLocation *)location;
 

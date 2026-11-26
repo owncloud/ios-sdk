@@ -48,7 +48,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol OCHTTPPipelinePolicyHandler <NSObject>
 
-#pragma mark - Certificate validation
+// MARK: - Certificate validation
 - (void)pipeline:(OCHTTPPipeline *)pipeline handleValidationOfRequest:(OCHTTPRequest *)request certificate:(OCCertificate *)certificate validationResult:(OCCertificateValidationResult)validationResult validationError:(NSError *)validationError proceedHandler:(OCConnectionCertificateProceedHandler)proceedHandler;
 
 @end
@@ -57,10 +57,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong,readonly) OCHTTPPipelinePartitionID partitionID; //!< The ID of the partition
 
-#pragma mark - Requirements
+// MARK: - Requirements
 - (BOOL)pipeline:(OCHTTPPipeline *)pipeline meetsSignalRequirements:(NSSet<OCConnectionSignalID> *)requiredSignals forTask:(nullable OCHTTPPipelineTask *)task failWithError:(NSError **)outError;
 
-#pragma mark - Scheduling
+// MARK: - Scheduling
 - (OCHTTPRequest *)pipeline:(OCHTTPPipeline *)pipeline prepareRequestForScheduling:(OCHTTPRequest *)request;
 
 - (nullable NSError *)pipeline:(OCHTTPPipeline *)pipeline postProcessFinishedTask:(OCHTTPPipelineTask *)task error:(nullable NSError *)error;
@@ -68,14 +68,14 @@ NS_ASSUME_NONNULL_BEGIN
 @optional
 - (OCHTTPRequestInstruction)pipeline:(OCHTTPPipeline *)pipeline instructionForFinishedTask:(OCHTTPPipelineTask *)task instruction:(OCHTTPRequestInstruction)inInstruction error:(nullable NSError *)error;
 
-#pragma mark - Mocking
+// MARK: - Mocking
 @optional
 - (BOOL)pipeline:(OCHTTPPipeline *)pipeline partitionID:(OCHTTPPipelinePartitionID)partitionID simulateRequestHandling:(OCHTTPRequest *)request completionHandler:(void(^)(OCHTTPResponse *response))completionHandler; //!< Return YES if the pipeline should handle the request. NO if the pipelineHandler will take care of it and return the response via the completionHandler.
 
-#pragma mark - Cookie storage
+// MARK: - Cookie storage
 @property(strong,nullable,nonatomic,readonly) OCHTTPCookieStorage *partitionCookieStorage; //!< If provided, used to store and retrieve cookies for the partition
 
-#pragma mark - Pipeline events
+// MARK: - Pipeline events
 - (void)pipelineWillStop:(OCHTTPPipeline *)pipeline; //!< Called when the pipeline is about to be stopped
 - (void)pipelineDidStop:(OCHTTPPipeline *)pipeline; //!< Called when the pipeline has stopped
 - (void)pipelineInvalidated:(OCHTTPPipeline *)pipeline; //!< Called when the pipeline is about to become invalid (and you should release any reference)
@@ -122,16 +122,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong,nullable,readonly) NSString *urlSessionIdentifier;
 
-#pragma mark - User Agent
+// MARK: - User Agent
 + (nullable NSString *)stringForTemplate:(NSString *)userAgentTemplate variables:(nullable NSDictionary<NSString *, NSString *> *)variables;
 
-#pragma mark - Lifecycle
+// MARK: - Lifecycle
 - (instancetype)initWithIdentifier:(OCHTTPPipelineID)identifier backend:(nullable OCHTTPPipelineBackend *)backend configuration:(NSURLSessionConfiguration *)sessionConfiguration;
 
 - (void)startWithCompletionHandler:(OCCompletionHandler)completionHandler;
 - (void)stopWithCompletionHandler:(OCCompletionHandler)completionHandler graceful:(BOOL)graceful;
 
-#pragma mark - Request handling
+// MARK: - Request handling
 - (void)enqueueRequest:(OCHTTPRequest *)request forPartitionID:(OCHTTPPipelinePartitionID)partitionID; //!< Enqueues a non-final request
 - (void)enqueueRequest:(OCHTTPRequest *)request forPartitionID:(OCHTTPPipelinePartitionID)partitionID isFinal:(BOOL)isFinal; //!< Enqueues a request
 - (void)cancelRequest:(nullable OCHTTPRequest *)request; //!< Cancels a request
@@ -139,10 +139,10 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)cancelNonCriticalRequestsForPartitionID:(nullable OCHTTPPipelinePartitionID)partitionID; //!< Cancels all non critical requests. If a partitionID is provided, cancels only non-critical requests for that partition.
 - (void)finishPendingRequestsForPartitionID:(OCHTTPPipelinePartitionID)partitionID withError:(NSError *)error filter:(BOOL(^)(OCHTTPPipeline *pipeline, OCHTTPPipelineTask *task))filter;
 
-#pragma mark - Scheduling
+// MARK: - Scheduling
 - (void)setPipelineNeedsScheduling;
 
-#pragma mark - Attach & detach partition handlers
+// MARK: - Attach & detach partition handlers
 - (void)attachPartitionHandler:(id<OCHTTPPipelinePartitionHandler>)partitionHandler completionHandler:(nullable OCCompletionHandler)completionHandler;  //!< Attaches a partition handler to the pipeline. The partition handler will receive any outstanding responses.
 
 - (void)detachPartitionHandler:(id<OCHTTPPipelinePartitionHandler>)partitionHandler completionHandler:(nullable OCCompletionHandler)completionHandler;	//!< Detaches a partition handler from the pipeline. The pipeline guarantees that - once the completionHandler was called - no delegate calls will be performed anymore.
@@ -152,22 +152,22 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (NSUInteger)tasksPendingDeliveryForPartitionID:(OCHTTPPipelinePartitionID)partitionID; //!< Returns the number of tasks pending delivery for the provided partitionID
 
-#pragma mark - Cerificate checks
+// MARK: - Cerificate checks
 - (void)evaluateCertificate:(OCCertificate *)certificate forTask:(OCHTTPPipelineTask *)task proceedHandler:(OCConnectionCertificateProceedHandler)proceedHandler;
 
-#pragma mark - Background URL session finishing
+// MARK: - Background URL session finishing
 - (void)attachBackgroundURLSessionWithConfiguration:(NSURLSessionConfiguration *)backgroundSessionConfiguration handlingCompletionHandler:(dispatch_block_t)handlingCompletionHandler;
 
-#pragma mark - Remove partition
+// MARK: - Remove partition
 - (void)destroyPartition:(OCHTTPPipelinePartitionID)partitionID completionHandler:(nullable OCCompletionHandler)completionHandler; //!< Attempts to stop all running requests for the partition, remove associated records from the database and remove data stored on disk for requests belonging to the partition. Requests queued for a partition are no longer scheduled after its destruction has been requested. In general, a partitionID should no longer be used once this call was made.
 
-#pragma mark - Progress
+// MARK: - Progress
 - (nullable NSProgress *)progressForRequestID:(OCHTTPRequestID)requestID;
 
-#pragma mark - Metrics
+// MARK: - Metrics
 - (nullable NSNumber *)estimatedTimeForRequest:(OCHTTPRequest *)request withExpectedResponseLength:(NSUInteger)expectedResponseLength confidence:(double * _Nullable)outConfidence;//!< If a sufficient amount of metrics could be collected, returns the estimated number of seconds it'll take the request to be sent and a response of expectedResponseLength be received.
 
-#pragma mark - Internal job queue
+// MARK: - Internal job queue
 - (void)queueBlock:(dispatch_block_t)block withBusy:(BOOL)withBusy; //!< Add a block for execution on the internal job queue.
 
 @end

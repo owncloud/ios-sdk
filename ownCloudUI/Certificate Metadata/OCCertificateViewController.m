@@ -30,7 +30,7 @@
 #import <ownCloudSDK/OCMacros.h>
 #import <ownCloudSDK/OCExtension+License.h>
 
-#pragma mark - Table Cells
+// MARK: - Table Cells
 @interface OCCertificateTableCell : UITableViewCell
 {
 	UILabel *_titleLabel;
@@ -97,7 +97,7 @@
 
 @end
 
-#pragma mark - Certificate view controller
+// MARK: - Certificate view controller
 @interface OCCertificateViewController ()
 {
 	NSArray <OCCertificateDetailsViewNode *> *_sectionNodes;
@@ -196,7 +196,7 @@
 	}
 }
 
-#pragma mark - Table view data source
+// MARK: - Table view data source
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
 	return (_sectionNodes.count);
@@ -339,7 +339,7 @@
 	}
 }
 
-#pragma mark - Color support
+// MARK: - Color support
 -(void)setSectionHeaderTextColor:(UIColor *)sectionHeaderTextColor
 {
 	_sectionHeaderTextColor = sectionHeaderTextColor;
@@ -358,7 +358,7 @@
 	[self.tableView reloadData];
 }
 
-#pragma mark - Differences
+// MARK: - Differences
 - (void)setShowDifferences:(BOOL)showDifferences
 {
 	_showDifferences = showDifferences;

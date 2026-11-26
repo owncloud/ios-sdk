@@ -123,7 +123,7 @@
 	completionHandler(OCWaitConditionStateWait, promptUser, nil);
 }
 
-#pragma mark - Event handling
+// MARK: - Event handling
 - (BOOL)handleEvent:(OCEvent *)event withOptions:(OCWaitConditionOptions)options sender:(id)sender
 {
 	if (event.eventType == OCEventTypeIssueResponse)
@@ -172,7 +172,7 @@
 	return ([super handleEvent:event withOptions:options sender:sender]);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
