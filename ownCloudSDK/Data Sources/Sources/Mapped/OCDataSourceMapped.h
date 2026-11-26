@@ -23,7 +23,7 @@
  *
  */
 
-#import <ownCloudSDK/ownCloudSDK.h>
+#import "OCDataSourceArray.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
