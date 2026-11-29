@@ -126,6 +126,8 @@ OCCore -->|use for requests to server| OCConnection
 OCConnection -->|return parsed server response| OCCore
 ```
 
+## APIs and Types
+
 ### Item Identification
 In order to fully support offline usage, items need to be uniquely identifyable across their entire lifecycle. Therefore, the SDK uses two different Item ID types:
 - `OCFileID` - the File ID as returned and used by the ownCloud server. 
@@ -144,7 +146,47 @@ It provides:
 
 A similarly named class, `OCVaultLocation` should not be generally used. Its main purpose is to help implement VFS layers based on `OCVFSCore` for File Providers.
 
-## Components
+### Logging
+The SDK ships its own logger that is tuned for privacy, efficiency and capturing contextual information:
+-  sensitive information can be protected by wrapping objects for logging with `OCLogPrivate()`:
+  - wrapped `NSError`s are stripped of all information except error domain and error code before logging
+  - wrapped objects can adopt the `OCLogPrivacyMasking` protocol, in which case they can provide their own, privacy-masked description through `privacyMaskedDescription`, which is the used in the log
+  - wrapped objects that are neither an `NSError` nor adopt `OCLogPrivacyMasking` are logged as `«private»`.
+  - **all** of the above protections are skipped if `OCLogger.maskPrivateData` is turned off
+- unnecessary string rendering is avoided
+  - `OCLog` macros first check if they are within a log level that would be logged
+  - if they are not, the inner logging calls - which includes any parameters to be logged alongside - do not take place
+- contextual information is pulled in
+  - `OCLog` macros are typically called from within methods, so that `self` is available and either references an instance or a class
+  - `OCLog` makes use of that by checking if `self` conforms to the `OCLogTagging` protocol.
+  - if it does, it calls the `logTags` method on `self` to retrieve additional tags.
+  - these tags are then included at the start or end of the log message
+  - `OCLogTagging` implementating classes can utilize utility macros like `OCLogTagTypedID(typeOfIdentifier, identifier)` or `OCLogTagInstance(object)` to add identifiers or instance pointers in normalized form
+  - overall `OCLogTagging` allows to quickly add information and context to all messags logged from within a class, allowing `OCLog` to be briefer and more specific 
+
+### Localization
+Standard localization mechanisms like `NSLocalizedString()` are fine for simple apps, but require that all strings are stored in a single `Localizable.`(`xc`)`strings` file within the main bundle.
+That main bundle, however, can differ - even within an app: depending on where code runs, it can be either the app's bundle or the bundle of an app extension it contains.
+But the main bundle pretty much _never_ is a framework bundle. So if shipping localized strings directly as part of a framework is the goal, `NSLocalizedString()` can't be used.
+
+The SDK therefore uses a different approach:
+- it has its own `OCLocale` class and set of macros that match `NSLocalizedString` in parameters. The macros use `self` to determine which bundle the calling class is residing in - and then use that bundle's `Localizable.`(`xc`)`strings`.
+- when using `OCLocalizedFormat(localizedKey, placeholders)`, placeholders can be used to keep localized strings more readable. F.ex. `OCLocalizedFormat(@"Hello {{name}}", @{ @"name" : @"John Doe" })` would - theoretically return `Hallo John Doe` on a German system.
+- `OCLocaleFilter`s can be added to `OCLocale` to perform operations on every localized string before it is returned. Out of the box, this is used to implement:
+   - global placeholders like `{{app.name}}` can be used in _every_ string (see `OCLocaleFilterVariables.m` for the full list)
+   - Class Settings / MDM can provide replacements for localizations via `locale.overrides` (to, f.ex. change the `Hello` to a `Hi`)
+
+<!--
+Future Topics:
+
+### Data Sources: Effortless Live Data, Filtering, Composition and Conversion
+### The HTTP stack
+### Host Simulator
+
+## Creating a Bookmark
+-->
+
+## Component Choices
 
 This section documents _why_ certain components were chosen for the SDK:
 
