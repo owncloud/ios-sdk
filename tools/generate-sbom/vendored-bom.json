@@ -1,0 +1,38 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {
+      "type": "library",
+      "name": "ISRunLoopThread",
+      "version": "9fa9055b6ade900f1f21",
+      "purl": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "bom-ref": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "copyright": "Copyright (c) 2014 Felix Schwarz. IOSPIRIT GmbH.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21"
+        },
+        {
+          "type": "license",
+          "url": "ownCloudSDK/External/ISRunLoopThread/ISRunLoopThread.LICENSE"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ownCloudSDK/External/ISRunLoopThread"
+          }
+        ]
+      }
+    }
+  ]
+}
