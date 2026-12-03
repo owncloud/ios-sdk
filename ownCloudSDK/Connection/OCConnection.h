@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -198,32 +205,32 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nullable,weak) id <OCConnectionHostSimulator> hostSimulator;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init NS_UNAVAILABLE; //!< Always returns nil. Please use the designated initializer instead.
 - (instancetype)initWithBookmark:(OCBookmark *)bookmark;
 
-#pragma mark - Connect & Disconnect
+// MARK: - Connect & Disconnect
 - (nullable NSProgress *)connectWithCompletionHandler:(void(^)(NSError * _Nullable error, OCIssue * _Nullable issue))completionHandler;
 - (void)disconnectWithCompletionHandler:(dispatch_block_t)completionHandler;
 - (void)disconnectWithCompletionHandler:(dispatch_block_t)completionHandler invalidate:(BOOL)invalidateConnection;
 
 - (void)cancelNonCriticalRequests;
 
-#pragma mark - Pipelines
+// MARK: - Pipelines
 - (void)attachToPipelines; //!< Attaches the connection to its pipelines (can be called repeatedly)
 
-#pragma mark - Server Status
+// MARK: - Server Status
 - (nullable NSProgress *)requestServerStatusWithCompletionHandler:(void(^)(NSError * _Nullable error, OCHTTPRequest * _Nullable request, NSDictionary<NSString *,id> * _Nullable statusInfo))completionHandler;
 + (OCConnectionStatusValidationResult)validateStatus:(nullable NSDictionary<NSString*, id> *)serverStatus;
 + (BOOL)shouldConsiderMaintenanceModeIndicationFromResponse:(OCHTTPResponse *)response;
 
-#pragma mark - Metadata actions
+// MARK: - Metadata actions
 - (nullable NSProgress *)retrieveItemListAtLocation:(OCLocation *)location depth:(NSUInteger)depth options:(nullable OCConnectionOptions)options completionHandler:(void(^)(NSError * _Nullable error, NSArray <OCItem *> * _Nullable items))completionHandler; //!< Retrieves the items at the specified path with options
 - (nullable NSProgress *)retrieveItemListAtLocation:(OCLocation *)location depth:(NSUInteger)depth options:(nullable OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget; //!< Retrieves the items at the specified path, with options to schedule on the background queue and with a "not before" date.
 
 - (NSMutableArray <OCXMLNode *> *)_davItemAttributes; //!< Returns a newly created array of XML nodes that are requested by a PROPFIND by default
 
-#pragma mark - Actions
+// MARK: - Actions
 - (nullable OCProgress *)createFolder:(NSString *)folderName inside:(OCItem *)parentItem options:(nullable OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget;
 
 - (nullable OCProgress *)moveItem:(OCItem *)item to:(OCItem *)parentItem withName:(NSString *)newName options:(nullable OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget;
@@ -240,23 +247,23 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (nullable NSProgress *)sendRequest:(OCHTTPRequest *)request ephermalCompletionHandler:(OCHTTPRequestEphermalResultHandler)ephermalResultHandler; //!< Sends a request to the ephermal pipeline and returns the result via the ephermalResultHandler.
 
-#pragma mark - Report API
+// MARK: - Report API
 - (nullable OCProgress *)filterFilesWithRules:(nullable NSDictionary<OCItemPropertyName, id> *)filterRules properties:(nullable NSArray<OCXMLNode *> *)properties resultTarget:(OCEventTarget *)eventTarget;
 
-#pragma mark - Transfer pipeline
+// MARK: - Transfer pipeline
 - (OCHTTPPipeline *)transferPipelineForRequest:(OCHTTPRequest *)request withExpectedResponseLength:(NSUInteger)expectedResponseLength;
 
-#pragma mark - Sending requests synchronously
+// MARK: - Sending requests synchronously
 - (nullable NSError *)sendSynchronousRequest:(OCHTTPRequest *)request; //!< Send a request synchronously using the ephermal pipeline and returns the error.
 
 @end
 
-#pragma mark - Action: Upload
+// MARK: - Action: Upload
 @interface OCConnection (Upload)
 - (nullable OCProgress *)uploadFileFromURL:(NSURL *)sourceURL withName:(nullable NSString *)fileName to:(OCItem *)newParentDirectory replacingItem:(nullable OCItem *)replacedItem options:(nullable OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget;
 @end
 
-#pragma mark - SIGNALS
+// MARK: - SIGNALS
 @interface OCConnection (Signals)
 - (void)setSignal:(OCConnectionSignalID)signal on:(BOOL)on;
 - (void)updateSignalsWith:(NSSet <OCConnectionSignalID> *)allSignals;
@@ -265,21 +272,21 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)meetsSignalRequirements:(NSSet<OCConnectionSignalID> *)requiredSignals;
 @end
 
-#pragma mark - SETUP
+// MARK: - SETUP
 @interface OCConnection (Setup)
 
-#pragma mark - Prepare for setup
+// MARK: - Prepare for setup
 - (void)prepareForSetupWithOptions:(nullable NSDictionary<OCConnectionSetupOptionKey, id> *)options completionHandler:(void(^)(OCIssue * _Nullable issue, NSURL * _Nullable suggestedURL, NSArray <OCAuthenticationMethodIdentifier> * _Nullable supportedMethods, NSArray <OCAuthenticationMethodIdentifier> * _Nullable preferredAuthenticationMethods, OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions _Nullable generationOptions))completionHandler; //!< Helps in creation of a valid bookmark during setup. Provides found issues as OCIssue (type: group) that can be accepted or rejected. Individual issues can be used as source for line items.
 
-#pragma mark - Retrieve instances
+// MARK: - Retrieve instances
 - (void)retrieveAvailableInstancesWithOptions:(nullable OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options authenticationMethodIdentifier:(OCAuthenticationMethodIdentifier)authenticationMethodIdentifier authenticationData:(NSData *)authenticationData completionHandler:(void(^)(NSError * _Nullable error, NSArray<OCServerInstance *> * _Nullable availableInstances))completionHandler;
 
 @end
 
-#pragma mark - AUTHENTICATION
+// MARK: - AUTHENTICATION
 @interface OCConnection (Authentication)
 
-#pragma mark - Authentication
+// MARK: - Authentication
 - (void)requestSupportedAuthenticationMethodsWithOptions:(nullable OCAuthenticationMethodDetectionOptions)options completionHandler:(void(^)(NSError * _Nullable error, NSArray <OCAuthenticationMethodIdentifier> * _Nullable supportedMethods))completionHandler; //!< Requests a list of supported authentication methods and returns the result
 
 - (void)generateAuthenticationDataWithMethod:(OCAuthenticationMethodIdentifier)methodIdentifier options:(nullable OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options completionHandler:(void(^)(NSError * _Nullable error, OCAuthenticationMethodIdentifier _Nullable authenticationMethodIdentifier, NSData * _Nullable authenticationData))completionHandler; //!< Uses the OCAuthenticationMethod to generate the authenticationData for storing in the bookmark. It is not directly stored in the bookmark so that an app can decide on its own when to overwrite existing data - or save the result.
@@ -294,18 +301,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-#pragma mark - SHARING
+// MARK: - SHARING
 typedef void(^OCConnectionShareRetrievalCompletionHandler)(NSError * _Nullable error, NSArray<OCShareActionID> * _Nullable allowedPermissionActions, NSArray<OCShareRole *> * _Nullable allowedRoles, NSArray<OCShare *> * _Nullable shares);
 typedef void(^OCConnectionShareCompletionHandler)(NSError * _Nullable error, OCShare * _Nullable share);
 
 @interface OCConnection (Sharing)
 
-#pragma mark - Retrieval
+// MARK: - Retrieval
 - (nullable NSProgress *)retrieveSharesWithScope:(OCShareScope)scope forItem:(nullable OCItem *)item options:(nullable NSDictionary *)options completionHandler:(OCConnectionShareRetrievalCompletionHandler)completionHandler; //!< Retrieves the shares for the given scope and (optional) item.
 
 - (nullable NSProgress *)retrieveShareWithID:(OCShareID)shareID options:(nullable NSDictionary *)options completionHandler:(OCConnectionShareCompletionHandler)completionHandler; //!< Retrieves the share for the given shareID.
 
-#pragma mark - Creation and deletion
+// MARK: - Creation and deletion
 /**
  Creates a new share on the server.
 
@@ -335,7 +342,7 @@ typedef void(^OCConnectionShareCompletionHandler)(NSError * _Nullable error, OCS
  */
 - (nullable OCProgress *)deleteShare:(OCShare *)share resultTarget:(OCEventTarget *)eventTarget;
 
-#pragma mark - Federated share management
+// MARK: - Federated share management
 /**
  Make a decision on whether to allow or reject a request for federated sharing.
 
@@ -346,33 +353,33 @@ typedef void(^OCConnectionShareCompletionHandler)(NSError * _Nullable error, OCS
  */
 - (nullable OCProgress *)makeDecisionOnShare:(OCShare *)share accept:(BOOL)accept resultTarget:(OCEventTarget *)eventTarget;
 
-#pragma mark - Private Link
+// MARK: - Private Link
 - (nullable NSProgress *)retrievePrivateLinkForItem:(OCItem *)item completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable privateLink))completionHandler;
 - (nullable NSProgress *)retrievePathForPrivateLink:(NSURL *)privateLink completionHandler:(void(^)(NSError * _Nullable error, OCLocation * _Nullable location))completionHandler;
 
 @end
 
-#pragma mark - DRIVES
+// MARK: - DRIVES
 typedef void(^OCConnectionDriveCompletionHandler)(NSError * _Nullable error, OCDrive * _Nullable newDrive);
 typedef void(^OCConnectionDriveManagementCompletionHandler)(NSError * _Nullable error);
 
 @interface OCConnection (Drives)
 
-#pragma mark - Creation
+// MARK: - Creation
 - (nullable NSProgress *)createDriveWithName:(NSString *)name description:(nullable NSString *)description quota:(nullable NSNumber *)quotaBytes template:(nullable OCDriveTemplate)templateName completionHandler:(OCConnectionDriveCompletionHandler)completionHandler;
 
-#pragma mark - Disable/Restore/Delete
+// MARK: - Disable/Restore/Delete
 - (nullable NSProgress *)disableDrive:(OCDrive *)drive completionHandler:(OCConnectionDriveManagementCompletionHandler)completionHandler;
 - (nullable NSProgress *)restoreDrive:(OCDrive *)drive completionHandler:(OCConnectionDriveManagementCompletionHandler)completionHandler;
 - (nullable NSProgress *)deleteDrive:(OCDrive *)drive completionHandler:(OCConnectionDriveManagementCompletionHandler)completionHandler;
 
-#pragma mark - Change attributes
+// MARK: - Change attributes
 - (nullable NSProgress *)updateDrive:(OCDrive *)drive properties:(NSDictionary<OCDriveProperty, id> *)updateProperties completionHandler:(OCConnectionDriveCompletionHandler)completionHandler;
 - (nullable NSProgress *)updateDrive:(OCDrive *)drive resourceFor:(OCDriveResource)resource withItem:(nullable OCItem *)item completionHandler:(void(^)(NSError * _Nullable error, OCDrive * _Nullable drive))completionHandler; //!< Updates special items of a drive with the provided item.
 
 @end
 
-#pragma mark - RECIPIENTS
+// MARK: - RECIPIENTS
 typedef void(^OCConnectionRecipientsRetrievalCompletionHandler)(NSError * _Nullable error, NSArray <OCIdentity *> * _Nullable recipients, BOOL finished);
 typedef void(^OCConnectionUserRetrievalCompletionHandler)(NSError * _Nullable error, OCUser * _Nullable user);
 typedef void(^OCConnectionGroupRetrievalCompletionHandler)(NSError * _Nullable error, OCGroup * _Nullable group);
@@ -381,10 +388,10 @@ typedef void(^OCConnectionIdentityObjectsDetailsRetrievalCompletionHandler)(NSEr
 
 @interface OCConnection (Recipients)
 
-#pragma mark - Search
+// MARK: - Search
 - (nullable NSProgress *)retrieveRecipientsForItemType:(OCItemType)itemType ofShareType:(nullable NSArray <OCShareTypeID> *)shareTypes searchTerm:(nullable NSString *)searchTerm maximumNumberOfRecipients:(NSUInteger)maximumNumberOfRecipients completionHandler:(OCConnectionRecipientsRetrievalCompletionHandler)completionHandler;
 
-#pragma mark - Lookup
+// MARK: - Lookup
 - (nullable NSProgress *)retrieveUserForID:(OCUserID)userID completionHandler:(OCConnectionUserRetrievalCompletionHandler)completionHandler; //!< Looks up a user with the server using its ID. GraphAPI / ocis-only
 - (nullable NSProgress *)retrieveGroupForID:(OCGroupID)groupID completionHandler:(OCConnectionGroupRetrievalCompletionHandler)completionHandler; //!< Looks up a group with the server using its ID. GraphAPI / ocis-only
 - (nullable NSProgress *)retrieveDetailsForIdentity:(OCIdentity *)identity completionHandler:(OCConnectionIdentityDetailsRetrievalCompletionHandler)completionHandler; //!< Retrieve full (user|group) details for identity. GraphAPI / ocis-only
@@ -392,59 +399,59 @@ typedef void(^OCConnectionIdentityObjectsDetailsRetrievalCompletionHandler)(NSEr
 
 @end
 
-#pragma mark - USERS
+// MARK: - USERS
 @interface OCConnection (Users)
 
-#pragma mark - User info
+// MARK: - User info
 - (nullable NSProgress *)retrieveLoggedInUserWithCompletionHandler:(void(^)(NSError * _Nullable error, OCUser * _Nullable loggedInUser))completionHandler; //!< Retrieves information on the currently logged in user and returns it via the completion handler
 - (nullable NSProgress *)retrieveLoggedInUserWithRequestCustomization:(nullable void(^)(OCHTTPRequest *request))requestCustomizer completionHandler:(void(^)(NSError * _Nullable error, OCUser * _Nullable loggedInUser))completionHandler; //!< Retrieves information on the currently logged in user and returns it via the completion handler. Allows customization of the request with a block before scheduling.
 
 @end
 
-#pragma mark - AVATARS
+// MARK: - AVATARS
 @interface OCConnection (Avatars)
 
-#pragma mark - Avatars
+// MARK: - Avatars
 - (nullable NSProgress *)retrieveAvatarForUser:(OCUser *)user existingETag:(nullable OCFileETag)eTag withSize:(CGSize)size completionHandler:(void(^)(NSError * _Nullable error, BOOL unchanged, OCAvatar * _Nullable avatar))completionHandler;
 
 @end
 
-#pragma mark - APP PROVIDERS
+// MARK: - APP PROVIDERS
 @interface OCConnection (AppProviders)
 
-#pragma mark - App List
+// MARK: - App List
 - (nullable NSProgress *)retrieveAppProviderListWithCompletionHandler:(void(^)(NSError * _Nullable error, OCAppProvider * _Nullable appProvider))completionHandler;
 
-#pragma mark - Create App Document
+// MARK: - Create App Document
 - (nullable NSProgress *)createAppFileOfType:(OCAppProviderFileType *)appType in:(OCItem *)parentDirectoryItem withName:(NSString *)fileName completionHandler:(void(^)(NSError * _Nullable error, OCFileID _Nullable fileID, OCItem * _Nullable item))completionHandler;
 
-#pragma mark - Open
+// MARK: - Open
 - (nullable NSProgress *)openInApp:(OCItem *)item withApp:(nullable OCAppProviderApp *)app viewMode:(nullable OCAppProviderViewMode)viewMode completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable appURL, OCHTTPMethod _Nullable httpMethod, OCHTTPHeaderFields _Nullable headerFields, OCHTTPRequestParameters _Nullable parameters, NSMutableURLRequest * _Nullable urlRequest))completionHandler;
 
-#pragma mark - Open in Web
+// MARK: - Open in Web
 - (nullable NSProgress *)openInWeb:(OCItem *)item withApp:(nullable OCAppProviderApp *)app completionHandler:(void(^)(NSError * _Nullable error, NSURL * _Nullable webURL))completionHandler;
 
 @end
 
-#pragma mark - TOOLS
+// MARK: - TOOLS
 @interface OCConnection (Tools)
 
-#pragma mark - Endpoints
+// MARK: - Endpoints
 - (nullable NSString *)pathForEndpoint:(OCConnectionEndpointID)endpoint; //!< Returns the path of an endpoint identified by its OCConnectionEndpointID
 - (nullable NSURL *)URLForEndpoint:(OCConnectionEndpointID)endpoint options:(nullable NSDictionary <OCConnectionEndpointURLOption,id> *)options; //!< Returns the URL of an endpoint identified by its OCConnectionEndpointID, allowing additional options (reserved for future use)
 - (nullable NSURL *)URLForEndpointPath:(OCPath)endpointPath withAlternativeURL:(nullable NSURL *)alternativeURL; //!< Returns the URL of the endpoint at the supplied endpointPath
 
-#pragma mark - Base URL Extract
+// MARK: - Base URL Extract
 + (nullable NSURL *)extractBaseURLFromRedirectionTargetURL:(NSURL *)inRedirectionTargetURL originalURL:(NSURL *)inOriginalURL originalBaseURL:(NSURL *)inOriginalBaseURL fallbackToRedirectionTargetURL:(BOOL)fallbackToRedirectionTargetURL;
 - (nullable NSURL *)extractBaseURLFromRedirectionTargetURL:(NSURL *)inRedirectionTargetURL originalURL:(NSURL *)inOriginalURL fallbackToRedirectionTargetURL:(BOOL)fallbackToRedirectionTargetURL;
 
-#pragma mark - Safe upgrades
+// MARK: - Safe upgrades
 + (BOOL)isAlternativeBaseURL:(NSURL *)alternativeBaseURL safeUpgradeForPreviousBaseURL:(NSURL *)baseURL;
 
 
 @end
 
-#pragma mark - PROGRESS REPORTING
+// MARK: - PROGRESS REPORTING
 @interface OCConnection (ProgressReporting)
 
 - (nullable NSProgress *)progressForActionTrackingID:(nullable OCActionTrackingID)trackingID provider:(nullable NSProgress *(^)(NSProgress *progress))progressProvider; //!< Returns the progress for the provided action tracking ID. If none exists yet, creates a new one and passes it to progressProvider (if provided). Only returns nil if no trackingID is provided or the provider returned nil.
@@ -452,13 +459,13 @@ typedef void(^OCConnectionIdentityObjectsDetailsRetrievalCompletionHandler)(NSEr
 
 @end
 
-#pragma mark - COMPATIBILITY
+// MARK: - COMPATIBILITY
 @interface OCConnection (Compatibility)
 
-#pragma mark - Retrieve capabilities
+// MARK: - Retrieve capabilities
 - (nullable NSProgress *)retrieveCapabilitiesWithCompletionHandler:(void(^)(NSError * _Nullable error, OCCapabilities * _Nullable capabilities))completionHandler;
 
-#pragma mark - Version
+// MARK: - Version
 @property(readonly,strong,nullable,nonatomic) NSString *serverVersion; //!< After connecting, the version of the server ("version"), f.ex. "10.0.8.5".
 @property(readonly,strong,nullable,nonatomic) NSString *serverVersionString; //!< After connecting, the version string of the server ("versionstring"), fe.x. "10.0.8", "10.1.0 prealpha"
 - (BOOL)runsServerVersionOrHigher:(NSString *)version; //!< Returns YES if the server runs at least [version].
@@ -469,11 +476,11 @@ typedef void(^OCConnectionIdentityObjectsDetailsRetrievalCompletionHandler)(NSEr
 @property(readonly,strong,nullable,nonatomic) NSString *serverLongProductVersionString; //!< After connecting, a string summarizing the product, edition and version, f.ex. "ownCloud Community 10.0.8.5"
 + (nullable NSString *)serverLongProductVersionStringFromServerStatus:(NSDictionary<NSString *, id> *)serverStatus;
 
-#pragma mark - API Switches
+// MARK: - API Switches
 @property(readonly,nonatomic) BOOL useDriveAPI; //!< Returns YES if the server supports the drive API and it should be used.
 @property(readonly,nonatomic) BOOL isKiteworksServer; //!< Returns YES if the server is a Kiteworks server.
 
-#pragma mark - Checks
+// MARK: - Checks
 - (nullable NSError *)supportsServerVersion:(NSString *)serverVersion product:(NSString *)product longVersion:(NSString *)longVersion allowHiddenVersion:(BOOL)allowHiddenVersion;
 @end
 

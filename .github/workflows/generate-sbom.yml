@@ -1,0 +1,175 @@
+name: Generate/Update SBOM
+# This workflow is triggered on pushes to the repository.
+on:
+  push:
+    branches:
+    - master
+
+# GITHUB_TOKEN only reads (cdxgen's license lookup); the PR is opened with
+# the SBOM App token.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    name: Generate/Update SBOM
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # ref: "master"
+          persist-credentials: false
+          submodules: true
+      - name: Xcode version
+        run: /usr/bin/xcodebuild -version
+      - name: Install cdxgen
+        run: brew install cdxgen
+      - name: Install licensee
+        run: brew install licensee
+      - name: Resolve packages for SDK
+        run: xcodebuild -resolvePackageDependencies -project ownCloudSDK.xcodeproj
+      - name: Build SBOM
+        shell: bash
+        env:
+          # provide GITHUB_TOKEN to prevent traffic shaping while querying license and repo info (via https://github.com/cdxgen/cdxgen/blob/master/docs/ENV.md)
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # Determine the SDK version from Xcode.
+          PROJECT_VERSION=$(xcodebuild \
+            -project ownCloudSDK.xcodeproj \
+            -target ownCloudSDK \
+            -configuration Release \
+            -showBuildSettings -json \
+            | jq -er '
+                .[]
+                | select(.target == "ownCloudSDK")
+                | .buildSettings.MARKETING_VERSION
+                | select(type == "string" and length > 0)
+              ')
+
+          echo "Detected project version: $PROJECT_VERSION"
+
+          FETCH_LICENSE=true cdxgen \
+            --no-include-formulation \
+            --project-name "ownCloudSDK" \
+            --project-version "$PROJECT_VERSION" \
+            -o ./sbom-raw.json \
+            -t swift .
+
+          jq --slurpfile vendored ./tools/generate-sbom/vendored-bom.json '
+            .components = (
+              (.components // []) + ($vendored[0].components // [])
+            )
+          ' ./sbom-raw.json > ./sbom-merged.json
+
+          # Detect the project's license from the local LICENSE file.
+          LICENSE_ID=$(licensee detect ./LICENSE --json | jq -er '
+            [.licenses[].spdx_id]
+            | if length == 1 and
+                 (.[0] | type == "string" and
+                   length > 0 and
+                   . != "NOASSERTION" and
+                   . != "NONE")
+              then .[0]
+              else error("Could not identify a single SPDX license")
+              end
+          ')
+
+          echo "Detected project license: $LICENSE_ID"
+
+          # Correct the root component metadata.
+          LICENSE_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/LICENSE"
+
+          jq --arg license "$LICENSE_ID" --arg url "$LICENSE_URL" '
+            .metadata.component["bom-ref"] as $root
+            | .metadata.component.type = "library"
+            | .metadata.component.licenses = [
+                {license: {id: $license, url: $url}}
+              ]
+            | .metadata.component.externalReferences = (
+                ((.metadata.component.externalReferences // [])
+                  | map(select(.type != "license")))
+                + [{type: "license", url: $url}]
+              )
+            | .components |= map(select(.["bom-ref"] != $root))
+          ' ./sbom-merged.json > ./sbom.json
+
+          # Clean up
+          rm ./sbom-raw.json ./sbom-merged.json
+      - name: Trim and format JSON
+        shell: bash
+        run: |
+          trimAndFormatJSON() {
+            jq 'del(.serialNumber, .metadata.timestamp, .annotations, .components[].tags, .citations)' "$1" >"$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+          addSHA3IUFLicense() {
+            jq '.components[] |= 
+                (if .name == "SHA3IUF" 
+                 then . + {
+                   licenses: [{license: {id: "MIT", "url": "https://github.com/brainhub/SHA3IUF/blob/master/LICENSE"}}],
+                   externalReferences: ([.externalReferences[]?] + 
+                     [{type: "vcs", url: "https://github.com/brainhub/SHA3IUF.git"}]),
+                   type: "library",
+                   version: "fc8504750a5c2174a1874094dd05e6a0d8797753",
+                 } 
+                 else . end)' "$1" >"$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+          addOpenSSLLicense() {
+            jq '
+              .components |= map(
+                if .group == "github.com/krzyzanowskim"
+                   and .name == "OpenSSL"
+                then
+                  .licenses = [{license: {id: "Apache-2.0", "url": "https://github.com/krzyzanowskim/OpenSSL/blob/\(.version)/LICENSE.txt"}}]
+                else . end)' "$1" > "$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+          addRootDependencies() {
+            jq '
+              .metadata.component["bom-ref"] as $root
+              | ([.components[]?["bom-ref"]
+                  | select(. != null and . != $root)]
+                 | unique) as $refs
+              | .dependencies = (
+                  (.dependencies // [])
+                  | if any(.[]; .ref == $root)
+                    then map(
+                      if .ref == $root
+                      then .dependsOn = (
+                        ((.dependsOn // []) + $refs) | unique
+                      )
+                      else .
+                      end
+                    )
+                    else . + [{ref: $root, dependsOn: $refs}]
+                    end
+                )
+            ' "$1" > "$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+          trimAndFormatJSON "sbom.json"
+          addSHA3IUFLicense "sbom.json"
+          addOpenSSLLicense "sbom.json"
+          addRootDependencies "sbom.json"
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.TRANSLATION_APP_ID }}
+          private-key: ${{ secrets.TRANSLATION_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Create or update SBOM PR
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          add-paths: sbom.json
+          token: ${{ steps.app-token.outputs.token }}
+          branch: chore/sbom-update
+          base: master
+          commit-message: "chore: update SBOM"
+          title: "chore: update sbom.json"
+          body: "Automated SBOM update. This pull request is updated on each push to `master` — merging it will close it and a fresh one will be opened on the next change."
+          delete-branch: true
+          sign-commits: true

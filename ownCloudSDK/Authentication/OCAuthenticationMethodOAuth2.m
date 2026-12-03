@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -33,7 +40,7 @@
 #import "OCLockRequest.h"
 #import "NSError+OCNetworkFailure.h"
 
-#pragma mark - Internal OA2 keys
+// MARK: - Internal OA2 keys
 typedef NSString* OA2DictKeyPath;
 static OA2DictKeyPath OA2ExpirationDate		= @"expirationDate";
 static OA2DictKeyPath OA2ExpirationTimePeriod	= @"expirationTimePeriod";
@@ -102,7 +109,7 @@ static Class sBrowserSessionClass;
 // Automatically register
 OCAuthenticationMethodAutoRegister
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (@"authentication-oauth2");
@@ -185,7 +192,7 @@ OCAuthenticationMethodAutoRegister
 	return (self);
 }
 
-#pragma mark - Identification
+// MARK: - Identification
 + (OCAuthenticationMethodType)type
 {
 	return (OCAuthenticationMethodTypeToken);
@@ -201,7 +208,7 @@ OCAuthenticationMethodAutoRegister
 	return (@"OAuth2");
 }
 
-#pragma mark - Subclassing points
+// MARK: - Subclassing points
 - (NSURL *)authorizationEndpointURLForConnection:(OCConnection *)connection options:(OCAuthenticationMethodDetectionOptions)options
 {
 	return ([connection URLForEndpointPath:[self classSettingForOCClassSettingsKey:OCAuthenticationMethodOAuth2AuthorizationEndpoint] withAlternativeURL:options[OCAuthenticationMethodWebFingerAlternativeIDPKey]]);
@@ -279,7 +286,7 @@ OCAuthenticationMethodAutoRegister
 	return ([self classSettingForOCClassSettingsKey:OCAuthenticationMethodOAuth2ClientSecret]);
 }
 
-#pragma mark - Authentication / Deauthentication ("Login / Logout")
+// MARK: - Authentication / Deauthentication ("Login / Logout")
 - (NSDictionary<NSString *, NSString *> *)authorizationHeadersForConnection:(OCConnection *)connection error:(NSError **)outError
 {
 	NSDictionary *authSecret;
@@ -299,7 +306,7 @@ OCAuthenticationMethodAutoRegister
 	return (nil);
 }
 
-#pragma mark - Authentication Method Detection
+// MARK: - Authentication Method Detection
 + (NSArray<OCHTTPRequest *> *)detectionRequestsForConnection:(OCConnection *)connection options:(nullable OCAuthenticationMethodDetectionOptions)options
 {
 	if (OCTypedCast(options[OCAuthenticationMethodSkipWWWAuthenticateChecksKey], NSNumber).boolValue)
@@ -346,7 +353,7 @@ OCAuthenticationMethodAutoRegister
 	[self detectAuthenticationMethodSupportBasedOnWWWAuthenticateMethod:@"Bearer" forConnection:connection withServerResponses:serverResponses completionHandler:completionHandler];
 }
 
-#pragma mark - Authentication Data Access
+// MARK: - Authentication Data Access
 + (NSString *)userNameFromAuthenticationData:(NSData *)authenticationData
 {
 	NSString *userName = nil;
@@ -364,7 +371,7 @@ OCAuthenticationMethodAutoRegister
 	return (userName);
 }
 
-#pragma mark - Generate bookmark authentication data
+// MARK: - Generate bookmark authentication data
 - (NSDictionary<NSString *,NSString *> *)prepareAuthorizationRequestParameters:(NSDictionary<NSString *,NSString *> *)parameters forConnection:(OCConnection *)connection options:(OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options
 {
 	// ** Implementation for OC OAuth2 - commented out because ASWebAuthenticationSession and Safari crash (in Simulator and iOS device - 14.2.1) **
@@ -646,7 +653,7 @@ OCAuthenticationMethodAutoRegister
 	return (authSessionDidStart);
 }
 
-#pragma mark - Authentication Secret Caching
+// MARK: - Authentication Secret Caching
 - (id)loadCachedAuthenticationSecretForConnection:(OCConnection *)connection
 {
 	NSData *authenticationData;
@@ -660,7 +667,7 @@ OCAuthenticationMethodAutoRegister
 	return (nil);
 }
 
-#pragma mark - Wait for authentication
+// MARK: - Wait for authentication
 - (BOOL)canSendAuthenticatedRequestsForConnection:(OCConnection *)connection withAvailabilityHandler:(OCConnectionAuthenticationAvailabilityHandler)availabilityHandler
 {
 	NSDictionary<NSString *, id> *authSecret;
@@ -727,7 +734,7 @@ OCAuthenticationMethodAutoRegister
 	return (NO);
 }
 
-#pragma mark - Handle responses before they are delivered to the request senders
+// MARK: - Handle responses before they are delivered to the request senders
 - (NSError *)handleRequest:(OCHTTPRequest *)request response:(OCHTTPResponse *)response forConnection:(OCConnection *)connection withError:(NSError *)error
 {
 	if ((error = [super handleRequest:request response:response forConnection:connection withError:error]) != nil)
@@ -770,7 +777,7 @@ OCAuthenticationMethodAutoRegister
 	return (error);
 }
 
-#pragma mark - Token management
+// MARK: - Token management
 - (NSDictionary<NSString *, NSString *> *)tokenRefreshParametersForRefreshToken:(NSString *)refreshToken connection:(OCConnection *)connection
 {
 	return (@{

@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -56,7 +63,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]);
 }
 
-#pragma mark - Initializer
+// MARK: - Initializer
 - (instancetype)initWithUploadItem:(OCItem *)uploadItem parentItem:(OCItem *)parentItem filename:(NSString *)filename importFileURL:(NSURL *)importFileURL isTemporaryCopy:(BOOL)isTemporaryCopy options:(NSDictionary<OCCoreOption,id> *)options
 {
 	if ((self = [super initWithItem:uploadItem]) != nil)
@@ -87,7 +94,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (self);
 }
 
-#pragma mark - Action implementation
+// MARK: - Action implementation
 - (void)preflightWithContext:(OCSyncContext *)syncContext
 {
 	OCItem *uploadItem;
@@ -406,7 +413,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resultInstruction);
 }
 
-#pragma mark - Issue resolution
+// MARK: - Issue resolution
 - (OCItem *)_preExistingItem
 {
 	__block OCItem *itemToReplace = nil;
@@ -528,13 +535,13 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	return (resolutionError);
 }
 
-#pragma mark - Restore progress
+// MARK: - Restore progress
 - (OCItem *)itemToRestoreProgressRegistrationFor
 {
 	return (self.localItem);
 }
 
-#pragma mark - Lane tags
+// MARK: - Lane tags
 - (NSSet<OCSyncLaneTag> *)generateLaneTags
 {
 	return ([self generateLaneTagsFromItems:@[
@@ -543,7 +550,7 @@ OCSYNCACTION_REGISTER_ISSUETEMPLATES
 	]]);
 }
 
-#pragma mark - NSCoding
+// MARK: - NSCoding
 - (void)decodeActionData:(NSCoder *)decoder
 {
 	_filename = [decoder decodeObjectOfClass:[NSString class] forKey:@"filename"];

@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -28,7 +35,7 @@
 
 @synthesize bodyData = _bodyData;
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -70,7 +77,7 @@
 	return (request);
 }
 
-#pragma mark - Access
+// MARK: - Access
 - (NSString *)valueForParameter:(NSString *)parameter
 {
 	if (parameter == nil) { return(nil); }
@@ -247,7 +254,7 @@
 	return (hostname);
 }
 
-#pragma mark - Queue scheduling support
+// MARK: - Queue scheduling support
 - (void)prepareForScheduling
 {
 	// Handle parameters and set effective URL
@@ -368,7 +375,7 @@
 	return (newID);
 }
 
-#pragma mark - Cancel support
+// MARK: - Cancel support
 - (void)cancel
 {
 	@synchronized(self)
@@ -380,7 +387,7 @@
 	}
 }
 
-#pragma mark - Description
+// MARK: - Description
 + (NSString *)bodyDescriptionForURL:(NSURL *)url data:(NSData *)data headers:(NSDictionary<NSString *, NSString *> *)headers prefixed:(BOOL)prefixed bodyLength:(NSNumber **)outBodyLengthNumber altTextDescription:(NSString **)outAltTextDescription
 {
 	NSString *contentType = [[headers[OCHTTPHeaderFieldNameContentType] componentsSeparatedByString:@"; "] firstObject];
@@ -629,7 +636,7 @@
 	return ([NSString stringWithFormat:@"<%@: %p, identifier: %@, method: %@, ATID: %@, url: %@, effectiveURL: %@%@%@>", NSStringFromClass(self.class), self, self.identifier, self.method, self.actionTrackingID, self.url, self.effectiveURL, ((self.bodyData != nil) ? [NSString stringWithFormat:@", bodyData=%lu bytes", self.bodyData.length] : @""), ((self.bodyURL != nil) ? [NSString stringWithFormat:@", bodyURL=%@", self.bodyURL.absoluteString] : @"")]);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

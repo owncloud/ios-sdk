@@ -20,7 +20,7 @@
 
 @implementation CoreSharingTests
 
-#pragma mark - Search controller
+// MARK: - Search controller
 - (void)testSearchController
 {
 	XCTestExpectation *expectFileList = [self expectationWithDescription:@"Root dir file list"];
@@ -141,7 +141,7 @@
 	}
 }
 
-#pragma mark - Sharing queries
+// MARK: - Sharing queries
 - (void)testSharingQueriesCreateUpdateAndDelete
 {
 	__block XCTestExpectation *expectFileList = [self expectationWithDescription:@"Expect root dir file list"];
@@ -1046,7 +1046,7 @@
 	[self waitForExpectationsWithTimeout:120.0 handler:nil];
 }
 
-#pragma mark - Private Links
+// MARK: - Private Links
 - (void)_testPrivateLinkCreationAndResolutionWithTestItemSelector:(void(^)(OCConnection *connection, NSArray<OCItem *> *rootItems, void(^completionHandler)(OCItem *item)))testItemSelector
 {
 	XCTestExpectation *expectConnect = [self expectationWithDescription:@"Connected"];
