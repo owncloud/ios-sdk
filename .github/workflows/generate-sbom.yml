@@ -4,7 +4,6 @@ on:
   push:
     branches:
     - master
-    - license-change/*
 
 # GITHUB_TOKEN only reads (cdxgen's license lookup); the PR is opened with
 # the SBOM App token.
