@@ -4,6 +4,7 @@ on:
   push:
     branches:
     - master
+    - license-change/*
 
 # GITHUB_TOKEN only reads (cdxgen's license lookup); the PR is opened with
 # the SBOM App token.
@@ -26,6 +27,8 @@ jobs:
         run: brew install cdxgen
       - name: Install licensee
         run: brew install licensee
+#      - name: Install npm
+#        run: brew install npm
       - name: Resolve packages for SDK
         run: xcodebuild -resolvePackageDependencies -project ownCloudSDK.xcodeproj
       - name: Build SBOM
@@ -92,7 +95,7 @@ jobs:
                 + [{type: "license", url: $url}]
               )
             | .components |= map(select(.["bom-ref"] != $root))
-          ' ./sbom-merged.json > ./sbom.json
+          ' ./sbom-merged.json > ./sbom.cdx.json
 
           # Clean up
           rm ./sbom-raw.json ./sbom-merged.json
@@ -149,10 +152,14 @@ jobs:
             ' "$1" > "$1.tmp"
             mv "$1.tmp" "$1"
           }
-          trimAndFormatJSON "sbom.json"
-          addSHA3IUFLicense "sbom.json"
-          addOpenSSLLicense "sbom.json"
-          addRootDependencies "sbom.json"
+          trimAndFormatJSON "sbom.cdx.json"
+          addSHA3IUFLicense "sbom.cdx.json"
+          addOpenSSLLicense "sbom.cdx.json"
+          addRootDependencies "sbom.cdx.json"
+      - name: Generate SPDX3 version of SBOM
+        shell: bash 
+        run: |
+          cdx-convert -i sbom.cdx.json -o sbom.spdx3.json --format spdx
       - name: Generate GitHub App token
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -164,12 +171,12 @@ jobs:
       - name: Create or update SBOM PR
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
-          add-paths: sbom.json
+          add-paths: sbom.cdx.json, sbom.spdx3.json
           token: ${{ steps.app-token.outputs.token }}
           branch: chore/sbom-update
           base: master
           commit-message: "chore: update SBOM"
-          title: "chore: update sbom.json"
+          title: "chore: update sbom.cdx.json, sbom.spdx3.json"
           body: "Automated SBOM update. This pull request is updated on each push to `master` — merging it will close it and a fresh one will be opened on the next change."
           delete-branch: true
           sign-commits: true

@@ -2,7 +2,7 @@ name: Check licenses
 on:
   pull_request:
   push:
-    branches: [master, fix/*, feature/*, chore/*, license-change/*]
+    branches: [master]
 
 permissions:
   contents: read
