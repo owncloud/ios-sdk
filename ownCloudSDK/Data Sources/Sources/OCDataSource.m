@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -20,6 +27,7 @@
 #import "OCDataSourceSubscription.h"
 #import "OCDataSourceSubscription+Internal.h"
 #import "NSError+OCError.h"
+#import "OCCache.h"
 
 @interface OCDataSource ()
 {
@@ -63,7 +71,7 @@
 	}
 }
 
-#pragma mark - Item retrieval
+// MARK: - Item retrieval
 - (OCDataItemRecord *)recordForItemRef:(OCDataItemReference)itemRef error:(NSError * _Nullable __autoreleasing *)error
 {
 	if (_itemRecordForReferenceProvider != nil)
@@ -90,7 +98,7 @@
 	completionHandler(OCError(OCErrorFeatureNotImplemented), nil);
 }
 
-#pragma mark - Children
+// MARK: - Children
 - (nullable OCDataSource *)dataSourceForChildrenOfItemReference:(OCDataItemReference)itemRef
 {
 	if (_childDataSourceProvider != nil)
@@ -101,7 +109,7 @@
 	return (nil);
 }
 
-#pragma mark - Caching
+// MARK: - Caching
 - (void)cacheItem:(id<OCDataItem>)item forItemRef:(OCDataItemReference)reference
 {
 	if (_cachedItems == nil)
@@ -128,7 +136,7 @@
 	[_cachedItems clearCache];
 }
 
-#pragma mark - Managing subscriptions
+// MARK: - Managing subscriptions
 - (OCDataSourceSubscription *)subscribeWithUpdateHandler:(OCDataSourceSubscriptionUpdateHandler)updateHandler onQueue:(dispatch_queue_t)updateQueue trackDifferences:(BOOL)trackDifferences performInitialUpdate:(BOOL)performInitialUpdate
 {
 	return ([self _subscribeWithUpdateHandler:updateHandler onQueue:updateQueue trackDifferences:trackDifferences performInitialUpdate:performInitialUpdate isInternal:NO]);
@@ -173,7 +181,7 @@
 	}
 }
 
-#pragma mark - Observing subscriptions
+// MARK: - Observing subscriptions
 - (void)setHasSubscriptions:(BOOL)hasSubscriptions
 {
 	@synchronized(_subscriptionObserversByOwner)
@@ -214,7 +222,7 @@
 	}
 }
 
-#pragma mark - Managing content
+// MARK: - Managing content
 - (void)setItemReferences:(nullable NSArray<OCDataItemReference> *)itemRefs updated:(nullable NSSet<OCDataItemReference> *)updatedItemRefs
 {
 	@synchronized (_subscriptions)

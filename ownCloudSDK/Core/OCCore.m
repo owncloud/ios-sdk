@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -127,7 +134,7 @@
 
 @dynamic busyStatusHandler;
 
-#pragma mark - Class settings
+// MARK: - Class settings
 INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 
 + (OCClassSettingsIdentifier)classSettingsIdentifier
@@ -225,7 +232,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	});
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	// Enforce use of designated initializer
@@ -451,13 +458,13 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}
 }
 
-#pragma mark - Managed
+// MARK: - Managed
 - (void)setIsManaged:(BOOL)isManaged
 {
 	_isManaged = isManaged;
 }
 
-#pragma mark - Start / Stop
+// MARK: - Start / Stop
 - (void)startWithCompletionHandler:(nullable OCCompletionHandler)completionHandler
 {
 	OCLogTagName runIDTag = OCLogTagTypedID(@"RunID", _runIdentifier);
@@ -713,7 +720,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Attempt Connect
+// MARK: - Attempt Connect
 - (void)_attemptConnect
 {
 	if (self.connection.authenticationMethod.authenticationDataKnownInvalidDate != nil)
@@ -810,7 +817,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Query
+// MARK: - Query
 - (void)_startItemListTaskForQuery:(OCQuery *)query
 {
 	OCMeasureEventBegin(query, @"core.queue", coreQueueRef, @"Enqueing query item task list start");
@@ -1023,7 +1030,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}
 }
 
-#pragma mark - Tools
+// MARK: - Tools
 - (OCDatabase *)database
 {
 	return (_vault.database);
@@ -1036,13 +1043,13 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Message queue
+// MARK: - Message queue
 - (OCMessageQueue *)messageQueue
 {
 	return (OCMessageQueue.globalQueue);
 }
 
-#pragma mark - Memory configuration
+// MARK: - Memory configuration
 - (void)setMemoryConfiguration:(OCPlatformMemoryConfiguration)memoryConfiguration
 {
 	_memoryConfiguration = memoryConfiguration;
@@ -1050,7 +1057,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	self.vault.resourceManager.memoryConfiguration = memoryConfiguration;
 }
 
-#pragma mark - Inter-Process change notification/handling
+// MARK: - Inter-Process change notification/handling
 - (void)startIPCObservation
 {
 	[_ipNotificationCenter addObserver:self forName:self.bookmark.coreUpdateNotificationName withHandler:^(OCIPNotificationCenter * _Nonnull notificationCenter, OCCore *  _Nonnull core, OCIPCNotificationName  _Nonnull notificationName) {
@@ -1152,7 +1159,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Check for changes by other processes
+// MARK: - Check for changes by other processes
 - (void)_checkForChangesByOtherProcessesAndUpdateQueries
 {
 	// Needs to run in queue
@@ -1263,7 +1270,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Error handling
+// MARK: - Error handling
 - (BOOL)sendError:(NSError *)error issue:(OCIssue *)issue
 {
 	if ((error != nil) || (issue != nil))
@@ -1389,7 +1396,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	_rejectedIssueSignalProvider.state = (rejectedListIsEmpty ? OCCoreConnectionStatusSignalStateTrue : OCCoreConnectionStatusSignalStateFalse);
 }
 
-#pragma mark - Busy handling
+// MARK: - Busy handling
 - (OCCoreBusyStatusHandler)busyStatusHandler
 {
 	return (self.database.sqlDB.busyStatusHandler);
@@ -1400,9 +1407,9 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	self.database.sqlDB.busyStatusHandler = busyStatusHandler;
 }
 
-#pragma mark - ## Commands
+// MARK: - ## Commands
 
-#pragma mark - Progress tracking
+// MARK: - Progress tracking
 - (void)registerProgress:(NSProgress *)progress forItem:(OCItem *)item
 {
 	OCLocalID localID;
@@ -1570,7 +1577,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 }
 
 
-#pragma mark - Item lookup and information
+// MARK: - Item lookup and information
 - (OCCoreItemTracking)trackItemAtLocation:(OCLocation *)location trackingHandler:(void(^)(NSError * _Nullable error, OCItem * _Nullable item, BOOL isInitial))trackingHandler
 {
 	NSObject *trackingObject = [NSObject new];
@@ -1872,7 +1879,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	return (nil);
 }
 
-#pragma mark - Item location & directory lifecycle
+// MARK: - Item location & directory lifecycle
 - (NSURL *)localURLForItem:(OCItem *)item
 {
 	if (item.localRelativePath != nil)
@@ -2048,7 +2055,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	return (error);
 }
 
-#pragma mark - Event target tools
+// MARK: - Event target tools
 - (OCEventTarget *)_eventTargetWithCoreSelector:(SEL)selector userInfo:(NSDictionary *)userInfo ephermalUserInfo:(NSDictionary *)ephermalUserInfo
 {
 	NSMutableDictionary *targetUserInfo = [[NSMutableDictionary alloc] initWithObjectsAndKeys:
@@ -2063,7 +2070,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	return ([OCEventTarget eventTargetWithEventHandlerIdentifier:self.eventHandlerIdentifier userInfo:targetUserInfo ephermalUserInfo:ephermalUserInfo]);
 }
 
-#pragma mark - OCEventHandler methods
+// MARK: - OCEventHandler methods
 - (void)handleEvent:(OCEvent *)event sender:(id)sender
 {
 	dispatch_block_t queueBlock = nil, completionHandler = nil;
@@ -2130,7 +2137,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}
 }
 
-#pragma mark - Item usage
+// MARK: - Item usage
 - (void)registerUsageOfItem:(OCItem *)item completionHandler:(nullable OCCompletionHandler)completionHandler
 {
 	// Do not register item usage updates if the last usage was less than 5 seconds ago
@@ -2174,7 +2181,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Drives
+// MARK: - Drives
 - (BOOL)useDrives
 {
 	return (_connection.useDriveAPI);
@@ -2311,7 +2318,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Indicating activity requiring the core
+// MARK: - Indicating activity requiring the core
 - (void)performInRunningCore:(void(^)(dispatch_block_t completionHandler))activityBlock withDescription:(NSString *)description
 {
 	if ((activityBlock != nil) && (description != nil))
@@ -2328,13 +2335,13 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}
 }
 
-#pragma mark - Schedule work in the core's queue
+// MARK: - Schedule work in the core's queue
 - (void)scheduleInCoreQueue:(dispatch_block_t)block
 {
 	[self queueBlock:block];
 }
 
-#pragma mark - Busy count
+// MARK: - Busy count
 - (void)beginActivity:(NSString *)description
 {
 	OCLogVerbose(@"Beginning activity '%@' ..", description);
@@ -2395,7 +2402,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}];
 }
 
-#pragma mark - Queues
+// MARK: - Queues
 - (void)queueBlock:(dispatch_block_t)block
 {
 	[self queueBlock:block allowInlining:NO];
@@ -2433,7 +2440,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	}
 }
 
-#pragma mark - Progress resolution
+// MARK: - Progress resolution
 - (NSProgress *)resolveProgress:(OCProgress *)progress withContext:(OCProgressResolutionContext)context
 {
 	NSProgress *resolvedProgress = nil;
@@ -2493,7 +2500,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCCore)
 	return (resolvedProgress);
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (void)initialize
 {
 	if (self == [OCCore self])

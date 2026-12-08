@@ -1,0 +1,347 @@
+name: Generate/Update SBOM
+# This workflow is triggered on pushes to the repository.
+# It can also be triggered manually to force SBOM regeneration.
+on:
+  push:
+    branches:
+      - master
+      - feature/*
+      - fix/*
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Regenerate SBOMs even without meaningful changes"
+        type: boolean
+        default: false
+
+# GITHUB_TOKEN only reads (cdxgen's license lookup); the PR is opened with
+# the SBOM App token.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    name: Generate/Update SBOM
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - name: Xcode version
+        run: /usr/bin/xcodebuild -version
+      - name: Install cdxgen
+        run: brew install cdxgen
+      - name: Install licensee
+        run: brew install licensee
+      - name: Resolve packages for SDK
+        run: xcodebuild -resolvePackageDependencies -project ownCloudSDK.xcodeproj
+      - name: Build temporary SBOM
+        shell: bash
+        env:
+          # provide GITHUB_TOKEN to prevent traffic shaping while querying license and repo info (via https://github.com/cdxgen/cdxgen/blob/master/docs/ENV.md)
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # Determine the SDK version from Xcode.
+          PROJECT_VERSION=$(xcodebuild \
+            -project ownCloudSDK.xcodeproj \
+            -target ownCloudSDK \
+            -configuration Release \
+            -showBuildSettings -json \
+            | jq -er '
+                .[]
+                | select(.target == "ownCloudSDK")
+                | .buildSettings.MARKETING_VERSION
+                | select(type == "string" and length > 0)
+              ')
+
+          echo "Detected project version: $PROJECT_VERSION"
+
+          FETCH_LICENSE=true cdxgen \
+            --no-include-formulation \
+            --project-name "ownCloudSDK" \
+            --project-version "$PROJECT_VERSION" \
+            -o ./sbom-raw.json \
+            -t swift .
+
+          # Merge vendored components into the generated SBOM.
+          jq --slurpfile vendored ./tools/generate-sbom/vendored-bom.json '
+            .components = (
+              (.components // []) + ($vendored[0].components // [])
+            )
+          ' ./sbom-raw.json > ./sbom-merged.json
+
+          # Detect the project's license from the local LICENSE file.
+          LICENSE_ID=$(licensee detect ./LICENSE --json | jq -er '
+            [.licenses[].spdx_id]
+            | if length == 1 and
+                 (.[0] | type == "string" and
+                   length > 0 and
+                   . != "NOASSERTION" and
+                   . != "NONE")
+              then .[0]
+              else error("Could not identify a single SPDX license")
+              end
+          ')
+
+          echo "Detected project license: $LICENSE_ID"
+
+          # Correct the root component metadata.
+          LICENSE_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/LICENSE"
+
+          jq --arg license "$LICENSE_ID" --arg url "$LICENSE_URL" --arg sha "$GITHUB_SHA" '
+            .metadata.component["bom-ref"] as $root
+            | .metadata.component.purl =
+                ("pkg:github/owncloud/ios-sdk@" + $sha)
+            | .metadata.component.type = "library"
+            | .metadata.component.supplier = {
+                name: "ownCloud GmbH",
+                url: ["https://owncloud.com/"]
+              }
+            | .metadata.component.licenses = [
+                {license: {id: $license, url: $url}}
+              ]
+            | .metadata.component.externalReferences = (
+                ((.metadata.component.externalReferences // [])
+                  | map(select(.type != "license")))
+                + [{type: "license", url: $url}]
+              )
+            | .components |= map(select(.["bom-ref"] != $root))
+          ' ./sbom-merged.json > ./sbom-tmp.cdx.json
+
+          # Clean up intermediate files.
+          rm -f ./sbom-raw.json ./sbom-merged.json
+
+      - name: Complete SBOM metadata
+        shell: bash
+        run: |
+          addSHA3IUFLicense() {
+            jq '.components[] |= 
+                (if .name == "SHA3IUF" 
+                 then . + {
+                   licenses: [{license: {id: "MIT", "url": "https://github.com/brainhub/SHA3IUF/blob/fc8504750a5c2174a1874094dd05e6a0d8797753/LICENSE"}}],
+                   externalReferences: ([.externalReferences[]?] + 
+                     [{type: "vcs", url: "https://github.com/brainhub/SHA3IUF.git"}]),
+                   type: "library",
+                   version: "fc8504750a5c2174a1874094dd05e6a0d8797753",
+                   purl: "pkg:github/brainhub/sha3iuf@fc8504750a5c2174a1874094dd05e6a0d8797753",
+                   copyright: "Copyright (c) 2020 brainhub",
+                   authors: [{name: "brainhub"}],
+                 } 
+                 else . end)' "$1" >"$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+          addOpenSSLLicense() {
+            jq '
+              .components |= map(
+                if .group == "github.com/krzyzanowskim"
+                   and .name == "OpenSSL"
+                then . + {
+                    licenses: [{license: {id: "Apache-2.0", "url": "https://github.com/krzyzanowskim/OpenSSL/blob/\(.version)/LICENSE.txt"}}],
+                    supplier: {
+                        name: "Marcin Krzyżanowski",
+                        url: ["https://github.com/krzyzanowskim"]
+                    },
+                  }
+                else . end)' "$1" > "$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+          addRootDependencies() {
+            jq '
+              .metadata.component["bom-ref"] as $root
+              | ([.components[]?["bom-ref"]
+                  | select(. != null and . != $root)]
+                 | unique) as $refs
+              | .dependencies = (
+                  (.dependencies // [])
+                  | if any(.[]; .ref == $root)
+                    then map(
+                      if .ref == $root
+                      then .dependsOn = (
+                        ((.dependsOn // []) + $refs) | unique
+                      )
+                      else .
+                      end
+                    )
+                    else . + [{ref: $root, dependsOn: $refs}]
+                    end
+                )
+            ' "$1" > "$1.tmp"
+            mv "$1.tmp" "$1"
+          }
+
+          addSHA3IUFLicense "sbom-tmp.cdx.json"
+          addOpenSSLLicense "sbom-tmp.cdx.json"
+          addRootDependencies "sbom-tmp.cdx.json"
+
+      - name: Compare and update SBOMs
+        id: compare-sbom
+        shell: bash
+        env:
+          FORCE_REFRESH: ${{ inputs.force_refresh || false }}
+        run: |
+          # Remove volatile metadata from comparison copies only.
+          # The published SBOM retains all original metadata.
+          stripForComparison() {
+            jq -eS '
+              del(
+                .serialNumber,
+                .metadata.timestamp,
+                .metadata.tools,
+                .annotations,
+                .components[]?.tags,
+                .citations
+              )
+
+              # Ignore changes to the root component commit SHA.
+              # Otherwise, every commit (including an SBOM update)
+              # would trigger another SBOM update.
+              | if (.metadata.component.purl | type) == "string"
+                then .metadata.component.purl |= sub(
+                  "^pkg:github/owncloud/ios-sdk@[0-9a-fA-F]{40}$";
+                  "pkg:github/owncloud/ios-sdk@SOURCE_REVISION"
+                )
+                else .
+                end
+
+              # Normalize component ordering.
+              | if (.components | type) == "array"
+                then .components |= sort_by(
+                  .["bom-ref"] // .purl // .name
+                )
+                else .
+                end
+
+              # Normalize dependency ordering.
+              | if (.dependencies | type) == "array"
+                then .dependencies |= (
+                  map(
+                    if (.dependsOn | type) == "array"
+                    then .dependsOn |= sort
+                    else .
+                    end
+                    | if (.provides | type) == "array"
+                      then .provides |= sort
+                      else .
+                      end
+                  )
+                  | sort_by(.ref)
+                )
+                else .
+                end
+            ' "$1" > "$2"
+          }
+
+          # Clean up temporary files, including on failure.
+          cleanup() {
+            rm -f \
+              sbom-tmp.cdx.json \
+              sbom-tmp.cdx.json.tmp \
+              sbom-tmp-stripped.cdx.json \
+              sbom-stripped.cdx.json
+          }
+
+          trap cleanup EXIT
+
+          # Generate a stripped comparison copy of the new SBOM.
+          stripForComparison \
+            "sbom-tmp.cdx.json" \
+            "sbom-tmp-stripped.cdx.json"
+
+          CHANGED=false
+
+          if [[ ! -f sbom.cdx.json ]]; then
+            echo "Existing CycloneDX SBOM is missing."
+            CHANGED=true
+          else
+            # Generate a stripped comparison copy of the existing SBOM.
+            stripForComparison \
+              "sbom.cdx.json" \
+              "sbom-stripped.cdx.json"
+
+            # Compare both normalized SBOMs.
+            if cmp -s \
+              sbom-stripped.cdx.json \
+              sbom-tmp-stripped.cdx.json; then
+
+              echo "Normalized CycloneDX SBOMs are identical."
+            else
+              CMP_STATUS=$?
+
+              # cmp returns 1 for differences and >1 for errors.
+              if [[ "$CMP_STATUS" -ne 1 ]]; then
+                echo "Failed to compare SBOMs."
+                exit "$CMP_STATUS"
+              fi
+
+              echo "Meaningful CycloneDX SBOM changes detected."
+
+              # Show the differences in the GitHub Actions log.
+              diff -u \
+                sbom-stripped.cdx.json \
+                sbom-tmp-stripped.cdx.json || true
+
+              CHANGED=true
+            fi
+          fi
+
+          # Regenerate if the SPDX3 SBOM is missing.
+          if [[ ! -f sbom.spdx3.json ]]; then
+            echo "Existing SPDX3 SBOM is missing."
+            CHANGED=true
+          fi
+
+          # Allow manual regeneration regardless of the comparison.
+          if [[ "$FORCE_REFRESH" == "true" ]]; then
+            echo "Forced SBOM refresh requested."
+            CHANGED=true
+          fi
+
+          if [[ "$CHANGED" == "true" ]]; then
+            echo "Updating CycloneDX and SPDX3 SBOMs."
+
+            # Publish the full, unstripped CycloneDX SBOM.
+            mv sbom-tmp.cdx.json sbom.cdx.json
+
+            # Generate SPDX3 from the published CycloneDX SBOM.
+            cdx-convert \
+              -i sbom.cdx.json \
+              -o sbom.spdx3.json \
+              --format spdx
+
+            # Supplement SPDX3 metadata not mapped by cdx-convert.
+            python3 tools/generate-sbom/enrich-spdx3.py
+
+            echo "Both SBOMs have been updated."
+          else
+            echo "No meaningful SBOM changes detected."
+            echo "Keeping both existing SBOMs unchanged."
+          fi
+
+          # Communicate whether the PR steps should run.
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+
+      - name: Generate GitHub App token
+        if: steps.compare-sbom.outputs.changed == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.TRANSLATION_APP_ID }}
+          private-key: ${{ secrets.TRANSLATION_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Create or update SBOM PR
+        if: steps.compare-sbom.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          add-paths: sbom.cdx.json, sbom.spdx3.json
+          token: ${{ steps.app-token.outputs.token }}
+          branch: chore/update-sbom/${{ github.ref_name }}
+          base: ${{ github.ref_name }}
+          commit-message: "chore: update SBOM"
+          title: "chore: update sbom.cdx.json, sbom.spdx3.json"
+          body: "Automated SBOM update. This pull request is created or updated when meaningful SBOM changes are detected."
+          delete-branch: true
+          sign-commits: true
+

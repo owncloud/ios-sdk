@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -67,7 +74,7 @@
 
 @synthesize sqlDB = _sqlDB;
 
-#pragma mark - Initialization
+// MARK: - Initialization
 - (instancetype)initWithURL:(NSURL *)databaseURL
 {
 	if ((self = [self init]) != nil)
@@ -107,7 +114,7 @@
 	return (self);
 }
 
-#pragma mark - Open / Close
+// MARK: - Open / Close
 - (void)openWithCompletionHandler:(OCDatabaseCompletionHandler)completionHandler
 {
 	[_openQueue async:^(dispatch_block_t  _Nonnull openQueueCompletionHandler) {
@@ -228,7 +235,7 @@
 	return (_openCount > 0);
 }
 
-#pragma mark - Transactions
+// MARK: - Transactions
 - (void)performBatchUpdates:(NSError *(^)(OCDatabase *database))updates completionHandler:(OCDatabaseCompletionHandler)completionHandler
 {
 	[self.sqlDB executeTransaction:[OCSQLiteTransaction transactionWithBlock:^NSError *(OCSQLiteDB *db, OCSQLiteTransaction *transaction) {
@@ -246,7 +253,7 @@
 	}]];
 }
 
-#pragma mark - Meta data interface
+// MARK: - Meta data interface
 - (OCDatabaseTimestamp)_timestampForSyncAnchor:(OCSyncAnchor)syncAnchor
 {
 	// Ensure a consistent timestamp for every sync anchor, so that matching for mdTimestamp will also match on the entirety of all included sync anchors, not just parts of it (worst case)
@@ -972,7 +979,7 @@
 	}]];
 }
 
-#pragma mark - Directory Update Job interface
+// MARK: - Directory Update Job interface
 - (void)addDirectoryUpdateJob:(OCCoreDirectoryUpdateJob *)updateJob completionHandler:(OCDatabaseDirectoryUpdateJobCompletionHandler)completionHandler
 {
 	if ((updateJob != nil) && (updateJob.location.path != nil))
@@ -1049,7 +1056,7 @@
 	}
 }
 
-#pragma mark - Sync Lane interface
+// MARK: - Sync Lane interface
 - (void)addSyncLane:(OCSyncLane *)lane completionHandler:(OCDatabaseCompletionHandler)completionHandler
 {
 	NSData *laneData = [NSKeyedArchiver archivedDataWithRootObject:lane];
@@ -1258,7 +1265,7 @@
 	}];
 }
 
-#pragma mark - Sync Journal interface
+// MARK: - Sync Journal interface
 - (void)addSyncRecords:(NSArray <OCSyncRecord *> *)syncRecords completionHandler:(OCDatabaseCompletionHandler)completionHandler
 {
 	NSMutableArray <OCSQLiteQuery *> *queries = [[NSMutableArray alloc] initWithCapacity:syncRecords.count];
@@ -1736,7 +1743,7 @@
 	}]];
 }
 
-#pragma mark - Event interface
+// MARK: - Event interface
 - (void)queueEvent:(OCEvent *)event forSyncRecordID:(OCSyncRecordID)syncRecordID processSession:(OCProcessSession *)processSession completionHandler:(OCDatabaseCompletionHandler)completionHandler
 {
 	NSData *eventData = [event serializedData];
@@ -1962,7 +1969,7 @@
 	return (error);
 }
 
-#pragma mark - Item policy interface
+// MARK: - Item policy interface
 - (void)addItemPolicy:(OCItemPolicy *)itemPolicy completionHandler:(OCDatabaseCompletionHandler)completionHandler
 {
 	NSData *itemPolicyData = [NSKeyedArchiver archivedDataWithRootObject:itemPolicy];
@@ -2059,7 +2066,7 @@
 	}]];
 }
 
-#pragma mark - Integrity / Synchronization primitives
+// MARK: - Integrity / Synchronization primitives
 - (void)retrieveValueForCounter:(OCDatabaseCounterIdentifier)counterIdentifier completionHandler:(void(^)(NSError *error, NSNumber *counterValue))completionHandler
 {
 	[self.sqlDB executeQuery:[OCSQLiteQuery query:@"SELECT value FROM counters WHERE identifier = ?" withParameters:@[ counterIdentifier ] resultHandler:^(OCSQLiteDB *db, NSError *error, OCSQLiteTransaction *transaction, OCSQLiteResultSet *resultSet) {
@@ -2147,7 +2154,7 @@
 	}]];
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"DB"]);

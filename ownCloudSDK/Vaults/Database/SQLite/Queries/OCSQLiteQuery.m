@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -28,7 +35,7 @@
 
 @implementation OCSQLiteQuery
 
-#pragma mark - Queries
+// MARK: - Queries
 + (instancetype)query:(OCSQLiteQueryString)sqlQuery withParameters:(NSArray <id<NSObject>> *)parameters resultHandler:(OCSQLiteDBResultHandler)resultHandler
 {
 	OCSQLiteQuery *query = [self new];
@@ -61,7 +68,7 @@
 	return (query);
 }
 
-#pragma mark - SELECT query builder
+// MARK: - SELECT query builder
 + (instancetype)querySelectingColumns:(NSArray<NSString *> *)columnNames fromTable:(NSString *)tableName where:(NSDictionary <NSString *, id<NSObject>> *)matchValues orderBy:(NSString *)orderBy limit:(NSString *)limit resultHandler:(OCSQLiteDBResultHandler)resultHandler
 {
 	OCSQLiteQuery *query = nil;
@@ -92,7 +99,7 @@
 	return ([self querySelectingColumns:columnNames fromTable:tableName where:matchValues orderBy:nil limit:nil resultHandler:resultHandler]);
 }
 
-#pragma mark - INSERT query builder
+// MARK: - INSERT query builder
 + (instancetype)_queryWith:(NSString *)statement intoTable:(NSString *)tableName rowValues:(NSDictionary <NSString *, id<NSObject>> *)rowValues resultHandler:(OCSQLiteDBInsertionHandler)resultHandler
 {
 	OCSQLiteQuery *query = nil;
@@ -151,7 +158,7 @@
 	return ([self _queryWith:@"INSERT OR REPLACE" intoTable:tableName rowValues:rowValues resultHandler:resultHandler]);
 }
 
-#pragma mark - UPDATE query builder
+// MARK: - UPDATE query builder
 + (instancetype)queryUpdatingRowsWhere:(NSDictionary <NSString *, id<NSObject>> *)matchValues inTable:(NSString *)tableName withRowValues:(NSDictionary <NSString *, id<NSObject>> *)rowValues completionHandler:(OCSQLiteDBCompletionHandler)completionHandler
 {
 	OCSQLiteQuery *query = nil;
@@ -208,7 +215,7 @@
 	return ([self queryUpdatingRowsWhere:((rowID!=nil) ? @{ @"ROWID" : rowID } : nil) inTable:tableName withRowValues:rowValues completionHandler:completionHandler]);
 }
 
-#pragma mark - DELETE query builder
+// MARK: - DELETE query builder
 + (instancetype)queryDeletingRowsWhere:(NSDictionary <NSString *, id<NSObject>> *)matchValues fromTable:(NSString *)tableName completionHandler:(OCSQLiteDBCompletionHandler)completionHandler
 {
 	OCSQLiteQuery *query = nil;
@@ -232,7 +239,7 @@
 	return ([self queryDeletingRowsWhere:((rowID!=nil) ? @{ @"ROWID" : rowID } : nil) fromTable:tableName completionHandler:completionHandler]);
 }
 
-#pragma mark - Tools
+// MARK: - Tools
 + (NSString *)_buildWhereStringForMatchPairs:(NSDictionary <NSString *, id<NSObject>> *)matchValues parameters:(NSMutableArray **)inOutParameters
 {
 	NSMutableString *whereString = nil;
@@ -323,7 +330,7 @@
 	return ((whereString!=nil) ? whereString : @"");
 }
 
-#pragma mark - Statement tracking
+// MARK: - Statement tracking
 - (OCSQLiteStatement *)statement
 {
 	return (_statement);
@@ -334,7 +341,7 @@
 	_statement = statement;
 }
 
-#pragma mark - Cancelation
+// MARK: - Cancelation
 - (BOOL)cancel
 {
 	if (!_cancelled)

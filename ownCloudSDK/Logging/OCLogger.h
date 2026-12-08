@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -92,13 +99,13 @@ typedef BOOL(^OCLogFilter)(OCLogger *logger, OCLogLevel logLevel, NSString * _Nu
 
 @property(class,readonly,strong,nonatomic) OCLogger *sharedLogger;
 
-#pragma mark - Conditions
+// MARK: - Conditions
 + (BOOL)logsForLevel:(OCLogLevel)level;
 
-#pragma mark - Privacy masking
+// MARK: - Privacy masking
 + (nullable id)applyPrivacyMask:(nullable id)object;
 
-#pragma mark - Logging
+// MARK: - Logging
 - (void)appendLogLevel:(OCLogLevel)logLevel force:(BOOL)force forceSyncWrite:(BOOL)forceSyncWrite functionName:(NSString *)functionName file:(NSString *)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags message:(NSString *)formatString arguments:(va_list)args NS_FORMAT_FUNCTION(8,0);
 - (void)appendLogLevel:(OCLogLevel)logLevel force:(BOOL)force forceSyncWrite:(BOOL)forceSyncWrite functionName:(nullable NSString *)functionName file:(nullable NSString *)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags message:(NSString *)formatString, ... NS_FORMAT_FUNCTION(8,9);
 
@@ -107,23 +114,23 @@ typedef BOOL(^OCLogFilter)(OCLogger *logger, OCLogLevel logLevel, NSString * _Nu
 
 - (void)rawAppendLogLevel:(OCLogLevel)logLevel functionName:(NSString * _Nullable)functionName file:(NSString * _Nullable)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags logMessage:(NSString *)logMessage threadID:(uint64_t)threadID timestamp:(NSDate *)timestamp forceSyncWrite:(BOOL)forceSyncWrite;
 
-#pragma mark - Sources
+// MARK: - Sources
 - (void)addSource:(OCLogSource *)logSource;
 - (void)removeSource:(OCLogSource *)logSource;
 
-#pragma mark - Filters
+// MARK: - Filters
 - (void)addFilter:(OCLogFilter)filter;
 
-#pragma mark - Writers
+// MARK: - Writers
 - (void)addWriter:(OCLogWriter *)logWriter; //!< Adds a writer and opens it
 - (nullable OCLogWriter *)writerWithIdentifier:(OCLogComponentIdentifier)identifier;
 - (void)pauseWritersWithIntermittentBlock:(dispatch_block_t)intermittentBlock; //!< Pauses log writing: closes all writers, executes intermittentBlock, opens all writers, resumes logging
 
-#pragma mark - Toggles
+// MARK: - Toggles
 - (void)addToggle:(OCLogToggle *)logToggle; //!< Adds a toggle
 - (BOOL)isToggleEnabled:(OCLogComponentIdentifier)toggleIdentifier; //!< Returns YES if the toggle is enabled, NO otherwise
 
-#pragma mark - Log intro
+// MARK: - Log intro
 - (NSString *)logIntro; //!< Introductory lines to start logging (and new log files) with. Allows for app-side injection of additions via OCLogger OCLogAdditionalIntro conformance.
 
 @end

@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -204,7 +211,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (nullable NSString *)localizedNameForProperty:(OCItemPropertyName)propertyName;
 
-#pragma mark - Sync record tools
+// MARK: - Sync record tools
 - (void)addSyncRecordID:(OCSyncRecordID)syncRecordID activity:(OCItemSyncActivity)activity;
 - (void)removeSyncRecordID:(OCSyncRecordID)syncRecordID activity:(OCItemSyncActivity)activity;
 - (NSUInteger)countOfSyncRecordsWithSyncActivity:(OCItemSyncActivity)activity;
@@ -215,19 +222,19 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)clearLocalCopyProperties;
 
-#pragma mark - Local attribute access
+// MARK: - Local attribute access
 - (nullable id)valueForLocalAttribute:(OCLocalAttribute)localAttribute;
 - (void)setValue:(nullable id)value forLocalAttribute:(OCLocalAttribute)localAttribute;
 
-#pragma mark - File tools
+// MARK: - File tools
 - (nullable OCFile *)fileWithCore:(OCCore *)core; //!< OCFile instance generated from the data in the OCItem. Returns nil if the item doesn't reference a local file. To test local availability of a file, use -[OCCore localCopyOfItem:] instead of this method.
 
-#pragma mark - Version seed
+// MARK: - Version seed
 - (void)regenerateSeed; //!< Regenerates the seed from scratch.
 - (void)updateSeed; //!< Update the seed based on its own seed.
 - (void)updateSeedFrom:(OCItemVersionSeed)previousVersionSeed; //!< Updates the item's .versionSeed from another item's .versionSeed
 
-#pragma mark - Serialization tools
+// MARK: - Serialization tools
 + (nullable instancetype)itemFromSerializedData:(NSData *)serializedData;
 - (nullable NSData *)serializedData;
 

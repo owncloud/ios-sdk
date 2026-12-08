@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -24,7 +31,7 @@
 #import "OCHTTPRequest+JSON.h"
 #import "NSError+OCError.h"
 
-#pragma mark - Internal OA2 keys
+// MARK: - Internal OA2 keys
 typedef NSString* OIDCDictKeyPath;
 static OIDCDictKeyPath OIDCKeyPathClientRegistrationResponseSerialized	= @"clientRegistrationResponseSerialized";
 static OIDCDictKeyPath OIDCKeyPathClientRegistrationEndpointURL 	= @"clientRegistrationEndpointURL";
@@ -43,7 +50,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	NSString *_clientSecret;
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (void)load
 {
 	// Automatically register
@@ -90,7 +97,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	}];
 }
 
-#pragma mark - Identification
+// MARK: - Identification
 + (OCAuthenticationMethodType)type
 {
 	return (OCAuthenticationMethodTypeToken);
@@ -106,7 +113,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	return (@"OpenID Connect");
 }
 
-#pragma mark - OAuth2 extensions
+// MARK: - OAuth2 extensions
 - (NSURL *)authorizationEndpointURLForConnection:(OCConnection *)connection options:(OCAuthenticationMethodDetectionOptions)options
 {
 	NSString *authorizationEndpointURLString;
@@ -289,7 +296,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	return ([self classSettingForOCClassSettingsKey:OCAuthenticationMethodOpenIDConnectPrompt]);
 }
 
-#pragma mark - Dynamic Client Registration
+// MARK: - Dynamic Client Registration
 - (void)registerClientWithRegistrationEndpointURL:(NSURL *)registrationEndpointURL connection:(OCConnection *)connection completionHandler:(void(^)(NSError *error))completionHandler
 {
 	NSError *error = nil;
@@ -613,7 +620,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	_clientSecret = nil;
 }
 
-#pragma mark - Authentication Method Detection
+// MARK: - Authentication Method Detection
 + (NSURL *)_openIDConfigurationURLForConnection:(OCConnection *)connection options:(nullable OCAuthenticationMethodDetectionOptions)options
 {
 	OCAuthenticationMethodDetectionOptions detectionOptions = @{ OCConnectionEndpointURLOptionWellKnownSubPath : @"openid-configuration" };
@@ -730,7 +737,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	}
 }
 
-#pragma mark - Requests
+// MARK: - Requests
 - (void)sendTokenRequestToConnection:(OCConnection *)connection withParameters:(NSDictionary<NSString*,NSString*> *)parameters options:(nullable OCAuthenticationMethodDetectionOptions)options requestType:(OCAuthenticationOAuth2TokenRequestType)requestType completionHandler:(void(^)(NSError *error, NSDictionary *jsonResponseDict, NSData *authenticationData))completionHandler
 {
 	[super sendTokenRequestToConnection:connection withParameters:parameters options:options requestType:requestType completionHandler:^(NSError *error, NSDictionary *jsonResponseDict, NSData *authenticationData) {
@@ -769,7 +776,7 @@ static OIDCDictKeyPath OIDCKeyPathClientSecret				= @"clientRegistrationClientSe
 	return ([super sendClientIDAndSecretInPOSTBodyForConnection:connection]);
 }
 
-#pragma mark - Generate bookmark authentication data
+// MARK: - Generate bookmark authentication data
 - (NSDictionary<NSString *,NSString *> *)prepareAuthorizationRequestParameters:(NSDictionary<NSString *,NSString *> *)parameters forConnection:(OCConnection *)connection options:(OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options
 {
 	NSString *username;

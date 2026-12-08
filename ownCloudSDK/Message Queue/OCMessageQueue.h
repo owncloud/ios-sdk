@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2020, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -46,34 +53,34 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong,nonatomic,readonly) NSArray<OCMessage *> *messages; //!< Messages in the queue
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithStorage:(nullable OCKeyValueStore *)storage;
 
-#pragma mark - Queue
+// MARK: - Queue
 - (void)enqueue:(OCMessage *)message; //!< Adds a message and submits it to handling - takes care of avoiding duplicates based on UUID
 - (void)dequeue:(OCMessage *)message; //!< Removes a message from the queue, cancelling presentation if its already presented
 - (void)dequeueAllMessagesForBookmarkUUID:(OCBookmarkUUID)bookmarkUUID; //!< Removes all messages from the queue targeted at bookmarkUUID.
 
 - (nullable OCMessage *)messageWithUUID:(OCMessageUUID)messageUUID; //!< Retrieves the message with the given UUID
 
-#pragma mark - Queue Handling
+// MARK: - Queue Handling
 - (void)setNeedsMessageHandling; //!< Triggers presentation and response handling
 
-#pragma mark - Issue resolution
+// MARK: - Issue resolution
 - (void)resolveIssuesForError:(NSError *)error forBookmarkUUID:(OCBookmarkUUID)bookmarkUUID; //!< Auto-resolves those issue messages where choices can be automatically picked following the resolution of an error
 - (void)resolveMessage:(OCMessage *)message withChoice:(OCMessageChoice *)choice; //!< Signals resolution of an issue message with a given choice
 
-#pragma mark - Presentation
+// MARK: - Presentation
 - (void)addPresenter:(OCMessagePresenter *)presenter NS_SWIFT_NAME(add(presenter:));
 - (void)removePresenter:(OCMessagePresenter *)presenter  NS_SWIFT_NAME(remove(presenter:));
 
 - (void)present:(OCMessage *)message withPresenter:(OCMessagePresenter *)presenter;
 
-#pragma mark - Auto resolver
+// MARK: - Auto resolver
 - (void)addAutoResolver:(id<OCMessageAutoResolver>)autoResolver NS_SWIFT_NAME(add(autoResolver:)); //!< Adds a response handler, but only keeps a weak reference.
 - (void)removeAutoResolver:(id<OCMessageAutoResolver>)autoResolver NS_SWIFT_NAME(remove(autoResolver:)); //!< Removes a response handler.
 
-#pragma mark - Response handling
+// MARK: - Response handling
 - (void)addResponseHandler:(id<OCMessageResponseHandler>)responseHandler NS_SWIFT_NAME(add(responseHandler:)); //!< Adds a response handler, but only keeps a weak reference.
 - (void)removeResponseHandler:(id<OCMessageResponseHandler>)responseHandler NS_SWIFT_NAME(remove(responseHandler:)); //!< Removes a response handler.
 
