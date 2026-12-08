@@ -1,0 +1,202 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "swift"
+        },
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.9.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.9.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "component": {
+      "group": "",
+      "name": "ownCloudSDK",
+      "version": "13.0",
+      "type": "library",
+      "bom-ref": "pkg:application/ownCloudSDK@13.0",
+      "purl": "pkg:application/ownCloudSDK@13.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://github.com/owncloud/ios-sdk/blob/license-change/apache-2.0/LICENSE"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "https://github.com/owncloud/ios-sdk/blob/license-change/apache-2.0/LICENSE"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "github.com/krzyzanowskim"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\\nownCloudSDK/External/SHA3IUF/Package.swift"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "swift"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "github.com/krzyzanowskim",
+      "name": "OpenSSL",
+      "version": "3.6.5000",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://github.com/krzyzanowskim/OpenSSL/blob/3.6.5000/LICENSE.txt"
+          }
+        }
+      ],
+      "purl": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/krzyzanowskim/OpenSSL.git"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+              }
+            ],
+            "concludedValue": "ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          }
+        ]
+      }
+    },
+    {
+      "group": "",
+      "name": "SHA3IUF",
+      "version": "fc8504750a5c2174a1874094dd05e6a0d8797753",
+      "type": "library",
+      "bom-ref": "SHA3IUF",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "ownCloudSDK/External/SHA3IUF/Package.swift"
+        },
+        {
+          "name": "internal:SrcPath",
+          "value": "/Users/runner/work/ios-sdk/ios-sdk/ownCloudSDK/External/SHA3IUF"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://github.com/brainhub/SHA3IUF/blob/master/LICENSE"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/brainhub/SHA3IUF.git"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ISRunLoopThread",
+      "version": "9fa9055b6ade900f1f21",
+      "purl": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "bom-ref": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "copyright": "Copyright (c) 2014 Felix Schwarz. IOSPIRIT GmbH.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21"
+        },
+        {
+          "type": "license",
+          "url": "ownCloudSDK/External/ISRunLoopThread/ISRunLoopThread.LICENSE"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ownCloudSDK/External/ISRunLoopThread"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "SHA3IUF",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:application/ownCloudSDK@13.0",
+      "dependsOn": [
+        "SHA3IUF",
+        "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+        "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000"
+      ]
+    }
+  ]
+}
