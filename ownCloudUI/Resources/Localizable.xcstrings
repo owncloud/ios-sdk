@@ -108,7 +108,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auto-accepted."
+            "value" : "Automatiskt godkänd."
           }
         },
         "th-TH" : {
@@ -240,7 +240,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Business category"
+            "value" : "Företagskategori"
           }
         },
         "th-TH" : {
@@ -370,7 +370,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate chain"
+            "value" : "Certifikatkedja"
           }
         },
         "th-TH" : {
@@ -500,7 +500,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate Details"
+            "value" : "Certifikatdetaljer"
           }
         },
         "th-TH" : {
@@ -630,7 +630,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate has issues."
+            "value" : "Certifikatet har problem."
           }
         },
         "th-TH" : {
@@ -761,7 +761,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Common name"
+            "value" : "Gemensamt namn"
           }
         },
         "th-TH" : {
@@ -892,7 +892,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Country"
+            "value" : "Land"
           }
         },
         "th-TH" : {
@@ -1022,7 +1022,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extensions"
+            "value" : "Tillägg"
           }
         },
         "th-TH" : {
@@ -1152,7 +1152,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fingerprints"
+            "value" : "Fingeravtryck"
           }
         },
         "th-TH" : {
@@ -1282,7 +1282,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide ±"
+            "value" : "Dölj ±"
           }
         },
         "th-TH" : {
@@ -1412,7 +1412,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hostname"
+            "value" : "Värdnamn"
           }
         },
         "th-TH" : {
@@ -1542,7 +1542,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intermediate Certificate"
+            "value" : "Mellanliggande certifikat"
           }
         },
         "th-TH" : {
@@ -1672,7 +1672,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Issuer"
+            "value" : "Utfärdare"
           }
         },
         "th-TH" : {
@@ -1803,7 +1803,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jurisdiction country"
+            "value" : "Jurisdiktionens land"
           }
         },
         "th-TH" : {
@@ -1934,7 +1934,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jurisdiction locality"
+            "value" : "Jurisdiktionens ort"
           }
         },
         "th-TH" : {
@@ -2065,7 +2065,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jurisdiction state or province"
+            "value" : "Jurisdiktionens delstat eller provins"
           }
         },
         "th-TH" : {
@@ -2196,7 +2196,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Key bytes"
+            "value" : "Nyckelbyte"
           }
         },
         "th-TH" : {
@@ -2327,7 +2327,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Key exponent"
+            "value" : "Nyckelexponent"
           }
         },
         "th-TH" : {
@@ -2589,7 +2589,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Key size (bits)"
+            "value" : "Nyckelstorlek (bitar)"
           }
         },
         "th-TH" : {
@@ -2720,7 +2720,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Locality"
+            "value" : "Ort"
           }
         },
         "th-TH" : {
@@ -2850,7 +2850,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No issues found."
+            "value" : "Inga problem hittades."
           }
         },
         "th-TH" : {
@@ -2981,7 +2981,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Organization Unit"
+            "value" : "Organisationsenhet"
           }
         },
         "th-TH" : {
@@ -3112,7 +3112,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Organization"
+            "value" : "Organisation"
           }
         },
         "th-TH" : {
@@ -3242,7 +3242,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Public Key"
+            "value" : "Offentlig nyckel"
           }
         },
         "th-TH" : {
@@ -3372,7 +3372,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reason"
+            "value" : "Orsak"
           }
         },
         "th-TH" : {
@@ -3502,7 +3502,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Root Certificate"
+            "value" : "Rotcertifikat"
           }
         },
         "th-TH" : {
@@ -3633,7 +3633,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serial Number"
+            "value" : "Serienummer"
           }
         },
         "th-TH" : {
@@ -3764,7 +3764,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show ±"
+            "value" : "Visa ±"
           }
         },
         "th-TH" : {
@@ -3895,7 +3895,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signature Algorithm"
+            "value" : "Signaturalgoritm"
           }
         },
         "th-TH" : {
@@ -4026,7 +4026,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "State or province"
+            "value" : "Delstat eller provins"
           }
         },
         "th-TH" : {
@@ -4157,7 +4157,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Subject"
+            "value" : "Ämne"
           }
         },
         "th-TH" : {
@@ -4287,7 +4287,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "User-accepted."
+            "value" : "Godkänd av användaren."
           }
         },
         "th-TH" : {
@@ -4417,7 +4417,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "User-rejected."
+            "value" : "Avvisad av användaren."
           }
         },
         "th-TH" : {
@@ -4547,7 +4547,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Validating…"
+            "value" : "Validerar…"
           }
         },
         "th-TH" : {
@@ -4677,7 +4677,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Validation Error"
+            "value" : "Valideringsfel"
           }
         },
         "th-TH" : {
@@ -4807,7 +4807,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Validation Status"
+            "value" : "Valideringsstatus"
           }
         },
         "th-TH" : {
@@ -4938,7 +4938,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valid from"
+            "value" : "Giltigt från"
           }
         },
         "th-TH" : {
@@ -5069,7 +5069,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valid until"
+            "value" : "Giltigt till"
           }
         },
         "th-TH" : {
