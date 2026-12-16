@@ -108,7 +108,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" has been modified locally"
+            "value" : "”%@” har ändrats lokalt"
           }
         },
         "th-TH" : {
@@ -239,7 +239,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" metadata for %@ couldn't be updated"
+            "value" : "Det gick inte att uppdatera metadata för ”%@” för %@"
           }
         },
         "th-TH" : {
@@ -369,7 +369,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" was modified locally before the download completed."
+            "value" : "”%@” ändrades lokalt innan hämtningen var klar."
           }
         },
         "th-TH" : {
@@ -499,7 +499,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "{{itemName}} can't be copied into itself."
+            "value" : "{{itemName}} kan inte kopieras till sig självt."
           }
         },
         "th-TH" : {
@@ -629,7 +629,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "{{itemName}} can't be moved into itself."
+            "value" : "{{itemName}} kan inte flyttas till sig självt."
           }
         },
         "th-TH" : {
@@ -760,7 +760,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "{{itemName}} is currently processed on the server and can't be downloaded until it finishes processing."
+            "value" : "{{itemName}} bearbetas för närvarande på servern och kan inte hämtas förrän bearbetningen är klar."
           }
         },
         "th-TH" : {
@@ -1153,7 +1153,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ already exists"
+            "value" : "%@ finns redan"
           }
         },
         "th-TH" : {
@@ -1283,7 +1283,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ can't be copied to %@."
+            "value" : "%@ kan inte kopieras till %@."
           }
         },
         "th-TH" : {
@@ -1413,7 +1413,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ can't be moved to %@."
+            "value" : "%@ kan inte flyttas till %@."
           }
         },
         "th-TH" : {
@@ -1543,7 +1543,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ couldn't be renamed to %@."
+            "value" : "Det gick inte att byta namn på %@ till %@."
           }
         },
         "th-TH" : {
@@ -1674,7 +1674,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ changed on the server. Really delete it?"
+            "value" : "%@ ändrades på servern. Vill du verkligen ta bort det?"
           }
         },
         "th-TH" : {
@@ -1804,7 +1804,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ couldn't be deleted"
+            "value" : "Det gick inte att ta bort %@"
           }
         },
         "th-TH" : {
@@ -1934,7 +1934,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ couldn't be renamed to %2$@."
+            "value" : "Det gick inte att byta namn på %1$@ till %2$@."
           }
         },
         "th-TH" : {
@@ -2064,7 +2064,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ has changed on the server since you requested its deletion."
+            "value" : "%@ har ändrats på servern sedan du begärde att det skulle tas bort."
           }
         },
         "th-TH" : {
@@ -2194,7 +2194,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ not found"
+            "value" : "%@ hittades inte"
           }
         },
         "th-TH" : {
@@ -2324,7 +2324,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ wasn't found at %@."
+            "value" : "%@ hittades inte på %@"
           }
         },
         "th-TH" : {
@@ -2454,7 +2454,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lu files in %lu folders"
+            "value" : "%lu filer i %lu mappar"
           }
         },
         "th-TH" : {
@@ -2584,7 +2584,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A modified, unsynchronized version of \"%@\" is present on your device. Downloading the file from the server will overwrite it and modifications be lost."
+            "value" : "En ändrad version av ”%@” som inte har synkroniserats finns på enheten. Om du hämtar filen från servern skrivs den över och ändringarna går förlorade."
           }
         },
         "th-TH" : {
@@ -2716,7 +2716,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A newer version already exists."
+            "value" : "En nyare version finns redan."
           }
         },
         "th-TH" : {
@@ -2848,7 +2848,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A running operation prevents execution."
+            "value" : "En pågående åtgärd förhindrar körning."
           }
         },
         "th-TH" : {
@@ -2978,7 +2978,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accepting share…"
+            "value" : "Accepterar delning…"
           }
         },
         "th-TH" : {
@@ -3238,7 +3238,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Action ID"
+            "value" : "Åtgärds-ID"
           }
         },
         "th-TH" : {
@@ -3369,7 +3369,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow cellular access"
+            "value" : "Tillåt mobilanslutning"
           }
         },
         "th-TH" : {
@@ -3499,7 +3499,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An error occured trying to validate the certificate for %@."
+            "value" : "Ett fel inträffade vid valideringen av certifikatet för %@."
           }
         },
         "th-TH" : {
@@ -3629,7 +3629,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An exception occured attempting to perform an action (\"%@\"). The action has been removed from the sync queue and may not have completed. If logging is enabled, the exception has been logged."
+            "value" : "Ett undantag inträffade när åtgärden (”%@”) skulle utföras. Åtgärden har tagits bort från synkroniseringskön och kanske inte slutfördes. Om loggning är aktiverad har undantaget loggats."
           }
         },
         "th-TH" : {
@@ -3761,7 +3761,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An exception occured."
+            "value" : "Ett undantag inträffade."
           }
         },
         "th-TH" : {
@@ -3893,7 +3893,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An operation failed due to outdated cache information."
+            "value" : "En åtgärd misslyckades på grund av inaktuell information i cachen."
           }
         },
         "th-TH" : {
@@ -4024,7 +4024,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Another item named %@ already exists in %@."
+            "value" : "Ett annat objekt med namnet %@ finns redan i %@."
           }
         },
         "th-TH" : {
@@ -4156,7 +4156,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Another item policy of the same kind already includes the item, making the addition of this item policy redundant."
+            "value" : "En annan objektpolicy av samma typ omfattar redan objektet, så den här policyn behövs inte."
           }
         },
         "th-TH" : {
@@ -4286,7 +4286,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Another version of %1$@ already exists in %2$@."
+            "value" : "En annan version av %1$@ finns redan i %2$@."
           }
         },
         "th-TH" : {
@@ -4418,7 +4418,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At least {{min}} {{characterType}}"
+            "value" : "Minst {{min}} {{characterType}}"
           }
         },
         "th-TH" : {
@@ -4550,7 +4550,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At least {{min}} special characters: {{specialCharacters}}"
+            "value" : "Minst {{min}} specialtecken: {{specialCharacters}}"
           }
         },
         "th-TH" : {
@@ -4682,7 +4682,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At most {{byteLength}} bytes."
+            "value" : "Högst {{byteLength}} byte."
           }
         },
         "th-TH" : {
@@ -4814,7 +4814,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At most {{max}} {{characterType}}"
+            "value" : "Högst {{max}} {{characterType}}"
           }
         },
         "th-TH" : {
@@ -4944,7 +4944,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auth Data"
+            "value" : "Autentiseringsdata"
           }
         },
         "th-TH" : {
@@ -5074,7 +5074,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auth Method"
+            "value" : "Autentiseringsmetod"
           }
         },
         "th-TH" : {
@@ -5204,7 +5204,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auth Validation Date"
+            "value" : "Valideringsdatum för autentisering"
           }
         },
         "th-TH" : {
@@ -5334,7 +5334,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authenticating…"
+            "value" : "Autentiserar…"
           }
         },
         "th-TH" : {
@@ -5466,7 +5466,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authentication method not allowed. Re-authentication needed."
+            "value" : "Autentiseringsmetoden är inte tillåten. Autentisera dig igen."
           }
         },
         "th-TH" : {
@@ -5598,7 +5598,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authentication method unknown."
+            "value" : "Okänd autentiseringsmetod."
           }
         },
         "th-TH" : {
@@ -5730,7 +5730,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authorization failed because data was missing from the secret data for the authentication method."
+            "value" : "Auktoriseringen misslyckades eftersom data saknades i de hemliga uppgifterna för autentiseringsmetoden."
           }
         },
         "th-TH" : {
@@ -5862,7 +5862,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authorization failed because no authorization data was set for the authentication method."
+            "value" : "Auktoriseringen misslyckades eftersom inga auktoriseringsdata angetts för autentiseringsmetoden."
           }
         },
         "th-TH" : {
@@ -5994,7 +5994,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authorization failed because the server returned a redirect. Authorization may be successful when retried with the redirect URL."
+            "value" : "Auktoriseringen misslyckades eftersom servern returnerade en omdirigering. Försök igen med omdirigeringens webbadress."
           }
         },
         "th-TH" : {
@@ -6126,7 +6126,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authorization failed."
+            "value" : "Auktoriseringen misslyckades."
           }
         },
         "th-TH" : {
@@ -6258,7 +6258,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authorization needs to be retried."
+            "value" : "Auktoriseringen måste göras om."
           }
         },
         "th-TH" : {
@@ -6390,7 +6390,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authorization was cancelled by the user."
+            "value" : "Auktoriseringen avbröts av användaren."
           }
         },
         "th-TH" : {
@@ -6521,7 +6521,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Available Offline"
+            "value" : "Tillgänglig offline"
           }
         },
         "th-TH" : {
@@ -6653,7 +6653,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Between {{min}} and {{max}} {{characterType}}"
+            "value" : "Mellan {{min}} och {{max}} {{characterType}}"
           }
         },
         "th-TH" : {
@@ -6785,7 +6785,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bookmark created with a newer app version. Please update the app."
+            "value" : "Bokmärket skapades med en nyare appversion. Uppdatera appen."
           }
         },
         "th-TH" : {
@@ -6915,7 +6915,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can edit"
+            "value" : "Kan redigera"
           }
         },
         "th-TH" : {
@@ -7045,7 +7045,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can upload"
+            "value" : "Kan ladda upp"
           }
         },
         "th-TH" : {
@@ -7175,7 +7175,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can view"
+            "value" : "Kan visa"
           }
         },
         "th-TH" : {
@@ -7305,7 +7305,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can't build custom scheme URL from %@."
+            "value" : "Det gick inte att skapa en webbadress med eget schema från %@."
           }
         },
         "th-TH" : {
@@ -7437,7 +7437,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can't open authorization URL with custom scheme."
+            "value" : "Det gick inte att öppna auktoriseringsadressen med eget schema."
           }
         },
         "th-TH" : {
@@ -7568,7 +7568,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can't open custom scheme URL %@."
+            "value" : "Det gick inte att öppna webbadressen %@ med eget schema."
           }
         },
         "th-TH" : {
@@ -7698,7 +7698,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancel"
+            "value" : "Avbryt"
           }
         },
         "th-TH" : {
@@ -7828,7 +7828,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate"
+            "value" : "Certifikat"
           }
         },
         "th-TH" : {
@@ -7959,7 +7959,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate changed"
+            "value" : "Certifikatet har ändrats"
           }
         },
         "th-TH" : {
@@ -8089,7 +8089,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate Date"
+            "value" : "Certifikatdatum"
           }
         },
         "th-TH" : {
@@ -8219,7 +8219,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate for %@ passed validation."
+            "value" : "Certifikatet för %@ godkändes vid valideringen."
           }
         },
         "th-TH" : {
@@ -8349,7 +8349,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificates"
+            "value" : "Certifikat"
           }
         },
         "th-TH" : {
@@ -8480,7 +8480,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "characters"
+            "value" : "tecken"
           }
         },
         "th-TH" : {
@@ -8610,7 +8610,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Class"
+            "value" : "Klass"
           }
         },
         "th-TH" : {
@@ -8742,7 +8742,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Client registration failed."
+            "value" : "Klientregistreringen misslyckades."
           }
         },
         "th-TH" : {
@@ -8872,7 +8872,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Closing vault…"
+            "value" : "Stänger valvet…"
           }
         },
         "th-TH" : {
@@ -9002,7 +9002,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connected"
+            "value" : "Ansluten"
           }
         },
         "th-TH" : {
@@ -9132,7 +9132,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connecting"
+            "value" : "Ansluter"
           }
         },
         "th-TH" : {
@@ -9263,7 +9263,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connecting…"
+            "value" : "Ansluter…"
           }
         },
         "th-TH" : {
@@ -9393,7 +9393,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connection refused"
+            "value" : "Anslutningen nekades"
           }
         },
         "th-TH" : {
@@ -9525,7 +9525,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connection validation failed."
+            "value" : "Valideringen av anslutningen misslyckades."
           }
         },
         "th-TH" : {
@@ -9657,7 +9657,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Construction of URL Session Task failed."
+            "value" : "Det gick inte att skapa URLSession-uppgiften."
           }
         },
         "th-TH" : {
@@ -9787,7 +9787,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contributor"
+            "value" : "Bidragsgivare"
           }
         },
         "th-TH" : {
@@ -9918,7 +9918,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "copy"
+            "value" : "kopiera"
           }
         },
         "th-TH" : {
@@ -10048,7 +10048,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copying %@ to %@…"
+            "value" : "Kopierar %@ till %@…"
           }
         },
         "th-TH" : {
@@ -10178,7 +10178,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't copy %@ to %@, because an item called %@ already exists there."
+            "value" : "Det gick inte att kopiera %@ till %@ eftersom ett objekt med namnet %@ redan finns där."
           }
         },
         "th-TH" : {
@@ -10308,7 +10308,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't create %@"
+            "value" : "Det gick inte att skapa %@"
           }
         },
         "th-TH" : {
@@ -10438,7 +10438,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't delete %@"
+            "value" : "Det gick inte att ta bort %@"
           }
         },
         "th-TH" : {
@@ -10568,7 +10568,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't download %@"
+            "value" : "Det gick inte att hämta %@"
           }
         },
         "th-TH" : {
@@ -10698,7 +10698,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't move %@ to %@, because an item called %@ already exists there."
+            "value" : "Det gick inte att flytta %@ till %@ eftersom ett objekt med namnet %@ redan finns där."
           }
         },
         "th-TH" : {
@@ -10828,7 +10828,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't rename %@ to %@, because another item with that name already exists."
+            "value" : "Det gick inte att byta namn på %@ till %@ eftersom ett annat objekt med det namnet redan finns."
           }
         },
         "th-TH" : {
@@ -10958,7 +10958,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't upload %@"
+            "value" : "Det gick inte att ladda upp %@"
           }
         },
         "th-TH" : {
@@ -11089,7 +11089,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creating folder %@…"
+            "value" : "Skapar mappen %@…"
           }
         },
         "th-TH" : {
@@ -11219,7 +11219,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creating share for %@…"
+            "value" : "Skapar delning för %@…"
           }
         },
         "th-TH" : {
@@ -11349,7 +11349,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Custom"
+            "value" : "Anpassad"
           }
         },
         "th-TH" : {
@@ -11479,7 +11479,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Database size"
+            "value" : "Databasstorlek"
           }
         },
         "th-TH" : {
@@ -11611,7 +11611,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Database upgrade required. Please open the app to perform the upgrade."
+            "value" : "Databasen måste uppgraderas. Öppna appen för att utföra uppgraderingen."
           }
         },
         "th-TH" : {
@@ -11741,7 +11741,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Database Version"
+            "value" : "Databasversion"
           }
         },
         "th-TH" : {
@@ -11871,7 +11871,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete"
+            "value" : "Ta bort"
           }
         },
         "th-TH" : {
@@ -12001,7 +12001,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Authentication Data"
+            "value" : "Ta bort autentiseringsdata"
           }
         },
         "th-TH" : {
@@ -12131,7 +12131,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Database"
+            "value" : "Ta bort databas"
           }
         },
         "th-TH" : {
@@ -12262,7 +12262,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleting %@…"
+            "value" : "Tar bort %@…"
           }
         },
         "th-TH" : {
@@ -12392,7 +12392,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleting share for %@…"
+            "value" : "Tar bort delning för %@…"
           }
         },
         "th-TH" : {
@@ -12522,7 +12522,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschedule (remove)"
+            "value" : "Avboka (ta bort)"
           }
         },
         "th-TH" : {
@@ -12652,7 +12652,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "digits"
+            "value" : "siffror"
           }
         },
         "th-TH" : {
@@ -12782,7 +12782,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download and preview"
+            "value" : "Hämta och förhandsvisa"
           }
         },
         "th-TH" : {
@@ -12913,7 +12913,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download, preview and share"
+            "value" : "Hämta, förhandsvisa och dela"
           }
         },
         "th-TH" : {
@@ -13044,7 +13044,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Downloading %@…"
+            "value" : "Hämtar %@…"
           }
         },
         "th-TH" : {
@@ -13175,7 +13175,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit, download, preview and share"
+            "value" : "Redigera, hämta, förhandsvisa och dela"
           }
         },
         "th-TH" : {
@@ -13305,7 +13305,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editor"
+            "value" : "Redigerare"
           }
         },
         "th-TH" : {
@@ -13435,7 +13435,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error"
+            "value" : "Fel"
           }
         },
         "th-TH" : {
@@ -13565,7 +13565,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error copying %@"
+            "value" : "Fel vid kopiering av %@"
           }
         },
         "th-TH" : {
@@ -13695,7 +13695,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error deleting %@"
+            "value" : "Fel vid borttagning av %@"
           }
         },
         "th-TH" : {
@@ -13825,7 +13825,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error moving %@"
+            "value" : "Fel vid flytt av %@"
           }
         },
         "th-TH" : {
@@ -13955,7 +13955,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error renaming %@"
+            "value" : "Fel vid namnbyte på %@"
           }
         },
         "th-TH" : {
@@ -14085,7 +14085,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error updating %@ metadata"
+            "value" : "Fel vid uppdatering av metadata för %@"
           }
         },
         "th-TH" : {
@@ -14215,7 +14215,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Error uploading %@"
+            "value" : "Fel vid uppladdning av %@"
           }
         },
         "th-TH" : {
@@ -14345,7 +14345,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Events"
+            "value" : "Händelser"
           }
         },
         "th-TH" : {
@@ -14475,7 +14475,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exception occured performing action"
+            "value" : "Undantag när åtgärden utfördes"
           }
         },
         "th-TH" : {
@@ -14605,7 +14605,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Failed"
+            "value" : "Misslyckades"
           }
         },
         "th-TH" : {
@@ -14735,7 +14735,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fetching updates…"
+            "value" : "Hämtar uppdateringar…"
           }
         },
         "th-TH" : {
@@ -14865,7 +14865,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fetching user information…"
+            "value" : "Hämtar användarinformation…"
           }
         },
         "th-TH" : {
@@ -14995,7 +14995,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File"
+            "value" : "Fil"
           }
         },
         "th-TH" : {
@@ -15125,7 +15125,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File modified locally"
+            "value" : "Filen har ändrats lokalt"
           }
         },
         "th-TH" : {
@@ -15257,7 +15257,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File not found."
+            "value" : "Filen hittades inte."
           }
         },
         "th-TH" : {
@@ -15388,7 +15388,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Files"
+            "value" : "Filer"
           }
         },
         "th-TH" : {
@@ -15518,7 +15518,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folders"
+            "value" : "Mappar"
           }
         },
         "th-TH" : {
@@ -15650,7 +15650,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Generic graph error."
+            "value" : "Allmänt Graph-fel."
           }
         },
         "th-TH" : {
@@ -15780,7 +15780,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Identifier"
+            "value" : "Identifierare"
           }
         },
         "th-TH" : {
@@ -15910,7 +15910,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In progress since"
+            "value" : "Pågår sedan"
           }
         },
         "th-TH" : {
@@ -16041,7 +16041,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insecure HTTP URL"
+            "value" : "Osäker HTTP-webbadress"
           }
         },
         "th-TH" : {
@@ -16171,7 +16171,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insecure HTTP URL forbidden"
+            "value" : "Osäker HTTP-webbadress är inte tillåten"
           }
         },
         "th-TH" : {
@@ -16303,7 +16303,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insufficient parameters."
+            "value" : "Otillräckliga parametrar."
           }
         },
         "th-TH" : {
@@ -16433,7 +16433,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insufficient permissions"
+            "value" : "Otillräckliga behörigheter"
           }
         },
         "th-TH" : {
@@ -16565,7 +16565,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Internal error."
+            "value" : "Internt fel."
           }
         },
         "th-TH" : {
@@ -16695,7 +16695,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid checksum"
+            "value" : "Ogiltig kontrollsumma"
           }
         },
         "th-TH" : {
@@ -16827,7 +16827,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid parameter."
+            "value" : "Ogiltig parameter."
           }
         },
         "th-TH" : {
@@ -16958,7 +16958,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid rule without minimum and maximum count"
+            "value" : "Ogiltig regel utan minimi- och maximiantal"
           }
         },
         "th-TH" : {
@@ -17090,7 +17090,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid type."
+            "value" : "Ogiltig typ."
           }
         },
         "th-TH" : {
@@ -17220,7 +17220,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalidate"
+            "value" : "Ogiltigförklara"
           }
         },
         "th-TH" : {
@@ -17350,7 +17350,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalidate Login Data"
+            "value" : "Ogiltigförklara inloggningsdata"
           }
         },
         "th-TH" : {
@@ -17480,7 +17480,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invited people"
+            "value" : "Inbjudna personer"
           }
         },
         "th-TH" : {
@@ -17611,7 +17611,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invited persons"
+            "value" : "Inbjudna personer"
           }
         },
         "th-TH" : {
@@ -17741,7 +17741,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Issues were found while validating the certificate for %@."
+            "value" : "Problem upptäcktes vid valideringen av certifikatet för %@."
           }
         },
         "th-TH" : {
@@ -17871,7 +17871,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Item"
+            "value" : "Objekt"
           }
         },
         "th-TH" : {
@@ -18003,7 +18003,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Item is currently processing."
+            "value" : "Objektet bearbetas just nu."
           }
         },
         "th-TH" : {
@@ -18135,7 +18135,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Item is not a directory."
+            "value" : "Objektet är inte en katalog."
           }
         },
         "th-TH" : {
@@ -18267,7 +18267,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Item not available offline."
+            "value" : "Objektet är inte tillgängligt offline."
           }
         },
         "th-TH" : {
@@ -18399,7 +18399,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Item not found."
+            "value" : "Objektet hittades inte."
           }
         },
         "th-TH" : {
@@ -18531,7 +18531,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Favorite"
+            "value" : "Favorit"
           }
         },
         "th-TH" : {
@@ -18663,7 +18663,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last modified"
+            "value" : "Senast ändrad"
           }
         },
         "th-TH" : {
@@ -18795,7 +18795,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local attributes"
+            "value" : "Lokala attribut"
           }
         },
         "th-TH" : {
@@ -18925,7 +18925,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep both"
+            "value" : "Behåll båda"
           }
         },
         "th-TH" : {
@@ -19055,7 +19055,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lane ID"
+            "value" : "Lane-ID"
           }
         },
         "th-TH" : {
@@ -19185,7 +19185,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link works only for invited people. Login is required."
+            "value" : "Länken fungerar bara för inbjudna personer. Inloggning krävs."
           }
         },
         "th-TH" : {
@@ -19315,7 +19315,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local ID"
+            "value" : "Lokalt ID"
           }
         },
         "th-TH" : {
@@ -19445,7 +19445,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Localized Description"
+            "value" : "Lokaliserad beskrivning"
           }
         },
         "th-TH" : {
@@ -19577,7 +19577,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lock invalidated."
+            "value" : "Låset är ogiltigt."
           }
         },
         "th-TH" : {
@@ -19707,7 +19707,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Log file"
+            "value" : "Loggfil"
           }
         },
         "th-TH" : {
@@ -19837,7 +19837,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Log HTTP requests and responses"
+            "value" : "Logga HTTP-förfrågningar och svar"
           }
         },
         "th-TH" : {
@@ -19967,7 +19967,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Log internal file operations"
+            "value" : "Logga interna filåtgärder"
           }
         },
         "th-TH" : {
@@ -20097,7 +20097,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Login as user %@ required. Please retry."
+            "value" : "Inloggning som användaren %@ krävs. Försök igen."
           }
         },
         "th-TH" : {
@@ -20228,7 +20228,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Longer than {{byteLength}} bytes in {{encoding}} encoding."
+            "value" : "Längre än {{byteLength}} byte i kodningen {{encoding}}."
           }
         },
         "th-TH" : {
@@ -20358,7 +20358,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "lower-case characters"
+            "value" : "gemener"
           }
         },
         "th-TH" : {
@@ -20488,7 +20488,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Making %1$@ available offline also covers %2$@, which was previously requested as being available offline."
+            "value" : "När %1$@ görs tillgängligt offline omfattas även %2$@, som tidigare begärts för åtkomst offline."
           }
         },
         "th-TH" : {
@@ -20618,7 +20618,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Making %1$@ available offline also covers %2$@, whose offline availability has previously been requested."
+            "value" : "När %1$@ görs tillgängligt offline omfattas även %2$@, vars åtkomst offline tidigare har begärts."
           }
         },
         "th-TH" : {
@@ -20748,7 +20748,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manager"
+            "value" : "Hanterare"
           }
         },
         "th-TH" : {
@@ -20880,7 +20880,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Missing Drive ID."
+            "value" : "Enhets-ID saknas."
           }
         },
         "th-TH" : {
@@ -21010,7 +21010,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moving %@ to %@…"
+            "value" : "Flyttar %@ till %@…"
           }
         },
         "th-TH" : {
@@ -21140,7 +21140,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name"
+            "value" : "Namn"
           }
         },
         "th-TH" : {
@@ -21401,7 +21401,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Network unavailable"
+            "value" : "Nätverket är inte tillgängligt"
           }
         },
         "th-TH" : {
@@ -21533,7 +21533,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No certificate was returned for a request despite this being a HTTPS connection (should never occur in production, but only if you forgot to provide a certificate during simulated responses to HTTPS requests)."
+            "value" : "Inget certifikat returnerades för en förfrågan trots att anslutningen använder HTTPS (detta ska aldrig inträffa i produktion, utan bara om ett certifikat saknas i simulerade svar på HTTPS-förfrågningar)."
           }
         },
         "th-TH" : {
@@ -21665,7 +21665,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No data converter available for conversion."
+            "value" : "Ingen datakonverterare är tillgänglig för konverteringen."
           }
         },
         "th-TH" : {
@@ -21797,7 +21797,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not authorized to access shares."
+            "value" : "Saknar behörighet att komma åt delningar."
           }
         },
         "th-TH" : {
@@ -21929,7 +21929,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not available offline."
+            "value" : "Inte tillgänglig offline."
           }
         },
         "th-TH" : {
@@ -22059,7 +22059,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not enough space left on the server to upload %@."
+            "value" : "Det finns inte tillräckligt med utrymme på servern för att ladda upp %@."
           }
         },
         "th-TH" : {
@@ -22191,7 +22191,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Object does not return DataItemType."
+            "value" : "Objektet returnerar inte DataItemType."
           }
         },
         "th-TH" : {
@@ -22453,7 +22453,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline (no WiFi connection)"
+            "value" : "Offline (ingen Wi-Fi-anslutning)"
           }
         },
         "th-TH" : {
@@ -22584,7 +22584,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Offline availability of %1$@ is already ensured by having made %2$@ available offline."
+            "value" : "%1$@ är redan tillgängligt offline eftersom %2$@ har gjorts tillgängligt offline."
           }
         },
         "th-TH" : {
@@ -22975,7 +22975,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only invited persons have access. Login required."
+            "value" : "Endast inbjudna personer har åtkomst. Inloggning krävs."
           }
         },
         "th-TH" : {
@@ -23105,7 +23105,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opening vault…"
+            "value" : "Öppnar valvet…"
           }
         },
         "th-TH" : {
@@ -23236,7 +23236,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Operation forbidden"
+            "value" : "Åtgärden är förbjuden"
           }
         },
         "th-TH" : {
@@ -23366,7 +23366,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Origin Process"
+            "value" : "Ursprungsprocess"
           }
         },
         "th-TH" : {
@@ -23496,7 +23496,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Origin Process Valid"
+            "value" : "Ursprungsprocessen är giltig"
           }
         },
         "th-TH" : {
@@ -23626,7 +23626,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Origin URL"
+            "value" : "Ursprungsadress"
           }
         },
         "th-TH" : {
@@ -23758,7 +23758,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other item policies of the same kind covering subsets of this item policy become redundant by the addition of this item policy."
+            "value" : "Andra objektpolicyer av samma typ som omfattar delar av den här policyn blir överflödiga när den läggs till."
           }
         },
         "th-TH" : {
@@ -23888,7 +23888,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Overwrite modified file"
+            "value" : "Skriv över ändrad fil"
           }
         },
         "th-TH" : {
@@ -24020,7 +24020,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Password can't be converted to {{encoding}}."
+            "value" : "Lösenordet kan inte konverteras till {{encoding}}."
           }
         },
         "th-TH" : {
@@ -24151,7 +24151,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pending"
+            "value" : "Väntar"
           }
         },
         "th-TH" : {
@@ -24282,7 +24282,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Personal"
+            "value" : "Personlig"
           }
         },
         "th-TH" : {
@@ -24412,7 +24412,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please check if you have sufficient permissions to delete %@."
+            "value" : "Kontrollera att du har tillräcklig behörighet för att ta bort %@."
           }
         },
         "th-TH" : {
@@ -24543,7 +24543,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Populating database…"
+            "value" : "Fyller databasen…"
           }
         },
         "th-TH" : {
@@ -24673,7 +24673,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Previous token refresh attempts indicated an invalid refresh token."
+            "value" : "Tidigare försök att förnya token visade att förnyelsetoken var ogiltig."
           }
         },
         "th-TH" : {
@@ -24805,7 +24805,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Private link format invalid."
+            "value" : "Ogiltigt format på privat länk."
           }
         },
         "th-TH" : {
@@ -24936,7 +24936,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proceed"
+            "value" : "Fortsätt"
           }
         },
         "th-TH" : {
@@ -25066,7 +25066,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Process Sync Records"
+            "value" : "Bearbeta synkroniseringsposter"
           }
         },
         "th-TH" : {
@@ -25198,7 +25198,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Public upload was disabled by the administrator."
+            "value" : "Administratören inaktiverade offentlig uppladdning."
           }
         },
         "th-TH" : {
@@ -25328,7 +25328,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipients can upload but existing contents are not revealed."
+            "value" : "Mottagare kan ladda upp men ser inte befintligt innehåll."
           }
         },
         "th-TH" : {
@@ -25458,7 +25458,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipients can view and download contents."
+            "value" : "Mottagare kan visa och hämta innehåll."
           }
         },
         "th-TH" : {
@@ -25588,7 +25588,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipients can view, download and edit contents."
+            "value" : "Mottagare kan visa, hämta och redigera innehåll."
           }
         },
         "th-TH" : {
@@ -25718,7 +25718,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipients can view, download and upload contents."
+            "value" : "Mottagare kan visa, hämta och ladda upp innehåll."
           }
         },
         "th-TH" : {
@@ -25848,7 +25848,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recipients can view, download, edit, delete and upload contents."
+            "value" : "Mottagare kan visa, hämta, redigera, ta bort och ladda upp innehåll."
           }
         },
         "th-TH" : {
@@ -25978,7 +25978,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redirection"
+            "value" : "Omdirigering"
           }
         },
         "th-TH" : {
@@ -26108,7 +26108,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rejecting share…"
+            "value" : "Avböjer delning…"
           }
         },
         "th-TH" : {
@@ -26238,7 +26238,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove Database Version"
+            "value" : "Ta bort databasversion"
           }
         },
         "th-TH" : {
@@ -26368,7 +26368,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Removed Items"
+            "value" : "Borttagna objekt"
           }
         },
         "th-TH" : {
@@ -26498,7 +26498,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Removing local copy of %@…"
+            "value" : "Tar bort lokal kopia av %@…"
           }
         },
         "th-TH" : {
@@ -26628,7 +26628,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renaming %@ to %@…"
+            "value" : "Byter namn på %@ till %@…"
           }
         },
         "th-TH" : {
@@ -26758,7 +26758,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Replace"
+            "value" : "Ersätt"
           }
         },
         "th-TH" : {
@@ -26890,7 +26890,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request completed with error."
+            "value" : "Förfrågan slutfördes med fel."
           }
         },
         "th-TH" : {
@@ -27022,7 +27022,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request couldn't be scheduled because the underlying URL session has been invalidated."
+            "value" : "Förfrågan kunde inte schemaläggas eftersom den underliggande URL-sessionen har ogiltigförklarats."
           }
         },
         "th-TH" : {
@@ -27154,7 +27154,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request timed out"
+            "value" : "Tidsgränsen för förfrågan överskreds"
           }
         },
         "th-TH" : {
@@ -27286,7 +27286,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request was cancelled because the server certificate was rejected."
+            "value" : "Förfrågan avbröts eftersom servercertifikatet avvisades."
           }
         },
         "th-TH" : {
@@ -27418,7 +27418,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request was cancelled."
+            "value" : "Förfrågan avbröts."
           }
         },
         "th-TH" : {
@@ -27550,7 +27550,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request was dropped by the NSURLSession."
+            "value" : "NSURLSession tog bort förfrågan."
           }
         },
         "th-TH" : {
@@ -27682,7 +27682,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request was removed before scheduling."
+            "value" : "Förfrågan togs bort före schemaläggningen."
           }
         },
         "th-TH" : {
@@ -27814,7 +27814,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Required value missing."
+            "value" : "Obligatoriskt värde saknas."
           }
         },
         "th-TH" : {
@@ -27945,7 +27945,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reschedule"
+            "value" : "Schemalägg på nytt"
           }
         },
         "th-TH" : {
@@ -28077,7 +28077,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resolution of private link failed."
+            "value" : "Det gick inte att tolka den privata länken."
           }
         },
         "th-TH" : {
@@ -28209,7 +28209,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resource does not exist."
+            "value" : "Resursen finns inte."
           }
         },
         "th-TH" : {
@@ -28341,7 +28341,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resource not found."
+            "value" : "Resursen hittades inte."
           }
         },
         "th-TH" : {
@@ -28473,7 +28473,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Response was in an unknown format."
+            "value" : "Svaret hade ett okänt format."
           }
         },
         "th-TH" : {
@@ -28603,7 +28603,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retrieving capabilities…"
+            "value" : "Hämtar funktioner…"
           }
         },
         "th-TH" : {
@@ -28734,7 +28734,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retrieving file list for %@…"
+            "value" : "Hämtar fillistan för %@…"
           }
         },
         "th-TH" : {
@@ -28864,7 +28864,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retrieving items for %@"
+            "value" : "Hämtar objekt för %@"
           }
         },
         "th-TH" : {
@@ -28994,7 +28994,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retrieving metadata…"
+            "value" : "Hämtar metadata…"
           }
         },
         "th-TH" : {
@@ -29124,7 +29124,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retry"
+            "value" : "Försök igen"
           }
         },
         "th-TH" : {
@@ -29254,7 +29254,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Running"
+            "value" : "Körs"
           }
         },
         "th-TH" : {
@@ -29384,7 +29384,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scheduled folder scans"
+            "value" : "Schemalagda mappkontroller"
           }
         },
         "th-TH" : {
@@ -29514,7 +29514,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Secret File Drop"
+            "value" : "Hemlig filinlämning"
           }
         },
         "th-TH" : {
@@ -29646,7 +29646,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server detection failed because of too many redirects."
+            "value" : "Serveridentifieringen misslyckades på grund av för många omdirigeringar."
           }
         },
         "th-TH" : {
@@ -29778,7 +29778,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server detection failed, i.e. when the server at a URL is not an ownCloud instance."
+            "value" : "Serveridentifieringen misslyckades, till exempel när servern på en webbadress inte är en ownCloud-installation."
           }
         },
         "th-TH" : {
@@ -29909,7 +29909,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server doesn't seem to support any authentication method supported by this app."
+            "value" : "Servern verkar inte stödja någon autentiseringsmetod som appen stöder."
           }
         },
         "th-TH" : {
@@ -30039,7 +30039,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server down for maintenance"
+            "value" : "Servern är nere för underhåll"
           }
         },
         "th-TH" : {
@@ -30171,7 +30171,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server down for maintenance."
+            "value" : "Servern är nere för underhåll."
           }
         },
         "th-TH" : {
@@ -30303,7 +30303,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server redirection to bad/invalid URL."
+            "value" : "Servern omdirigerar till en ogiltig webbadress."
           }
         },
         "th-TH" : {
@@ -30433,7 +30433,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server returns status %ld"
+            "value" : "Servern returnerar status %ld"
           }
         },
         "th-TH" : {
@@ -30563,7 +30563,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server software %@ not supported."
+            "value" : "Serverprogramvaran %@ stöds inte."
           }
         },
         "th-TH" : {
@@ -30693,7 +30693,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set detailed permissions"
+            "value" : "Ange detaljerade behörigheter"
           }
         },
         "th-TH" : {
@@ -30825,7 +30825,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share not found."
+            "value" : "Delningen hittades inte."
           }
         },
         "th-TH" : {
@@ -30955,7 +30955,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared with me"
+            "value" : "Delat med mig"
           }
         },
         "th-TH" : {
@@ -31086,7 +31086,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shares"
+            "value" : "Delningar"
           }
         },
         "th-TH" : {
@@ -31218,7 +31218,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shares are unavailable."
+            "value" : "Delningar är inte tillgängliga."
           }
         },
         "th-TH" : {
@@ -31349,7 +31349,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sharing requires an active connection."
+            "value" : "Delning kräver en aktiv anslutning."
           }
         },
         "th-TH" : {
@@ -31480,7 +31480,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "special characters"
+            "value" : "specialtecken"
           }
         },
         "th-TH" : {
@@ -31611,7 +31611,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standard error output"
+            "value" : "Standardfelutdata"
           }
         },
         "th-TH" : {
@@ -31741,7 +31741,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "State"
+            "value" : "Tillstånd"
           }
         },
         "th-TH" : {
@@ -31871,7 +31871,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sync Record ID"
+            "value" : "ID för synkroniseringspost"
           }
         },
         "th-TH" : {
@@ -32003,7 +32003,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The action couldn't be performed on the targeted item because the client lacks permissions."
+            "value" : "Åtgärden kunde inte utföras på det valda objektet eftersom klienten saknar behörighet."
           }
         },
         "th-TH" : {
@@ -32135,7 +32135,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The action couldn't be performed on the targeted item because the client lacks permisssions."
+            "value" : "Åtgärden kunde inte utföras på det valda objektet eftersom klienten saknar behörighet."
           }
         },
         "th-TH" : {
@@ -32265,7 +32265,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The certificate for %@ has previously been rejected by the user."
+            "value" : "Certifikatet för %@ har tidigare avvisats av användaren."
           }
         },
         "th-TH" : {
@@ -32395,7 +32395,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The certificate for %1$@ passes TLS validation but doesn't pass the acceptance rule to replace the certificate for %2$@."
+            "value" : "Certifikatet för %1$@ klarar TLS-valideringen men uppfyller inte regeln för att ersätta certifikatet för %2$@."
           }
         },
         "th-TH" : {
@@ -32527,7 +32527,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The certificate is invalid or contains errors"
+            "value" : "Certifikatet är ogiltigt eller innehåller fel"
           }
         },
         "th-TH" : {
@@ -32657,7 +32657,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The connection is redirected from %1$@ to %2$@."
+            "value" : "Anslutningen omdirigeras från %1$@ till %2$@."
           }
         },
         "th-TH" : {
@@ -32787,7 +32787,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The contents of the file on the server has changed since initiating download - or the file is no longer available on the server."
+            "value" : "Filens innehåll på servern har ändrats sedan hämtningen påbörjades, eller så är filen inte längre tillgänglig på servern."
           }
         },
         "th-TH" : {
@@ -32919,7 +32919,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The destination item has not been found."
+            "value" : "Målobjektet hittades inte."
           }
         },
         "th-TH" : {
@@ -33049,7 +33049,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The downloaded file's checksum does not match the checksum provided by the server."
+            "value" : "Den hämtade filens kontrollsumma stämmer inte med den som servern angav."
           }
         },
         "th-TH" : {
@@ -33179,7 +33179,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The file no longer exists on the server in this location."
+            "value" : "Filen finns inte längre på den här platsen på servern."
           }
         },
         "th-TH" : {
@@ -33311,7 +33311,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The logged in user is not matching the required user ID."
+            "value" : "Den inloggade användaren motsvarar inte det användar-ID som krävs."
           }
         },
         "th-TH" : {
@@ -33443,7 +33443,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The operation on the targeted item is not allowed."
+            "value" : "Åtgärden på det valda objektet är inte tillåten."
           }
         },
         "th-TH" : {
@@ -33575,7 +33575,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The operation was cancelled."
+            "value" : "Åtgärden avbröts."
           }
         },
         "th-TH" : {
@@ -33707,7 +33707,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The provided path is not normalized."
+            "value" : "Den angivna sökvägen är inte normaliserad."
           }
         },
         "th-TH" : {
@@ -33837,7 +33837,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The target directory %@ doesn't seem to exist."
+            "value" : "Målkatalogen %@ verkar inte finnas."
           }
         },
         "th-TH" : {
@@ -33969,7 +33969,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The target location has not been found."
+            "value" : "Målplatsen hittades inte."
           }
         },
         "th-TH" : {
@@ -34101,7 +34101,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The targeted item has changed."
+            "value" : "Det valda objektet har ändrats."
           }
         },
         "th-TH" : {
@@ -34233,7 +34233,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The targeted item has not been found."
+            "value" : "Det valda objektet hittades inte."
           }
         },
         "th-TH" : {
@@ -34363,7 +34363,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The URL you provided uses the HTTP rather than the HTTPS scheme, so your communication would not be encrypted."
+            "value" : "Webbadressen du angav använder HTTP i stället för HTTPS, så kommunikationen skulle inte vara krypterad."
           }
         },
         "th-TH" : {
@@ -34493,7 +34493,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The URL you provided uses the HTTP rather than the HTTPS scheme. If you continue, your communication will not be encrypted."
+            "value" : "Webbadressen du angav använder HTTP i stället för HTTPS. Om du fortsätter kommer kommunikationen inte att vara krypterad."
           }
         },
         "th-TH" : {
@@ -34625,7 +34625,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "There already is an item at the destination of this action."
+            "value" : "Det finns redan ett objekt på målet för åtgärden."
           }
         },
         "th-TH" : {
@@ -34757,7 +34757,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This feature is currently not implemented"
+            "value" : "Den här funktionen är ännu inte implementerad"
           }
         },
         "th-TH" : {
@@ -34889,7 +34889,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This feature is not supported for this item."
+            "value" : "Den här funktionen stöds inte för objektet."
           }
         },
         "th-TH" : {
@@ -35021,7 +35021,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This feature is not supported for this server (version)."
+            "value" : "Den här funktionen stöds inte för den här serverversionen."
           }
         },
         "th-TH" : {
@@ -35152,7 +35152,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file is currently being processed and is not yet available for use. Please try again shortly."
+            "value" : "Filen bearbetas just nu och är ännu inte tillgänglig. Försök igen om en liten stund."
           }
         },
         "th-TH" : {
@@ -35282,7 +35282,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This server runs an unsupported version (%@). Version %@ or later is required by this app."
+            "value" : "Servern kör en version som inte stöds (%@). Appen kräver version %@ eller senare."
           }
         },
         "th-TH" : {
@@ -35414,7 +35414,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This server version is not supported."
+            "value" : "Den här serverversionen stöds inte."
           }
         },
         "th-TH" : {
@@ -35544,7 +35544,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thumbnail database size"
+            "value" : "Miniatyrbildsdatabasens storlek"
           }
         },
         "th-TH" : {
@@ -35674,7 +35674,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timestamp"
+            "value" : "Tidsstämpel"
           }
         },
         "th-TH" : {
@@ -35806,7 +35806,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Too few {{localizedName}}"
+            "value" : "För få {{localizedName}}"
           }
         },
         "th-TH" : {
@@ -35938,7 +35938,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Too many {{localizedName}}"
+            "value" : "För många {{localizedName}}"
           }
         },
         "th-TH" : {
@@ -36068,7 +36068,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Total Items"
+            "value" : "Totalt antal objekt"
           }
         },
         "th-TH" : {
@@ -36200,7 +36200,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unknown share type."
+            "value" : "Okänd delningstyp."
           }
         },
         "th-TH" : {
@@ -36332,7 +36332,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unknown user"
+            "value" : "Okänd användare"
           }
         },
         "th-TH" : {
@@ -36462,7 +36462,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Update failed with status code %lu"
+            "value" : "Uppdateringen misslyckades med statuskod %lu"
           }
         },
         "th-TH" : {
@@ -36592,7 +36592,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Updating metadata for '%@'…"
+            "value" : "Uppdaterar metadata för '%@'…"
           }
         },
         "th-TH" : {
@@ -36722,7 +36722,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Updating share…"
+            "value" : "Uppdaterar delning…"
           }
         },
         "th-TH" : {
@@ -36853,7 +36853,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upgrading database…"
+            "value" : "Uppgraderar databas…"
           }
         },
         "th-TH" : {
@@ -36983,7 +36983,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upload only, existing content is not revealed"
+            "value" : "Endast uppladdning, befintligt innehåll visas inte"
           }
         },
         "th-TH" : {
@@ -37113,7 +37113,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upload, edit, delete, download and preview"
+            "value" : "Ladda upp, redigera, ta bort, hämta och förhandsvisa"
           }
         },
         "th-TH" : {
@@ -37244,7 +37244,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upload, edit, delete, download, preview and share"
+            "value" : "Ladda upp, redigera, ta bort, hämta, förhandsvisa och dela"
           }
         },
         "th-TH" : {
@@ -37374,7 +37374,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uploader"
+            "value" : "Uppladdare"
           }
         },
         "th-TH" : {
@@ -37504,7 +37504,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uploading %@…"
+            "value" : "Laddar upp %@…"
           }
         },
         "th-TH" : {
@@ -37634,7 +37634,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uploads to this folder are not allowed."
+            "value" : "Uppladdningar till den här mappen är inte tillåtna."
           }
         },
         "th-TH" : {
@@ -37765,7 +37765,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "upper-case characters"
+            "value" : "versaler"
           }
         },
         "th-TH" : {
@@ -38025,7 +38025,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Origin URL as URL"
+            "value" : "Använd ursprungsadressen som webbadress"
           }
         },
         "th-TH" : {
@@ -38155,7 +38155,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "User Name"
+            "value" : "Användarnamn"
           }
         },
         "th-TH" : {
@@ -38545,7 +38545,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vacuum"
+            "value" : "Optimera databas"
           }
         },
         "th-TH" : {
@@ -38675,7 +38675,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View, download"
+            "value" : "Visa, hämta"
           }
         },
         "th-TH" : {
@@ -38805,7 +38805,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View, upload, download"
+            "value" : "Visa, ladda upp, hämta"
           }
         },
         "th-TH" : {
@@ -38935,7 +38935,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View, upload, edit, download, delete"
+            "value" : "Visa, ladda upp, redigera, hämta, ta bort"
           }
         },
         "th-TH" : {
@@ -39065,7 +39065,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viewer"
+            "value" : "Visare"
           }
         },
         "th-TH" : {
@@ -39195,7 +39195,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wait Conditions"
+            "value" : "Väntar på villkor"
           }
         },
         "th-TH" : {
@@ -39325,7 +39325,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting for metadata refresh"
+            "value" : "Väntar på metadatauppdatering"
           }
         },
         "th-TH" : {
@@ -39455,7 +39455,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting for user"
+            "value" : "Väntar på användaren"
           }
         },
         "th-TH" : {
@@ -39585,7 +39585,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting to retry (%ld of %ld)"
+            "value" : "Väntar på nytt försök (%ld av %ld)"
           }
         },
         "th-TH" : {
@@ -39717,7 +39717,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Web finger response lacks server instance relation."
+            "value" : "WebFinger-svaret saknar relation till serverinstansen."
           }
         },
         "th-TH" : {
@@ -39847,7 +39847,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You logged in as user %@, but must log in as user %@. Please retry."
+            "value" : "Du loggade in som användaren %@, men måste logga in som användaren %@. Försök igen."
           }
         },
         "th-TH" : {
