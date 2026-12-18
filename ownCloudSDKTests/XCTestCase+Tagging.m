@@ -10,7 +10,7 @@
 
 @implementation XCTestCase (Tagging)
 
-#pragma mark - Tagging
+// MARK: - Tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"TEST", NSStringFromClass(self)]);

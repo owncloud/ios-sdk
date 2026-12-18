@@ -1,0 +1,421 @@
+{
+  "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+  "@graph": [
+    {
+      "type": "CreationInfo",
+      "@id": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "specVersion": "3.0.1",
+      "created": "2026-12-08T11:38:30Z",
+      "createdBy": [
+        "https://github.com/cdxgen/cdxgen"
+      ]
+    },
+    {
+      "type": "SpdxDocument",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-DOCUMENT",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "ownCloudSDK",
+      "profileConformance": [
+        "core",
+        "software",
+        "extension",
+        "simpleLicensing"
+      ],
+      "element": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-application-ownCloudSDK-13.0",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-swift-github.com-krzyzanowskim-OpenSSL-3.6.5000",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-SHA3IUF",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-github-felix-schwarz-ISRunLoopThread-9fa9055b6ade900f1f21",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Relationship-pkg-application-ownCloudSDK-13.0-1",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-0d8d2ae6454781fc6123885f",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-2af71558e438db0b73a20bea",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasDeclaredLicense-e597ab1936858b63790ff232",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-a0c0e66d0cc0698148bbbba6",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasConcludedLicense-72924686090b4e0a1ac78a7f",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-d05ff5ab16c3d00ad3b56881",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-e5dcffe836b6ec8a58e49241",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasConcludedLicense-d654d8c9376dd1db7b4ec2c0",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-7e1b039d550b2524038eec7f",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasDeclaredLicense-5b2e0e462ab33ba9eda5e632"
+      ],
+      "rootElement": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-application-ownCloudSDK-13.0"
+      ],
+      "extension": [
+        {
+          "type": "extension_CdxPropertiesExtension",
+          "extension_cdxProperty": [
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "metadataProperties.cdx:bom:componentNamespaces",
+              "extension_cdxPropValue": "github.com/krzyzanowskim"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "metadataProperties.cdx:bom:componentSrcFiles",
+              "extension_cdxPropValue": "ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\\nownCloudSDK/External/SHA3IUF/Package.swift"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "metadataProperties.cdx:bom:componentTypes",
+              "extension_cdxPropValue": "swift"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "metadataTools",
+              "extension_cdxPropValue": "{\"components\":[{\"type\":\"application\",\"name\":\"swift\"},{\"group\":\"@cdxgen\",\"name\":\"cdxgen\",\"version\":\"13.9.0\",\"purl\":\"pkg:npm/%40cdxgen/cdxgen@13.9.0\",\"type\":\"application\",\"bom-ref\":\"pkg:npm/@cdxgen/cdxgen@13.9.0\",\"publisher\":\"OWASP Foundation\",\"authors\":[{\"name\":\"OWASP Foundation\"}]}]}"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "metadataAuthors",
+              "extension_cdxPropValue": "[{\"name\":\"OWASP Foundation\"}]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-application-ownCloudSDK-13.0",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "ownCloudSDK",
+      "software_packageVersion": "13.0",
+      "software_packageUrl": "pkg:github/owncloud/ios-sdk@4b15c939fa80c67a5307bbf6986ad8ddf5f9071b",
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "license",
+          "locator": [
+            "https://github.com/owncloud/ios-sdk/blob/license-change/apache-2.0/LICENSE"
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "type": "extension_CdxPropertiesExtension",
+          "extension_cdxProperty": [
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "bomRef",
+              "extension_cdxPropValue": "pkg:application/ownCloudSDK@13.0"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "group",
+              "extension_cdxPropValue": ""
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "externalReferences",
+              "extension_cdxPropValue": "[{\"type\":\"license\",\"url\":\"https://github.com/owncloud/ios-sdk/blob/license-change/apache-2.0/LICENSE\"}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "licenses",
+              "extension_cdxPropValue": "[{\"license\":{\"id\":\"Apache-2.0\",\"url\":\"https://github.com/owncloud/ios-sdk/blob/license-change/apache-2.0/LICENSE\"}}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "supplier",
+              "extension_cdxPropValue": "{\"name\":\"ownCloud GmbH\",\"url\":[\"https://owncloud.com/\"]}"
+            }
+          ]
+        }
+      ],
+      "software_copyrightText": "NOASSERTION",
+      "suppliedBy": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-0d8d2ae6454781fc6123885f"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-swift-github.com-krzyzanowskim-OpenSSL-3.6.5000",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "OpenSSL",
+      "software_packageVersion": "3.6.5000",
+      "software_packageUrl": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "vcs",
+          "locator": [
+            "https://github.com/krzyzanowskim/OpenSSL.git"
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "type": "extension_CdxPropertiesExtension",
+          "extension_cdxProperty": [
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "bomRef",
+              "extension_cdxPropValue": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "group",
+              "extension_cdxPropValue": "github.com/krzyzanowskim"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "properties.cdx:license:category",
+              "extension_cdxPropValue": "Permissive"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "properties.internal:SrcFile",
+              "extension_cdxPropValue": "ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "externalReferences",
+              "extension_cdxPropValue": "[{\"type\":\"vcs\",\"url\":\"https://github.com/krzyzanowskim/OpenSSL.git\"}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "licenses",
+              "extension_cdxPropValue": "[{\"license\":{\"id\":\"Apache-2.0\",\"url\":\"https://github.com/krzyzanowskim/OpenSSL/blob/3.6.5000/LICENSE.txt\"}}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "supplier",
+              "extension_cdxPropValue": "{\"name\":\"Marcin Krzy\u017canowski\",\"url\":[\"https://github.com/krzyzanowskim\"]}"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "tags",
+              "extension_cdxPropValue": "[\"security\"]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "evidence",
+              "extension_cdxPropValue": "{\"identity\":[{\"field\":\"purl\",\"confidence\":1,\"methods\":[{\"technique\":\"manifest-analysis\",\"confidence\":1,\"value\":\"ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\"}],\"concludedValue\":\"ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\"}]}"
+            }
+          ]
+        }
+      ],
+      "software_copyrightText": "NOASSERTION",
+      "suppliedBy": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-a0c0e66d0cc0698148bbbba6"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-SHA3IUF",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "SHA3IUF",
+      "software_packageVersion": "fc8504750a5c2174a1874094dd05e6a0d8797753",
+      "software_packageUrl": "pkg:github/brainhub/sha3iuf@fc8504750a5c2174a1874094dd05e6a0d8797753",
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "vcs",
+          "locator": [
+            "https://github.com/brainhub/SHA3IUF.git"
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "type": "extension_CdxPropertiesExtension",
+          "extension_cdxProperty": [
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "bomRef",
+              "extension_cdxPropValue": "SHA3IUF"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "group",
+              "extension_cdxPropValue": ""
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "properties.internal:SrcFile",
+              "extension_cdxPropValue": "ownCloudSDK/External/SHA3IUF/Package.swift"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "properties.internal:SrcPath",
+              "extension_cdxPropValue": "/Users/runner/work/ios-sdk/ios-sdk/ownCloudSDK/External/SHA3IUF"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "externalReferences",
+              "extension_cdxPropValue": "[{\"type\":\"vcs\",\"url\":\"https://github.com/brainhub/SHA3IUF.git\"}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "licenses",
+              "extension_cdxPropValue": "[{\"license\":{\"id\":\"MIT\",\"url\":\"https://github.com/brainhub/SHA3IUF/blob/fc8504750a5c2174a1874094dd05e6a0d8797753/LICENSE\"}}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "authors",
+              "extension_cdxPropValue": "[{\"name\":\"brainhub\"}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "tags",
+              "extension_cdxPropValue": "[\"cloud\"]"
+            }
+          ]
+        }
+      ],
+      "software_copyrightText": "Copyright (c) 2020 brainhub",
+      "originatedBy": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-d05ff5ab16c3d00ad3b56881"
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-github-felix-schwarz-ISRunLoopThread-9fa9055b6ade900f1f21",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "ISRunLoopThread",
+      "software_packageVersion": "9fa9055b6ade900f1f21",
+      "software_packageUrl": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "software_homePage": "https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21",
+      "externalRef": [
+        {
+          "type": "ExternalRef",
+          "externalRefType": "altWebPage",
+          "locator": [
+            "https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21"
+          ]
+        },
+        {
+          "type": "ExternalRef",
+          "externalRefType": "license",
+          "locator": [
+            "ownCloudSDK/External/ISRunLoopThread/ISRunLoopThread.LICENSE"
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "type": "extension_CdxPropertiesExtension",
+          "extension_cdxProperty": [
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "bomRef",
+              "extension_cdxPropValue": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "externalReferences",
+              "extension_cdxPropValue": "[{\"type\":\"website\",\"url\":\"https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21\"},{\"type\":\"license\",\"url\":\"ownCloudSDK/External/ISRunLoopThread/ISRunLoopThread.LICENSE\"}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "licenses",
+              "extension_cdxPropValue": "[{\"license\":{\"id\":\"MIT\"}}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "authors",
+              "extension_cdxPropValue": "[{\"name\":\"Felix Schwarz\"}]"
+            },
+            {
+              "type": "extension_CdxPropertyEntry",
+              "extension_cdxPropName": "evidence",
+              "extension_cdxPropValue": "{\"occurrences\":[{\"location\":\"ownCloudSDK/External/ISRunLoopThread\"}]}"
+            }
+          ]
+        }
+      ],
+      "software_copyrightText": "Copyright (c) 2014 Felix Schwarz. IOSPIRIT GmbH.",
+      "originatedBy": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-7e1b039d550b2524038eec7f"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Relationship-pkg-application-ownCloudSDK-13.0-1",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "from": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-application-ownCloudSDK-13.0",
+      "to": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-SHA3IUF",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-github-felix-schwarz-ISRunLoopThread-9fa9055b6ade900f1f21",
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-swift-github.com-krzyzanowskim-OpenSSL-3.6.5000"
+      ],
+      "relationshipType": "dependsOn"
+    },
+    {
+      "type": "Agent",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-0d8d2ae6454781fc6123885f",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "ownCloud GmbH"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-2af71558e438db0b73a20bea",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "simplelicensing_licenseExpression": "Apache-2.0"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasDeclaredLicense-e597ab1936858b63790ff232",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-application-ownCloudSDK-13.0",
+      "to": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-2af71558e438db0b73a20bea"
+      ],
+      "comment": "Derived from the local license file."
+    },
+    {
+      "type": "Agent",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-a0c0e66d0cc0698148bbbba6",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "Marcin Krzy\u017canowski"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasConcludedLicense-72924686090b4e0a1ac78a7f",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "relationshipType": "hasConcludedLicense",
+      "from": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-swift-github.com-krzyzanowskim-OpenSSL-3.6.5000",
+      "to": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-2af71558e438db0b73a20bea"
+      ],
+      "comment": "Based on upstream license information."
+    },
+    {
+      "type": "Agent",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-d05ff5ab16c3d00ad3b56881",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "brainhub"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-e5dcffe836b6ec8a58e49241",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "simplelicensing_licenseExpression": "MIT"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasConcludedLicense-d654d8c9376dd1db7b4ec2c0",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "relationshipType": "hasConcludedLicense",
+      "from": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-SHA3IUF",
+      "to": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-e5dcffe836b6ec8a58e49241"
+      ],
+      "comment": "Based on upstream license information."
+    },
+    {
+      "type": "Agent",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#Agent-7e1b039d550b2524038eec7f",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "name": "Felix Schwarz"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#hasDeclaredLicense-5b2e0e462ab33ba9eda5e632",
+      "creationInfo": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#CreationInfo-main",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#SPDXRef-pkg-github-felix-schwarz-ISRunLoopThread-9fa9055b6ade900f1f21",
+      "to": [
+        "urn:cdxgen:spdx:f9d09f51-84d5-47db-97d1-277b9a136edc#License-e5dcffe836b6ec8a58e49241"
+      ],
+      "comment": "Derived from the local license file."
+    }
+  ]
+}

@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -78,7 +85,7 @@
 	_driveID = driveID;
 }
 
-#pragma mark - Tools
+// MARK: - Tools
 - (OCLocation *)parentLocation
 {
 	if (_parentLocation == nil)
@@ -192,7 +199,7 @@
 	return (NO);
 }
 
-#pragma mark - String composition / decomposition
+// MARK: - String composition / decomposition
 - (OCLocationString)string
 {
 	// Format: BOOKMARKUUID;DRIVEID:PATH
@@ -231,7 +238,7 @@
 	return (nil);
 }
 
-#pragma mark - En-/Decoding to opaque data
+// MARK: - En-/Decoding to opaque data
 - (OCLocationData)data
 {
 	NSError *error = nil;
@@ -258,7 +265,7 @@
 	return (location);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);
@@ -285,7 +292,7 @@
 	[coder encodeObject:_fileID forKey:@"fileID"];
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	OCLocation *location = [OCLocation new];
@@ -298,7 +305,7 @@
 	return (location);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p%@%@>", NSStringFromClass(self.class), self,
@@ -307,7 +314,7 @@
 	]);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_driveID.hash ^ _path.hash ^ _fileID.hash);
@@ -342,7 +349,7 @@
 	return (NO);
 }
 
-#pragma mark - OCDataItem
+// MARK: - OCDataItem
 - (OCDataItemType)dataItemType
 {
 	return (OCDataItemTypeLocation);
@@ -353,14 +360,14 @@
 	return (self.string);
 }
 
-#pragma mark - OCDataItemVersioning
+// MARK: - OCDataItemVersioning
 - (OCDataItemVersion)dataItemVersion
 {
 	// Version remains the same as the reference changes when the content changes
 	return (@(0));
 }
 
-#pragma mark - OCDataConverter for OCLocation
+// MARK: - OCDataConverter for OCLocation
 + (void)load
 {
 	OCDataConverter *locationToPresentableConverter;

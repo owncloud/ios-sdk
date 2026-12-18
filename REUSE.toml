@@ -1,0 +1,9 @@
+version = 1
+SPDX-PackageName = "ownCloud iOS SDK"
+SPDX-PackageSupplier = "ownCloud GmbH <devops@owncloud.com>"
+SPDX-PackageDownloadLocation = "https://github.com/owncloud/ios-sdk"
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2018-2026 ownCloud GmbH - A Kiteworks Company and ownCloud contributors"
+SPDX-License-Identifier = "Apache-2.0"

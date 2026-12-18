@@ -1,0 +1,9 @@
+version = 1
+SPDX-PackageName = "ISRunLoopThread"
+SPDX-PackageSupplier = "Felix Schwarz, IOSPIRIT GmbH"
+SPDX-PackageDownloadLocation = "https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21"
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "Copyright (c) 2014 Felix Schwarz (@felix_schwarz), IOSPIRIT GmbH (@iospirit)"
+SPDX-License-Identifier = "MIT"

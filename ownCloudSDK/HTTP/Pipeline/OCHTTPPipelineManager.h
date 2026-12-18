@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -34,20 +41,20 @@ typedef void(^OCHTTPPipelineManagerRequestCompletionHandler)(OCHTTPPipeline * _N
 @property(strong,readonly,nonatomic) OCHTTPPipelineBackend *backend; //!< Backend that persists tasks via SQLite on-disk.
 @property(strong,readonly,nonatomic) OCHTTPPipelineBackend *ephermalBackend; //!< Backend storing tasks in an in-memory SQLite db.
 
-#pragma mark - Set up persistent pipelines
+// MARK: - Set up persistent pipelines
 + (void)setupPersistentPipelines; //!< Makes sure that the pipelines OCHTTPPipelineIDLocal and OCHTTPPipelineIDBackground stay around for the lifetime of the process.
 
-#pragma mark - Requesting and returning pipelines
+// MARK: - Requesting and returning pipelines
 - (void)requestPipelineWithIdentifier:(OCHTTPPipelineID)pipelineID completionHandler:(OCHTTPPipelineManagerRequestCompletionHandler)completionHandler; //!< Request the pipeline with the provided identifier to start using it
 - (void)returnPipelineWithIdentifier:(OCHTTPPipelineID)pipelineID completionHandler:(nullable dispatch_block_t)completionHandler; //!< Return the pipeline with the provided identifier to stop using it
 
-#pragma mark - Background session recovery
+// MARK: - Background session recovery
 - (void)setEventHandlingFinishedBlock:(dispatch_block_t)finishedBlock forURLSessionIdentifier:(NSString *)urlSessionIdentifier; //!< Sets an event handling finished block to be called when all events for a NSURLSession with that identifier have been handled.
 - (dispatch_block_t)eventHandlingFinishedBlockForURLSessionIdentifier:(NSString *)urlSessionIdentifier remove:(BOOL)remove; //!< Retrieves the event handling finished block to be called when all events for a NSURLSession with that identifier have been handled. Optionally also removes it.
 
 - (void)handleEventsForBackgroundURLSession:(NSString *)sessionIdentifier completionHandler:(dispatch_block_t)completionHandler; //!< Handles events for a background URLSession with the provided sessionIdentifier and calls the completionHandler when done.
 
-#pragma mark - Miscellaneous
+// MARK: - Miscellaneous
 - (void)forceStopAllPipelinesGracefully:(BOOL)gracefully completionHandler:(dispatch_block_t)completionHandler; //!< Stops all pipelines. You should avoid this outside unit tests.
 - (void)detachAndDestroyPartitionInAllPipelines:(OCHTTPPipelinePartitionID)partitionID completionHandler:(OCCompletionHandler)completionHandler; //!< Detaches and destroys the given partition in all pipelines.
 

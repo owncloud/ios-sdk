@@ -1,0 +1,9 @@
+version = 1
+SPDX-PackageName = "SHA3IUF"
+SPDX-PackageSupplier = "brainhub <crypto@brainhub.org>"
+SPDX-PackageDownloadLocation = "https://github.com/brainhub/SHA3IUF/"
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "Copyright (C) brainhub"
+SPDX-License-Identifier = "MIT"

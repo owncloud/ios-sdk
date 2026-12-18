@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -75,18 +82,18 @@ typedef NS_ENUM(NSInteger, OCDriveDetachedState)
 
 @property(strong,nonatomic,nullable,readonly) NSArray<GAPermission *> *permissions;
 
-#pragma mark - Detached management
+// MARK: - Detached management
 @property(readonly,nonatomic) BOOL isDetached;
 @property(assign) OCDriveDetachedState detachedState;
 @property(strong,nullable) NSDate *detachedSinceDate;
 
-#pragma mark - Instantiation
+// MARK: - Instantiation
 + (instancetype)driveFromGADrive:(GADrive *)drive; //!< oCIS drive, initialized from a GADrive instance
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (BOOL)isSubstantiallyDifferentFrom:(OCDrive *)drive;
 
-#pragma mark - API Switches
+// MARK: - API Switches
 @property(assign,nonatomic) BOOL isOnKiteworksServer; //!< Returns YES if the drive is on a Kiteworks server.
 
 @end

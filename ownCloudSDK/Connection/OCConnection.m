@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -90,7 +97,7 @@ static NSString *OCConnectionValidatorKey = @"connection-validator";
 
 @dynamic allHTTPPipelines;
 
-#pragma mark - Class settings
+// MARK: - Class settings
 
 INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 
@@ -463,7 +470,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (sSetupHTTPPolicy);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	return(nil);
@@ -521,7 +528,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	OCTLogDebug(@[@"DEALLOC"], @"connection deallocated");
 }
 
-#pragma mark - Pipelines
+// MARK: - Pipelines
 - (void)spinUpPipelines
 {
 	OCSyncExec(waitForPipelines, {
@@ -677,7 +684,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (connectionPipelines);
 }
 
-#pragma mark - State
+// MARK: - State
 - (void)setState:(OCConnectionState)state
 {
 	_state = state;
@@ -703,13 +710,13 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Cookies
+// MARK: - Cookies
 - (OCHTTPCookieStorage *)partitionCookieStorage
 {
 	return (_cookieStorage);
 }
 
-#pragma mark - Prepare request
+// MARK: - Prepare request
 - (OCHTTPRequest *)pipeline:(OCHTTPPipeline *)pipeline prepareRequestForScheduling:(OCHTTPRequest *)request
 {
 	// Authorization
@@ -733,10 +740,10 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (request);
 }
 
-#pragma mark - Handle certificate challenges
+// MARK: - Handle certificate challenges
 // -> moved to OCHTTPPolicyBookmark that's created on-the-fly by OCHTTPPolicyManager for now 
 
-#pragma mark - Post process request after it finished
+// MARK: - Post process request after it finished
 - (NSError *)pipeline:(OCHTTPPipeline *)pipeline postProcessFinishedTask:(OCHTTPPipelineTask *)task error:(NSError *)error
 {
 	if ([task.request.requiredSignals containsObject:OCConnectionSignalIDAuthenticationAvailable])
@@ -845,7 +852,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (YES);
 }
 
-#pragma mark - Status policies
+// MARK: - Status policies
 - (OCHTTPRequestStatusPolicy)statusPolicyForTask:(OCHTTPPipelineTask *)task
 {
 	OCHTTPStatusCode statusCode = task.response.status.code;
@@ -871,7 +878,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (policy);
 }
 
-#pragma mark - Rescheduling support
+// MARK: - Rescheduling support
 - (OCHTTPRequestInstruction)pipeline:(OCHTTPPipeline *)pipeline instructionForFinishedTask:(OCHTTPPipelineTask *)task instruction:(OCHTTPRequestInstruction)incomingInstruction error:(NSError *)error
 {
 	OCHTTPRequestInstruction instruction = OCHTTPRequestInstructionDeliver;
@@ -980,7 +987,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (instruction);
 }
 
-#pragma mark - Connection validation
+// MARK: - Connection validation
 - (BOOL)shouldTriggerConnectionValidationDueToResponseToURL:(NSURL *)triggeringURL
 {
 	/*
@@ -1263,7 +1270,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - User certificate approval changes
+// MARK: - User certificate approval changes
 - (void)_connectionCertificateUserApproved
 {
 	if ((_delegate!=nil) && [_delegate respondsToSelector:@selector(connectionCertificateUserApproved:)])
@@ -1272,7 +1279,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Connect & Disconnect
+// MARK: - Connect & Disconnect
 - (NSProgress *)connectWithCompletionHandler:(void(^)(NSError *error, OCIssue *issue))completionHandler
 {
 	/*
@@ -1676,7 +1683,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Server Status
+// MARK: - Server Status
 - (NSProgress *)requestServerStatusWithCompletionHandler:(void(^)(NSError *error, OCHTTPRequest *request, NSDictionary<NSString *,id> *statusInfo))completionHandler
 {
 	OCHTTPRequest *statusRequest;
@@ -1788,7 +1795,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (NO);
 }
 
-#pragma mark - Metadata actions
+// MARK: - Metadata actions
 - (NSMutableArray <OCXMLNode *> *)_davItemAttributes
 {
 	NSMutableArray <OCXMLNode *> *ocPropAttributes = [[NSMutableArray alloc] initWithObjects:
@@ -2187,7 +2194,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	[self finishActionWithTrackingID:trackingID];
 }
 
-#pragma mark - Estimates
+// MARK: - Estimates
 - (NSNumber *)estimatedTimeForTransferRequest:(OCHTTPRequest *)request withExpectedResponseLength:(NSUInteger)expectedResponseLength confidence:(double * _Nullable)outConfidence
 {
 	double longlivedConfidence = 0;
@@ -2241,12 +2248,12 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (self.longLivedPipeline);
 }
 
-#pragma mark - Actions
+// MARK: - Actions
 
-#pragma mark - File transfer: upload
+// MARK: - File transfer: upload
 // => please see OCConnection+Upload
 
-#pragma mark - File transfer: download
+// MARK: - File transfer: download
 - (OCProgress *)downloadItem:(OCItem *)item to:(NSURL *)targetURL options:(OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget
 {
 	OCProgress *requestProgress = nil;
@@ -2428,7 +2435,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Action: Item update
+// MARK: - Action: Item update
 - (OCProgress *)updateItem:(OCItem *)item properties:(NSArray <OCItemPropertyName> *)properties options:(OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget
 {
 	OCActionTrackingID actionTrackingID = OCConnectionInferActionTrackingID(options, eventTarget);
@@ -2608,7 +2615,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Action: Create Directory
+// MARK: - Action: Create Directory
 - (OCProgress *)createFolder:(NSString *)folderName inside:(OCItem *)parentItem options:(OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget
 {
 	OCActionTrackingID actionTrackingID = OCConnectionInferActionTrackingID(options, eventTarget);
@@ -2745,7 +2752,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Action: Copy Item + Move Item
+// MARK: - Action: Copy Item + Move Item
 - (OCProgress *)moveItem:(OCItem *)item to:(OCItem *)parentItem withName:(NSString *)newName options:(OCConnectionOptions)options resultTarget:(OCEventTarget *)eventTarget
 {
 	OCProgress *requestProgress;
@@ -2934,7 +2941,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Action: Delete Item
+// MARK: - Action: Delete Item
 - (OCProgress *)deleteItem:(OCItem *)item requireMatch:(BOOL)requireMatch resultTarget:(OCEventTarget *)eventTarget
 {
 	OCActionTrackingID actionTrackingID = OCConnectionInferActionTrackingID(((OCConnectionOptions)nil), eventTarget);
@@ -3089,7 +3096,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Action: Retrieve Thumbnail
+// MARK: - Action: Retrieve Thumbnail
 - (NSProgress *)retrieveThumbnailFor:(OCItem *)item to:(NSURL *)localThumbnailURL maximumSize:(CGSize)size resultTarget:(OCEventTarget *)eventTarget
 {
 	return ([self retrieveThumbnailFor:item to:localThumbnailURL maximumSize:size waitForConnectivity:YES resultTarget:eventTarget]);
@@ -3258,7 +3265,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Report API
+// MARK: - Report API
 - (nullable OCProgress *)filterFilesWithRules:(nullable NSDictionary<OCItemPropertyName, id> *)filterRules properties:(nullable NSArray<OCXMLNode *> *)properties resultTarget:(OCEventTarget *)eventTarget
 {
 	NSURL *endpointURL = [self URLForEndpoint:OCConnectionEndpointIDWebDAVRoot options:nil];
@@ -3367,7 +3374,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 }
 
-#pragma mark - Sending requests
+// MARK: - Sending requests
 - (NSProgress *)sendRequest:(OCHTTPRequest *)request ephermalCompletionHandler:(OCHTTPRequestEphermalResultHandler)ephermalResultHandler
 {
 	// Attach to pipelines
@@ -3386,7 +3393,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (request.progress.progress);
 }
 
-#pragma mark - Sending requests synchronously
+// MARK: - Sending requests synchronously
 - (NSError *)sendSynchronousRequest:(OCHTTPRequest *)request
 {
 	__block NSError *retError = nil;
@@ -3401,7 +3408,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	return (retError);
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"CONN"]);

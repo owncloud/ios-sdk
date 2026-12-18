@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -64,7 +71,7 @@
 
 @implementation OCHTTPPipeline
 
-#pragma mark - User agent
+// MARK: - User agent
 + (nullable NSString *)stringForTemplate:(NSString *)userAgentTemplate variables:(nullable NSDictionary<NSString *, NSString *> *)variables
 {
 	NSString *bundleName = @"App";
@@ -117,7 +124,7 @@
 	return (userAgent);
 }
 
-#pragma mark - Lifecycle
+// MARK: - Lifecycle
 - (instancetype)initWithIdentifier:(OCHTTPPipelineID)identifier backend:(nullable OCHTTPPipelineBackend *)backend configuration:(NSURLSessionConfiguration *)sessionConfiguration
 {
 	if ((self = [super init]) != nil)
@@ -283,7 +290,7 @@
 	}
 }
 
-#pragma mark - Queue recovery
+// MARK: - Queue recovery
 - (void)_recoverQueueForURLSession:(NSURLSession *)urlSession completionHandler:(dispatch_block_t)completionHandler
 {
 	__block NSArray <NSURLSessionTask *> *urlSessionTasks = nil;
@@ -416,7 +423,7 @@
 	}];
 }
 
-#pragma mark - Request handling
+// MARK: - Request handling
 - (void)enqueueRequest:(OCHTTPRequest *)request forPartitionID:(OCHTTPPipelinePartitionID)partitionID
 {
 	[self enqueueRequest:request forPartitionID:partitionID isFinal:NO];
@@ -588,7 +595,7 @@
 	}];
 }
 
-#pragma mark - Scheduling
+// MARK: - Scheduling
 - (void)setPipelineNeedsScheduling
 {
 	@synchronized(self)
@@ -1330,7 +1337,7 @@
 	}
 }
 
-#pragma mark - Request result handling
+// MARK: - Request result handling
 - (void)finishedTask:(OCHTTPPipelineTask *)task withResponse:(OCHTTPResponse *)response
 {
 	[self queueBlock:^{
@@ -1774,7 +1781,7 @@
 	}];
 }
 
-#pragma mark - Attach & detach partition handlers
+// MARK: - Attach & detach partition handlers
 - (void)attachPartitionHandler:(id<OCHTTPPipelinePartitionHandler>)partitionHandler completionHandler:(nullable OCCompletionHandler)completionHandler
 {
 	[self queueInline:^{
@@ -1903,7 +1910,7 @@
 	return (0);
 }
 
-#pragma mark - Remove partition
+// MARK: - Remove partition
 - (void)destroyPartition:(OCHTTPPipelinePartitionID)partitionID completionHandler:(nullable OCCompletionHandler)completionHandler
 {
 	OCLogVerbose(@"destroy partitionID=%@", partitionID);
@@ -1969,7 +1976,7 @@
 	}];
 }
 
-#pragma mark - Partition empty handling
+// MARK: - Partition empty handling
 - (void)addEmptyHandler:(dispatch_block_t)emptyHandler forPartition:(OCHTTPPipelinePartitionID)partitionID
 {
 	@synchronized(_partitionEmptyHandlers)
@@ -2030,7 +2037,7 @@
 	}
 }
 
-#pragma mark - Shutdown
+// MARK: - Shutdown
 - (void)finishTasksAndInvalidateWithCompletionHandler:(dispatch_block_t)completionHandler
 {
 	OCLogVerbose(@"finish tasks and invalidate");
@@ -2089,7 +2096,7 @@
 	}];
 }
 
-#pragma mark - Background URL session finishing
+// MARK: - Background URL session finishing
 - (void)attachBackgroundURLSessionWithConfiguration:(NSURLSessionConfiguration *)backgroundSessionConfiguration handlingCompletionHandler:(dispatch_block_t)handlingCompletionHandler
 {
 	@synchronized(self)
@@ -2119,13 +2126,13 @@
 	}
 }
 
-#pragma mark - Accessors
+// MARK: - Accessors
 - (BOOL)backgroundSessionBacked
 {
 	return (_urlSessionIdentifier != nil);
 }
 
-#pragma mark - NSURLSessionDelegate
+// MARK: - NSURLSessionDelegate
 - (void)URLSessionDidFinishEventsForBackgroundURLSession:(NSURLSession *)session
 {
 	NSString *sessionIdentifier = session.configuration.identifier;
@@ -2199,7 +2206,7 @@
 	}
 }
 
-#pragma mark - NSURLSessionTaskDelegate
+// MARK: - NSURLSessionTaskDelegate
 - (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)urlSessionTask didCompleteWithError:(nullable NSError *)error
 {
 	NSError *backendError = nil;
@@ -2439,7 +2446,7 @@
 }
 
 
-#pragma mark - NSURLSessionDataDelegate
+// MARK: - NSURLSessionDataDelegate
 - (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)urlSessionDataTask didReceiveData:(NSData *)data
 {
 	[self queueBlock:^{
@@ -2475,7 +2482,7 @@
 }
 
 
-#pragma mark - NSURLSessionDownloadDelegate
+// MARK: - NSURLSessionDownloadDelegate
 - (nullable NSURL *)_URLForPartitionID:(nullable OCHTTPPipelinePartitionID)partitionID requestID:(nullable OCHTTPRequestID)requestID
 {
 	NSURL *url = [_backend.temporaryFilesRoot URLByAppendingPathComponent:_identifier]; // Add pipeline ID
@@ -2556,7 +2563,7 @@
 	// OCLogVerbose(@"DOWNLOADTASK FINISHED: %@ %@ %@", downloadTask, location, request);
 }
 
-#pragma mark - Cellular Switch / Network observation
+// MARK: - Cellular Switch / Network observation
 - (void)_cellularSwitchChanged:(NSNotification *)notification
 {
 	[self setPipelineNeedsScheduling];
@@ -2567,7 +2574,7 @@
 	[self setPipelineNeedsScheduling];
 }
 
-#pragma mark - Metrics
+// MARK: - Metrics
 - (void)addMetrics:(OCHTTPPipelineTaskMetrics *)metrics withTask:(NSURLSessionTask *)task
 {
 	if ((metrics != nil) && (task != nil))
@@ -2734,7 +2741,7 @@
 	return (nil);
 }
 
-#pragma mark - Progress
+// MARK: - Progress
 - (nullable NSProgress *)progressForRequestID:(OCHTTPRequestID)requestID
 {
 	OCHTTPPipelineTask *task;
@@ -2747,7 +2754,7 @@
 	return (nil);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCHTTPPipeline)
 
 + (OCClassSettingsIdentifier)classSettingsIdentifier
@@ -2787,7 +2794,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCHTTPPipeline)
 	});
 }
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (nonnull NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"HTTP"]);
@@ -2813,7 +2820,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCHTTPPipeline)
 	return (logTags);
 }
 
-#pragma mark - Queue
+// MARK: - Queue
 - (void)queueInline:(dispatch_block_t)block
 {
 	if (_backend.isOnQueueThread)

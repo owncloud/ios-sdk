@@ -15,7 +15,7 @@
 
 @implementation MiscTests
 
-#pragma mark - NSURL+OCURLNormalization
+// MARK: - NSURL+OCURLNormalization
 - (void)testURLNormalization
 {
 	// Test variations, leading and trailing space, missing or lower/uppercase scheme
@@ -70,7 +70,7 @@
 	}
 }
 
-#pragma mark - XML en-/decoding
+// MARK: - XML en-/decoding
 - (void)testXMLEncoding
 {
 	// Just a playground right now.. proper tests coming.
@@ -182,7 +182,7 @@
 	XCTAssert([error.localizedDescription isEqual:@"Server down for maintenance."]);
 }
 
-#pragma mark - OCCache
+// MARK: - OCCache
 - (void)testCacheCountLimit
 {
 	OCCache *cache = [OCCache new];
@@ -249,7 +249,7 @@
 	XCTAssert([cache objectForKey:@"3"] != nil, @"Value 3 still in cache");
 }
 
-#pragma mark - OCUser
+// MARK: - OCUser
 - (void)testUserSerialization
 {
 	OCUser *user = [OCUser new];
@@ -275,7 +275,7 @@
 	XCTAssert([deserializedUser.emailAddress isEqual:user.emailAddress]);
 }
 
-#pragma mark - OCHTTPStatus
+// MARK: - OCHTTPStatus
 - (void)testHTTPStatus
 {
 	// isError
@@ -309,7 +309,7 @@
 	XCTAssert([[NSError errorWithOCError:OCErrorInternal] HTTPStatus] == nil);
 }
 
-#pragma mark - NSData hashing extension
+// MARK: - NSData hashing extension
 - (void)testHashes
 {
 	NSData *data = [@"Hello" dataUsingEncoding:NSUTF8StringEncoding];
@@ -322,7 +322,7 @@
 
 }
 
-#pragma mark - Formatting
+// MARK: - Formatting
 - (void)testStringFormatting
 {
 	XCTAssert([@"The quick brown fox jumps" isEqual:[@"The quick brown fox jumps" leftPaddedMinLength:10]]);
@@ -341,7 +341,7 @@
 	XCTAssert([@"     The quick brown fox jumps" isEqual:[@"The quick brown fox jumps" rightPaddedMaxLength:30]]);
 }
 
-#pragma mark - OCIPCNotificationCenter
+// MARK: - OCIPCNotificationCenter
 - (void)testIPNotifications
 {
 	OCIPNotificationCenter *notificationCenter = OCIPNotificationCenter.sharedNotificationCenter;
@@ -400,7 +400,7 @@
 	[self waitForExpectations:@[ darwinMessageSentExpectation, observerExpectation, secondObserverExpectation ] timeout:3 enforceOrder:YES];
 }
 
-#pragma mark - OCAsyncSequentialQueue
+// MARK: - OCAsyncSequentialQueue
 - (void)testAsyncSequentialQueue
 {
 	OCAsyncSequentialQueue *sequentialQueue = [OCAsyncSequentialQueue new];
@@ -465,7 +465,7 @@
 	XCTAssert(executedJobCount==executedCompletionHandlerCount);
 }
 
-#pragma mark - Rate limiter
+// MARK: - Rate limiter
 - (void)testRateLimiter
 {
 	XCTestExpectation *expectFirstInvocation = [self expectationWithDescription:@"Expect first invocation"];
@@ -548,7 +548,7 @@
 	OCLog(@"%@ received %ld notifications, %@ awaits: %@", otherNotificationCenter, receivedNotifications, ipNotificationCenter, [ipNotificationCenter valueForKey:@"_ignoreCountsByNotificationName"]);
 }
 
-#pragma mark - NSString+NameConflicts
+// MARK: - NSString+NameConflicts
 - (void)testNameConflictDetectionWithExtension
 {
 	{
@@ -757,7 +757,7 @@
 
 }
 
-#pragma mark - NSDictionary+OCExpand
+// MARK: - NSDictionary+OCExpand
 - (void)testDictionaryExpansion
 {
 	NSDictionary *dictToExpand = @{

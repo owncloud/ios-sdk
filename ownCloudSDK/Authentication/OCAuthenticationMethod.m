@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -31,7 +38,7 @@
 
 @synthesize cachedAuthenticationDataID = _cachedAuthenticationDataID;
 
-#pragma mark - Registration
+// MARK: - Registration
 + (NSMutableSet <Class> *)_registeredAuthenticationMethodClasses
 {
 	static dispatch_once_t onceToken;
@@ -80,7 +87,7 @@
 	return (Nil);
 }
 
-#pragma mark - Identification
+// MARK: - Identification
 + (OCAuthenticationMethodType)type
 {
 	return (OCAuthenticationMethodTypePassphrase);
@@ -101,7 +108,7 @@
 	return ([[self class] name]);
 }
 
-#pragma mark - Authentication Data Access
+// MARK: - Authentication Data Access
 + (BOOL)usesUserName
 {
 	return ([self type] == OCAuthenticationMethodTypePassphrase);
@@ -119,7 +126,7 @@
 	return (nil);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -172,7 +179,7 @@
 	[self flushCachedAuthenticationSecret];
 }
 
-#pragma mark - Authentication Method Detection
+// MARK: - Authentication Method Detection
 + (NSArray <OCHTTPRequest *> *)detectionRequestsForConnection:(OCConnection *)connection options:(nullable OCAuthenticationMethodDetectionOptions)options
 {
 	return(nil);
@@ -186,7 +193,7 @@
 	}
 }
 
-#pragma mark - Authentication / Deauthentication ("Login / Logout")
+// MARK: - Authentication / Deauthentication ("Login / Logout")
 - (void)authenticateConnection:(OCConnection *)connection withCompletionHandler:(OCAuthenticationMethodAuthenticationCompletionHandler)completionHandler
 {
 	// Implemented by subclasses
@@ -224,7 +231,7 @@
 	return (nil);
 }
 
-#pragma mark - Authentication Data ID computation
+// MARK: - Authentication Data ID computation
 + (nullable OCAuthenticationDataID)authenticationDataIDForAuthenticationData:(nullable NSData *)authenticationData
 {
 	OCAuthenticationDataID identifier = nil;
@@ -237,7 +244,7 @@
 	return (identifier);
 }
 
-#pragma mark - Generate bookmark authentication data
+// MARK: - Generate bookmark authentication data
 - (void)generateBookmarkAuthenticationDataWithConnection:(OCConnection *)connection options:(OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options completionHandler:(void(^)(NSError *error, OCAuthenticationMethodIdentifier authenticationMethodIdentifier, NSData *authenticationData))completionHandler
 {
 	// Implemented by subclasses
@@ -247,7 +254,7 @@
 	}
 }
 
-#pragma mark - Authentication Secret Caching
+// MARK: - Authentication Secret Caching
 - (id)cachedAuthenticationSecretForConnection:(OCConnection *)connection
 {
 	id cachedAuthenticationSecret = nil;
@@ -299,13 +306,13 @@
 	}
 }
 
-#pragma mark - Wait for authentication
+// MARK: - Wait for authentication
 - (BOOL)canSendAuthenticatedRequestsForConnection:(OCConnection *)connection withAvailabilityHandler:(OCConnectionAuthenticationAvailabilityHandler)availabilityHandler
 {
 	return (YES);
 }
 
-#pragma mark - Handle responses before they are delivered to the request senders
+// MARK: - Handle responses before they are delivered to the request senders
 - (NSError *)handleRequest:(OCHTTPRequest *)request response:(OCHTTPResponse *)response forConnection:(OCConnection *)connection withError:(NSError *)error
 {
 	// If a request returns with an UNAUTHORIZED status code, turn it into an actual error
@@ -331,7 +338,7 @@
 	return (error);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCAuthenticationMethod)
 
 + (OCClassSettingsIdentifier)classSettingsIdentifier
@@ -381,7 +388,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCAuthenticationMethod)
 	});
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return ([NSArray arrayWithObjects:@"AUTH", [[self.identifier componentsSeparatedByString:@"."].lastObject capitalizedString], nil]);
