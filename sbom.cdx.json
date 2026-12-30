@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f9d09f51-84d5-47db-97d1-277b9a136edc",
+  "serialNumber": "urn:uuid:93005374-8f36-4c36-93e9-04a1c5d48f92",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T11:38:30Z",
+    "timestamp": "2026-12-30T19:00:42Z",
     "tools": {
       "components": [
         {
@@ -43,7 +43,7 @@
       "version": "13.0",
       "type": "library",
       "bom-ref": "pkg:application/ownCloudSDK@13.0",
-      "purl": "pkg:github/owncloud/ios-sdk@4b15c939fa80c67a5307bbf6986ad8ddf5f9071b",
+      "purl": "pkg:github/owncloud/ios-sdk@1bd68cb8b6c594d2edb53ba6fa5ae3224f409f85",
       "supplier": {
         "name": "ownCloud GmbH",
         "url": [
@@ -89,6 +89,7 @@
         {
           "license": {
             "id": "Apache-2.0",
+            "acknowledgement": "concluded",
             "url": "https://github.com/krzyzanowskim/OpenSSL/blob/3.6.5000/LICENSE.txt"
           }
         }
@@ -161,6 +162,7 @@
         {
           "license": {
             "id": "MIT",
+            "acknowledgement": "concluded",
             "url": "https://github.com/brainhub/SHA3IUF/blob/fc8504750a5c2174a1874094dd05e6a0d8797753/LICENSE"
           }
         }
@@ -253,8 +255,8 @@
           ]
         }
       },
-      "timestamp": "2026-12-08T11:38:30Z",
-      "text": "This Software Bill-of-Materials (SBOM) document was created on Tuesday, December 8, 2026. The xBOM tools used are: swift and cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'ownCloudSDK' with version '13.0'. The package type in this SBOM is swift with a single purl namespace 'github.com/krzyzanowskim' described under components. The components were identified from the source files: ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved, ownCloudSDK/External/SHA3IUF/Package.swift."
+      "timestamp": "2026-12-30T19:00:42Z",
+      "text": "This Software Bill-of-Materials (SBOM) document was created on Wednesday, December 30, 2026. The xBOM tools used are: swift and cdxgen. The data was captured during the build lifecycle phase. The document describes an application named 'ownCloudSDK' with version '13.0'. The package type in this SBOM is swift with a single purl namespace 'github.com/krzyzanowskim' described under components. The components were identified from the source files: ownCloudSDK.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved, ownCloudSDK/External/SHA3IUF/Package.swift."
     }
   ],
   "citations": [
@@ -264,7 +266,7 @@
       ],
       "attributedTo": "pkg:npm/@cdxgen/cdxgen@13.9.0",
       "note": "Component inventory collected by cdxgen 13.9.0.",
-      "timestamp": "2026-12-08T11:38:30Z"
+      "timestamp": "2026-12-30T19:00:42Z"
     }
   ]
 }
