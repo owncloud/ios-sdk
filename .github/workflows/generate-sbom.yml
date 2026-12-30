@@ -7,7 +7,6 @@ on:
       - master
       - feature/*
       - fix/*
-      - license-change/*
   workflow_dispatch:
     inputs:
       force_refresh:
