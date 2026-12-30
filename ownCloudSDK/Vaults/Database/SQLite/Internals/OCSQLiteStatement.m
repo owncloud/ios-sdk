@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -68,7 +75,7 @@
 	return(self);
 }
 
-#pragma mark - Release
+// MARK: - Release
 - (void)releaseSQLObjects
 {
 	if (_sqlStatement != NULL)
@@ -129,7 +136,7 @@
 	return (_parameterNamesByIndex);
 }
 
-#pragma mark - Binding values
+// MARK: - Binding values
 - (void)bindParameterValue:(id)value atIndex:(int)paramIdx
 {
 	if (_sqlStatement != NULL)
@@ -242,7 +249,7 @@
 	}
 }
 
-#pragma mark - Resetting
+// MARK: - Resetting
 - (void)claim
 {
 	@synchronized(OCSQLiteStatement.class)
@@ -304,7 +311,7 @@
 	return (NO);
 }
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p, query: %@, native: %p, claimed: %d (total: %lu)>", NSStringFromClass(self.class), self, _query, _sqlStatement, _isClaimed, (unsigned long)_claimedCounter]);

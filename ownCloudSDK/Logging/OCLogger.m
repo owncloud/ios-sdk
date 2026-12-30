@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -189,7 +196,7 @@ static OCClassSettingsUserPreferencesMigrationIdentifier OCClassSettingsUserPref
 	return (sharedLogger);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 
 + (OCClassSettingsIdentifier)classSettingsIdentifier
@@ -372,7 +379,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	});
 }
 
-#pragma mark - Settings
+// MARK: - Settings
 + (OCLogLevel)logLevel
 {
 	if (!sOCLogLevelInitialized)
@@ -548,7 +555,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	return (synchronousLoggingEnabled);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	if ((self = [super init]) != nil)
@@ -587,13 +594,13 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	}
 }
 
-#pragma mark - Conditions
+// MARK: - Conditions
 + (BOOL)logsForLevel:(OCLogLevel)level
 {
 	return (sOCLogLevel <= level);
 }
 
-#pragma mark - Logging
+// MARK: - Logging
 - (void)appendLogLevel:(OCLogLevel)logLevel functionName:(NSString *)functionName file:(NSString *)file line:(NSUInteger)line tags:(nullable NSArray<OCLogTagName> *)tags message:(NSString *)formatString, ...
 {
 	if ([OCLogger logsForLevel:logLevel])
@@ -797,7 +804,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	return (object);
 }
 
-#pragma mark - Sources
+// MARK: - Sources
 - (void)addSource:(OCLogSource *)logSource
 {
 	@synchronized(self)
@@ -816,7 +823,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	}
 }
 
-#pragma mark - Filters
+// MARK: - Filters
 - (void)addFilter:(OCLogFilter)filter
 {
 	if (filter == nil) { return; }
@@ -843,7 +850,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	}
 }
 
-#pragma mark - Writers
+// MARK: - Writers
 - (void)addWriter:(OCLogWriter *)logWriter
 {
 	dispatch_async(_writeQueue, ^{
@@ -919,7 +926,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	}
 }
 
-#pragma mark - Toggles
+// MARK: - Toggles
 - (void)addToggle:(OCLogToggle *)logToggle
 {
 	if ((logToggle!=nil) && (logToggle.identifier != nil))
@@ -951,7 +958,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCLogger)
 	}
 }
 
-#pragma mark - Log intro
+// MARK: - Log intro
 - (NSString *)logIntro
 {
 	static NSString *cachedLogIntro;

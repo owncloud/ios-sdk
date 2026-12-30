@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -28,7 +35,7 @@
 
 @implementation OCCore (ConnectionStatus)
 
-#pragma mark - Signal providers
+// MARK: - Signal providers
 - (void)addSignalProvider:(OCCoreConnectionStatusSignalProvider *)provider
 {
 	if (provider==nil) { return; }
@@ -63,7 +70,7 @@
 	}
 }
 
-#pragma mark - Connection status computation
+// MARK: - Connection status computation
 - (void)recomputeConnectionStatus
 {
 	OCCoreConnectionStatus computedConnectionStatus = OCCoreConnectionStatusOffline;
@@ -206,7 +213,7 @@
 	[self updateConnectionStatus:computedConnectionStatus withSignal:computedSignal];
 }
 
-#pragma mark - Connnection status updates
+// MARK: - Connnection status updates
 - (NSString *)_descriptionForConnectionStatus:(OCCoreConnectionStatus)status
 {
 	switch (status)
@@ -357,7 +364,7 @@
 	}
 }
 
-#pragma mark - OCConnection tracking
+// MARK: - OCConnection tracking
 - (void)connectionChangedState:(OCConnection *)connection
 {
 	BOOL hasUnsolvedIssues = NO;
@@ -458,7 +465,7 @@
 	return (defaultInstruction);
 }
 
-#pragma mark - Reporting
+// MARK: - Reporting
 - (void)reportResponseIndicatingMaintenanceMode
 {
 	[_serverStatusSignalProvider reportResponseIndicatingMaintenanceMode];

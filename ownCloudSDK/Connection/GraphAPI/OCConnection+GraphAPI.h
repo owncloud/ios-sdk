@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -30,11 +37,11 @@ typedef void(^OCRetrieveUserPermissionsCompletionHandler)(NSError * _Nullable er
 
 @interface OCConnection (GraphAPI)
 
-#pragma mark - User Info
+// MARK: - User Info
 - (nullable NSProgress *)retrieveLoggedInGraphUserWithCompletionHandler:(OCRetrieveLoggedInGraphUserCompletionHandler)completionHandler;
 - (nullable NSProgress *)retrievePermissionsListForUser:(OCUser *)user withCompletionHandler:(OCRetrieveUserPermissionsCompletionHandler)completionHandler;
 
-#pragma mark - Drives
+// MARK: - Drives
 @property(strong,nullable,nonatomic) NSArray<OCDrive *> *drives; //!< Current list of known drives
 @property(strong,nullable,nonatomic) NSArray<OCShareRole *> *globalShareRoles; //!< Global list of share roles
 
@@ -43,14 +50,14 @@ typedef void(^OCRetrieveUserPermissionsCompletionHandler)(NSError * _Nullable er
 
 - (nullable NSProgress *)retrieveDriveListWithCompletionHandler:(OCRetrieveDriveListCompletionHandler)completionHandler; //!< Retrieves a list of drives and updates .drives
 
-#pragma mark - Permissions
+// MARK: - Permissions
 - (NSURL *)permissionsURLForDriveWithID:(OCDriveID)driveID fileID:(nullable OCFileID)fileID permissionID:(nullable OCShareID)shareID; //!< Returns the API URL for the provided driveID [+ fileID [+ shareID]]
 
 - (nullable NSProgress *)retrievePermissionsForLocation:(OCLocation *)location completionHandler:(OCConnectionShareRetrievalCompletionHandler)completionHandler; //!< Retrieves the permissions for a drive and returns them as OCShares. The original GAPermission objects remain available as OCShare.originGAPermission but should only be used for debugging. The passed location must contain a fileID when not querying a root path
 
 - (nullable NSArray<OCShareActionID> *)shareActionsForDrive:(OCDrive *)drive; //!< Return all allowed share actions composed from the user's role(s) and group role(s) the user is a member of
 
-#pragma mark - Share Rolees
+// MARK: - Share Rolees
 - (nullable NSProgress *)retrieveRoleDefinitionsWithCompletionHandler:(nullable OCRetrieveRoleDefinitionsCompletionHandler)completionHandler; //!< Retrieves the global list of all role definitions from the server
 
 @end

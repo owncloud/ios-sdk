@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -30,30 +37,30 @@ typedef OCResourceRequest * _Nullable(^OCDataItemPresentableResourceRequestProvi
 
 @interface OCDataItemPresentable : NSObject <OCDataItem, OCDataItemVersioning>
 
-#pragma mark - OCDataItem conformance
+// MARK: - OCDataItem conformance
 @property(strong) OCDataItemReference dataItemReference;
 @property(nullable,strong) OCDataItemType originalDataItemType;
 
-#pragma mark - OCDataItemVersion conformance
+// MARK: - OCDataItemVersion conformance
 @property(nullable,strong) OCDataItemVersion dataItemVersion;
 
-#pragma mark - Presentable properties
+// MARK: - Presentable properties
 @property(strong,nullable) UIImage *image;
 @property(strong,nullable) NSString *title;
 @property(strong,nullable) NSString *subtitle;
 
-#pragma mark - Initialization
+// MARK: - Initialization
 - (instancetype)init NS_UNAVAILABLE; //!< Always returns nil. Please use the designated initializer instead.
 - (instancetype)initWithReference:(OCDataItemReference)reference originalDataItemType:(nullable OCDataItemType)originalDataItemType version:(nullable OCDataItemVersion)dataItemVersion NS_DESIGNATED_INITIALIZER; //!< Initialize with reference of item from which the presentable representation is derived
 - (instancetype)initWithItem:(id<OCDataItem>)item NS_DESIGNATED_INITIALIZER; //!< Initialize with reference, originalDataItemType and (where available) dataItemVersion of item from which the presentable representation is derived
 
-#pragma mark - Asynchronous resource retrieval
+// MARK: - Asynchronous resource retrieval
 @property(strong,nullable) NSArray<OCDataItemPresentableResource> *availableResources; //!< Set of available resources that can be requested
 @property(copy,nullable) OCDataItemPresentableResourceRequestProvider resourceRequestProvider; //!< Resource request provider, used by - provideResourceRequest:withOptions:completionHandler:
 
 - (nullable OCResourceRequest *)provideResourceRequest:(OCDataItemPresentableResource)presentableResource withOptions:(nullable OCDataViewOptions)options error:(NSError * _Nullable * _Nullable)outError; //!< Returns an OCResourceRequest for a particular resource associated with the presentable, i.e. a thumbnail, using the presentable's resourceRequestProvider
 
-#pragma mark - Children data source provider
+// MARK: - Children data source provider
 @property(copy,nullable) OCDataItemHasChildrenProvider hasChildrenProvider;
 @property(copy,nullable) OCDataItemChildrenDataSourceProvider childrenDataSourceProvider;
 

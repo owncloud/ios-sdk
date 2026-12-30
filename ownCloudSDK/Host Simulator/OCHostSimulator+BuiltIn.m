@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2020, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -106,7 +113,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Reject Downloads 500
+// MARK: - Reject Downloads 500
 + (OCHostSimulator *)simulateRejectDownloads500
 {
 	// Rejects all GET requests to the WebDAV endpoint with a 500 server errror
@@ -124,7 +131,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	}]);
 }
 
-#pragma mark - Only 404
+// MARK: - Only 404
 + (OCHostSimulator *)simulateOnly404
 {
 	// Respond to all requests with a 404 server errror
@@ -135,7 +142,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	}]);
 }
 
-#pragma mark - Five seconds of 404
+// MARK: - Five seconds of 404
 + (OCHostSimulator *)fiveSecondsOf404
 {
 	static NSString *fiveSecondsOf404StartDateKey = @"fiveSecondsOf404";
@@ -161,7 +168,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	}]);
 }
 
-#pragma mark - Cookie redirection / APM simulator
+// MARK: - Cookie redirection / APM simulator
 + (instancetype)cookieRedirectSimulatorWithRequestWithoutCookiesHandler:(dispatch_block_t)requestWithoutCookiesHandler requestForCookiesHandler:(dispatch_block_t)requestForCookiesHandler requestWithCookiesHandler:(dispatch_block_t)requestWithCookiesHandler
 {
 	return ([self cookieRedirectSimulatorWithRequestWithoutCookiesHandler:requestWithoutCookiesHandler requestForCookiesHandler:requestForCookiesHandler requestWithCookiesHandler:requestWithCookiesHandler bogusTimeout:0]);
@@ -246,7 +253,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Web Finger
+// MARK: - Web Finger
 + (instancetype)webFingerSimulator
 {
 	OCHostSimulator *hostSimulator;
@@ -288,7 +295,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Auth Race Condition Simulator
+// MARK: - Auth Race Condition Simulator
 + (instancetype)authRaceConditionSimulator
 {
 	OCHostSimulator *hostSimulator;
@@ -328,7 +335,7 @@ static OCHostSimulationIdentifier OCHostSimulationIdentifierActionTimeoutSimulat
 	return (hostSimulator);
 }
 
-#pragma mark - Action Timeout
+// MARK: - Action Timeout
 + (instancetype)actionTimeoutSimulator
 {
 	OCHostSimulator *hostSimulator;

@@ -10,7 +10,7 @@
 #import <ownCloudSDK/ownCloudSDK.h>
 #import <ownCloudMocking/ownCloudMocking.h>
 
-#pragma mark - Partition Simulator
+// MARK: - Partition Simulator
 typedef BOOL(^PartitionSimulatorMeetsSignalRequirements)(OCHTTPPipeline *pipeline, NSSet<OCConnectionSignalID> *requiredSignals, NSError **failWithError);
 
 typedef OCHTTPRequest *(^PartitionSimulatorPrepareRequestForScheduling)(OCHTTPPipeline *pipeline, OCHTTPRequest *request);
@@ -59,7 +59,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 	return (self);
 }
 
-#pragma mark - Requirements
+// MARK: - Requirements
 - (BOOL)pipeline:(OCHTTPPipeline *)pipeline meetsSignalRequirements:(NSSet<OCConnectionSignalID> *)requiredSignals forTask:(OCHTTPPipelineTask *)task failWithError:(NSError *__autoreleasing  _Nullable *)outError
 {
 	if (self.meetsSignalRequirements != nil)
@@ -70,7 +70,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 	return (YES);
 }
 
-#pragma mark - Scheduling
+// MARK: - Scheduling
 - (OCHTTPRequest *)pipeline:(OCHTTPPipeline *)pipeline prepareRequestForScheduling:(OCHTTPRequest *)request
 {
 	if (self.prepareRequestForScheduling != nil)
@@ -101,7 +101,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 	return (OCHTTPRequestInstructionDeliver);
 }
 
-#pragma mark - Certificate validation
+// MARK: - Certificate validation
 - (void)pipeline:(OCHTTPPipeline *)pipeline handleValidationOfRequest:(OCHTTPRequest *)request certificate:(OCCertificate *)certificate validationResult:(OCCertificateValidationResult)validationResult validationError:(NSError *)validationError proceedHandler:(OCConnectionCertificateProceedHandler)proceedHandler
 {
 	if (self.handleValidationOfRequest != nil)
@@ -113,7 +113,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 	proceedHandler(YES, nil);
 }
 
-#pragma mark - Response simulation
+// MARK: - Response simulation
 - (BOOL)pipeline:(OCHTTPPipeline *)pipeline partitionID:(OCHTTPPipelinePartitionID)partitionID simulateRequestHandling:(OCHTTPRequest *)request completionHandler:(void(^)(OCHTTPResponse *response))completionHandler
 {
 	if (_simulateRequestHandling)
@@ -124,7 +124,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 	return (YES);
 }
 
-#pragma mark - Selector delivery
+// MARK: - Selector delivery
 - (void)handleResult:(OCHTTPRequest *)request error:(NSError *)error
 {
 	_handleResult(request, nil, error);
@@ -148,7 +148,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 @end
 
 
-#pragma mark - Progress observer helper class
+// MARK: - Progress observer helper class
 @interface ProgressObserver : NSObject
 
 @property(strong) NSProgress *progress;
@@ -185,7 +185,7 @@ typedef void(^PartitionSimulatorHandleResult)(OCHTTPRequest *request, OCHTTPResp
 
 @end
 
-#pragma mark - Pipeline tests
+// MARK: - Pipeline tests
 @interface HTTPPipelineTests : XCTestCase
 {
 	BOOL _forceDownloads;

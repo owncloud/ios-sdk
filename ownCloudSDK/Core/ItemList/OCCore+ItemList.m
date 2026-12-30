@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -62,7 +69,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	}
 }
 
-#pragma mark - Item List Tasks
+// MARK: - Item List Tasks
 - (void)scheduleItemListTaskForLocation:(OCLocation *)location forDirectoryUpdateJob:(nullable OCCoreDirectoryUpdateJob *)directoryUpdateJob withMeasurement:(nullable OCMeasurement *)measurement
 {
 	BOOL putInQueue = YES;
@@ -1267,7 +1274,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	[_itemListTasksRequestQueue async:requestJob];
 }
 
-#pragma mark - Check for updates
+// MARK: - Check for updates
 - (void)startCheckingForUpdates
 {
 	[self queueBlock:^{
@@ -1632,7 +1639,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	return (_effectivePollForChangesInterval);
 }
 
-#pragma mark - Update Scan finish
+// MARK: - Update Scan finish
 - (void)_finishedUpdateScanWithError:(nullable NSError *)error foundChanges:(BOOL)foundChanges
 {
 	NSArray<OCCoreItemListFetchUpdatesCompletionHandler> *completionHandlers = nil;
@@ -1666,7 +1673,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	}
 }
 
-#pragma mark - Update Scans
+// MARK: - Update Scans
 - (void)scheduleUpdateScanForLocation:(OCLocation *)location waitForNextQueueCycle:(BOOL)waitForNextQueueCycle
 {
 	OCCoreDirectoryUpdateJob *updateJob;
@@ -1847,7 +1854,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 	}
 }
 
-#pragma mark - Periodic scan coordination
+// MARK: - Periodic scan coordination
 /*
 	CONCEPT : Strategy to avoid parallel scans from several processes
 

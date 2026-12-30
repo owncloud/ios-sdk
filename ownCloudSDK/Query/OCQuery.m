@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -31,30 +38,30 @@
 
 @implementation OCQuery
 
-#pragma mark - Location
+// MARK: - Location
 @synthesize queryLocation = _queryLocation;
 @synthesize queryItem = _queryItem;
 
-#pragma mark - State
+// MARK: - State
 @synthesize state = _state;
 
-#pragma mark - Sorting
+// MARK: - Sorting
 @synthesize sortComparator = _sortComparator;
 
-#pragma mark - Filtering
+// MARK: - Filtering
 @synthesize filters = _filters;
 
-#pragma mark - Query results
+// MARK: - Query results
 @synthesize queryResults = _queryResults;
 @synthesize rootItem = _rootItem;
 @synthesize includeRootItem = _includeRootItem;
 
-#pragma mark - Change Sets
+// MARK: - Change Sets
 @synthesize hasChangesAvailable = _hasChangesAvailable;
 @synthesize delegate = _delegate;
 @synthesize changesAvailableNotificationHandler = _changesAvailableNotificationHandler;
 
-#pragma mark - Initializers
+// MARK: - Initializers
 + (instancetype)queryForLocation:(OCLocation *)location
 {
 	OCQuery *query = [self new];
@@ -162,7 +169,7 @@
 	return (self);
 }
 
-#pragma mark - Custom queries
+// MARK: - Custom queries
 - (void)provideFullQueryResultsForCore:(OCCore *)core resultHandler:(OCQueryCustomResultHandler)resultHandler
 {
 	if (_customSource != nil)
@@ -311,7 +318,7 @@
 	}
 }
 
-#pragma mark - Sorting
+// MARK: - Sorting
 - (void)setSortComparator:(NSComparator)sortComparator
 {
 	@synchronized(self)
@@ -322,7 +329,7 @@
 	[self setNeedsRecomputation];
 }
 
-#pragma mark - Filtering
+// MARK: - Filtering
 - (void)addFilter:(id<OCQueryFilter>)filter withIdentifier:(OCQueryFilterIdentifier)identifier
 {
 	if (filter == nil) { return; }
@@ -386,7 +393,7 @@
 	[self setNeedsRecomputation];
 }
 
-#pragma mark - State
+// MARK: - State
 - (void)setState:(OCQueryState)state
 {
 	if (_state != state)
@@ -405,7 +412,7 @@
 	}
 }
 
-#pragma mark - Query results
+// MARK: - Query results
 - (NSArray<OCItem *> *)queryResults
 {
 	NSArray<OCItem *> *queryResults = nil;
@@ -420,7 +427,7 @@
 	return (queryResults);
 }
 
-#pragma mark - Data sources
+// MARK: - Data sources
 - (OCDataSource *)queryResultsDataSource
 {
 	@synchronized(self)
@@ -437,7 +444,7 @@
 	return (_queryResultsDataSource);
 }
 
-#pragma mark - Change Sets
+// MARK: - Change Sets
 - (void)setHasChangesAvailable:(BOOL)hasChangesAvailable
 {
 	BOOL sendUpdates = NO;

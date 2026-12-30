@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2020, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -95,13 +102,13 @@
 	return ((_originIdentifier != nil) && [_originIdentifier isEqual:OCMessageOriginIdentifierDynamic]);
 }
 
-#pragma mark - Mute
+// MARK: - Mute
 - (void)mute
 {
 	_presentedToUser = YES;
 }
 
-#pragma mark - Unified content access
+// MARK: - Unified content access
 - (NSString *)localizedTitle
 {
 	if (_syncIssue != nil)
@@ -122,7 +129,7 @@
 	return (_localizedDescription);
 }
 
-#pragma mark - Choices
+// MARK: - Choices
 - (NSArray<OCMessageChoice *> *)choices
 {
 	if (_syncIssue != nil)
@@ -146,7 +153,7 @@
 	return (nil);
 }
 
-#pragma mark - En-/Decoding
+// MARK: - En-/Decoding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

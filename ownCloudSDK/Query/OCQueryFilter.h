@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -22,7 +29,7 @@
 @class OCItem;
 @class OCQueryFilter;
 
-#pragma mark - Protocol
+// MARK: - Protocol
 @protocol OCQueryFilter <NSObject>
 
 - (BOOL)query:(OCQuery *)query shouldIncludeItem:(OCItem *)item; //!< Returns YES if the item should be part of the query result, NO if it should not be.
@@ -32,11 +39,11 @@
 
 @end
 
-#pragma mark - Types
+// MARK: - Types
 typedef NSString* OCQueryFilterIdentifier; //!< NSString representing a query filter's identifier.
 typedef BOOL(^OCQueryFilterHandler)(OCQuery *query, OCQueryFilter *filter, OCItem *item);  //!< Block used to filter query results. Returns YES if an item should be included in the results, NO otherwise.
 
-#pragma mark - Convenience class
+// MARK: - Convenience class
 @interface OCQueryFilter : NSObject <OCQueryFilter>
 {
 	OCQueryFilterHandler _filterHandler;

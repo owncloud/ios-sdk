@@ -7,9 +7,6 @@ by Felix Schwarz for ownCloud GmbH
     1. [The SDK architecture](#the-sdk-architecture)
     2. [Benefits](#benefits)
 3. [Strategic goals](#strategic-goals)
-4. [User Interface And User Experience](#user-interface-and-user-experience)
-    1. [File List](#file-list)
-    2. [Sharing / Actions](#sharing-actions)
 
 ## A fresh start
 This document explores ideas and concepts for a rewrite of the ownCloud client for iOS.
@@ -86,43 +83,3 @@ A rewrite is a great opportunity to build a new, solid foundation and achieve st
 
 - **Language stability and reach**: Objective-C is a mature, "finished" language with fast compile times and all tools available for development ("language stability"). It can also be mixed with or used from other languages like C++ and Swift ("reach"). It should therefore be used exclusively for the iOS SDK and - in order to move fast and keep the app size small - I'd also recommend using it exclusively for the app.
 
-## User Interface And User Experience Ideas
-
-### File List
-![File List and Sharing](filelist.png)
-
-Based on [Issue 927](https://github.com/owncloud/ios/issues/927) (pictured on the left), here's what a future file list could look like:
-
-- **Numeric content first:** file sizes and the number of files in a folder are easier to read at the start of the line, especially when dates are shown in relative rather than absolute formatting
-
-- **Sharing icons:** replacement of all sharing icons with a human-readable description of the sharing status in the description line. For users with an avatar (or [Gravatar](https://en.gravatar.com/)), the avatars could be displayed inline. Where no avatar is available, a placeholder icon could be used.
-
-- **Download status:** for files that are currently downloading, the action button of the entry should be a combined circular progress/stop icon. This makes currently downloading files easy to find and cancel.
-
-    In addition, the progress and estimated time remaining could be shown in the description line.
-
-- **Typography:** for best readability of the file list, a bigger font size could be used for file and directory names.
-
-- **3D touch / Peek & Pop:** 3D touching an item brings up a combined share/action card (detailed below) via the standard iOS peek & pop mechanism. This way, users with devices supporting 3D touch can quickly glance at details for a file.
-
-    This may be especially useful for files with long names - or for glancing at the absolute date of a file.
-
-### Sharing / Actions
-![Sharing and Actions](actionShare.png)
-
-I'd like to suggest a combined share/action card (pictured on the right), that replaces the planned action sheet and existing share screen and provides - from top to bottom - the following information and actions:
-
-- **File metadata:** file name, file size and absolute file date are displayed in the header. Long file names are broken into multiple lines and displayed in their entirety.
-
-- **Storage status:** the current status (downloaded/available offline - or not) of the file in plain text. The button following that provides actions like "Download" or "Remove", depending on its current local status. The background color changes, depending on the status.
-
-- **Shared:** displays the current sharing status
-    - pressing the "+" lets the user choose between creating a new link or adding a user
-
-    - for users with whom the file is shared, the option to remove the user is provided
-
-    - for links, a share button (invoking the standard iOS share sheet) and a remove button is shown
-
-    - additional information like expiration dates or expiration status could be shown in a second line for each entry
-
-- **Actions:** List of actions not already covered above.

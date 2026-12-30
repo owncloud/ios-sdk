@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2020, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -59,7 +66,7 @@
 	return (globalQueue);
 }
 
-#pragma mark - Init & Dealloc
+// MARK: - Init & Dealloc
 - (instancetype)initWithStorage:(nullable OCKeyValueStore *)storage
 {
 	if ((self = [super init]) != nil)
@@ -92,7 +99,7 @@
 	[_storage removeObserverForOwner:self forKey:OCKeyValueStoreKeySyncIssueQueue];
 }
 
-#pragma mark - Queue
+// MARK: - Queue
 - (void)enqueue:(OCMessage *)newMessage
 {
 	if (newMessage == nil) { return; }
@@ -215,7 +222,7 @@
 	return (foundMessage);
 }
 
-#pragma mark - Queue Handling
+// MARK: - Queue Handling
 - (void)setNeedsMessageHandling
 {
 	[_observerRateLimiter runRateLimitedBlock:^{
@@ -386,7 +393,7 @@
 	}
 }
 
-#pragma mark - Issue resolution
+// MARK: - Issue resolution
 - (void)resolveIssuesForError:(NSError *)error forBookmarkUUID:(OCBookmarkUUID)bookmarkUUID
 {
 	[self _performOnMessage:nil updates:^BOOL(NSMutableArray<OCMessage *> * _Nullable messages, OCMessage * _Nullable message) {
@@ -432,7 +439,7 @@
 	}];
 }
 
-#pragma mark - Presentation
+// MARK: - Presentation
 - (void)addPresenter:(OCMessagePresenter *)presenter
 {
 	if (presenter.identifier == nil)
@@ -616,7 +623,7 @@
 	}];
 }
 
-#pragma mark - Auto resolver
+// MARK: - Auto resolver
 - (void)addAutoResolver:(id<OCMessageAutoResolver>)autoResolver
 {
 	@synchronized(_autoResolvers)
@@ -635,7 +642,7 @@
 	}
 }
 
-#pragma mark - Response handling
+// MARK: - Response handling
 - (void)addResponseHandler:(id<OCMessageResponseHandler>)responseHandler
 {
 	@synchronized(_responseHandlers)

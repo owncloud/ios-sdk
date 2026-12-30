@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -21,7 +28,7 @@
 
 @implementation OCCore (DataSources)
 
-#pragma mark - Drive selections
+// MARK: - Drive selections
 
 - (OCDataSource *)drivesDataSource
 {
@@ -53,7 +60,7 @@
 	return (_disabledDrivesDataSource);
 }
 
-#pragma mark - Shared sort comparator
+// MARK: - Shared sort comparator
 + (NSComparator)sharesSortComparator
 {
 	static dispatch_once_t onceToken;
@@ -93,7 +100,7 @@
 	return (sharesSortComparator);
 }
 
-#pragma mark - Shared with me
+// MARK: - Shared with me
 /*
 		// Shared with user
 		shareQueryWithUser = OCShareQuery(scope: .sharedWithUser, item: nil)
@@ -472,7 +479,7 @@
 }
 
 
-#pragma mark - Shared by me
+// MARK: - Shared by me
 - (void)_updateAllSharedByMeQueryForceStop:(BOOL)forceStop
 {
 	BOOL hasSubscribers;
@@ -648,7 +655,7 @@
 	}]);
 }
 
-#pragma mark - Shared by me (to other users)
+// MARK: - Shared by me (to other users)
 - (OCDataSource *)sharedByMeDataSource
 {
 	@synchronized(self)
@@ -693,7 +700,7 @@
 	return (_sharedByMeGroupedDataSource);
 }
 
-#pragma mark - Shared by link
+// MARK: - Shared by link
 - (OCDataSource *)sharedByLinkDataSource
 {
 	@synchronized(self)
@@ -711,7 +718,7 @@
 	return (_sharedByLinkDataSource);
 }
 
-#pragma mark - Favorites
+// MARK: - Favorites
 - (OCDataSource *)favoritesDataSource
 {
 	@synchronized(self)
@@ -804,7 +811,7 @@
 	}
 }
 
-#pragma mark - Available Offline: Item Policies
+// MARK: - Available Offline: Item Policies
 - (OCDataSource *)availableOfflineItemPoliciesDataSource
 {
 	@synchronized(self)
@@ -885,7 +892,7 @@
 	}];
 }
 
-#pragma mark - Available Offline: Files
+// MARK: - Available Offline: Files
 - (OCDataSource *)availableOfflineFilesDataSource
 {
 	@synchronized(self)
@@ -967,7 +974,7 @@
 }
 
 
-#pragma mark - Polling timer
+// MARK: - Polling timer
 - (void)subscribeToPollingDatasourcesTimer:(OCCoreDataSourcePollType)pollType
 {
 	BOOL start = NO;
@@ -1054,7 +1061,7 @@
 	} copy]);
 }
 
-#pragma mark - Perform polling
+// MARK: - Perform polling
 - (void)_pollSubscribedDataSource:(OCCoreDataSourcePollType)pollType
 {
 	__weak OCCore *weakSelf = self;

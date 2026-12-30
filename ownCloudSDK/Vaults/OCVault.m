@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -66,7 +73,7 @@
 	return ([[NSFileManager defaultManager] fileExistsAtPath:vaultRootURL.path]);
 }
 
-#pragma mark - Fileprovider capability
+// MARK: - Fileprovider capability
 + (BOOL)hostHasFileProvider
 {
 	static BOOL didAutoDetectFromInfoPlist = NO;
@@ -88,7 +95,7 @@
 }
 
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init
 {
 	return (nil);
@@ -360,7 +367,7 @@
 	return (_resourceManager);
 }
 
-#pragma mark - VFS
+// MARK: - VFS
 - (OCVFSCore *)vfs
 {
 	if (_vfsCore == nil)
@@ -374,7 +381,7 @@
 	return (_vfsCore);
 }
 
-#pragma mark - Drives
+// MARK: - Drives
 - (NSArray<OCDrive *> *)activeDrives
 {
 	@synchronized(self)
@@ -785,7 +792,7 @@
 	}
 }
 
-#pragma mark - Operations
+// MARK: - Operations
 - (void)openWithCompletionHandler:(OCCompletionHandler)completionHandler
 {
 	NSError *error = nil;
@@ -953,7 +960,7 @@
 	}
 }
 
-#pragma mark - Wiping
+// MARK: - Wiping
 - (void)wipeItemAtURL:(NSURL *)itemURL returnAfterMove:(BOOL)returnAfterMove withCompletionHandler:(nullable OCCompletionHandler)inCompletionHandler
 {
 	NSURL *temporaryErasureURL = nil;
@@ -1091,7 +1098,7 @@
 }
 
 
-#pragma mark - URL and path builders
+// MARK: - URL and path builders
 - (NSURL *)localDriveRootURLForDriveID:(nullable OCDriveID)driveID
 {
 	NSURL *driveRootURL = nil;
@@ -1201,7 +1208,7 @@
 	return [[[OCAppIdentity sharedAppIdentity] appGroupContainerURL] URLByAppendingPathComponent:OCVaultPathHTTPPipeline];
 }
 
-#pragma mark - URL/path parser
+// MARK: - URL/path parser
 + (nullable OCVaultLocation *)locationForURL:(NSURL *)url
 {
 	OCVaultLocation *location = nil;

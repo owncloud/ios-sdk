@@ -76,7 +76,7 @@
 	[self waitForExpectationsWithTimeout:120 handler:nil];
 }
 
-#pragma mark - Item policy processors
+// MARK: - Item policy processors
 - (void)testAvailableOffline
 {
 	/*
@@ -406,7 +406,7 @@
 	[OCItemPolicyProcessor setUserPreferenceValue:nil forClassSettingsKey:OCClassSettingsKeyItemPolicyVacuumSyncAnchorTTL];
 }
 
-#pragma mark - Claims
+// MARK: - Claims
 - (void)testClaimForLifetimeOfCore
 {
 	/*

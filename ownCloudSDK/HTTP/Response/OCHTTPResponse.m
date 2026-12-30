@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -23,7 +30,7 @@
 
 @synthesize bodyData = _bodyData;
 
-#pragma mark - Init
+// MARK: - Init
 + (instancetype)responseWithRequest:(OCHTTPRequest *)request HTTPError:(nullable NSError *)error
 {
 	return ([[self alloc] initWithRequest:request HTTPError:error]);
@@ -59,7 +66,7 @@
 	_headerFields = httpURLResponse.allHeaderFields;
 }
 
-#pragma mark - Data receipt
+// MARK: - Data receipt
 - (void)appendDataToResponseBody:(NSData *)appendResponseBodyData // temporaryFileURL:(NSURL *)temporaryFileURL
 {
 	@synchronized(self)
@@ -95,7 +102,7 @@
 	return (_bodyData);
 }
 
-#pragma mark - Convenience accessors
+// MARK: - Convenience accessors
 - (NSURL *)redirectURL
 {
 	NSString *locationURLString;
@@ -125,7 +132,7 @@
 	return (contentType);
 }
 
-#pragma mark - Convenience body conversions
+// MARK: - Convenience body conversions
 - (NSStringEncoding)bodyStringEncodingWithFallback:(NSStringEncoding)fallbackEncoding; //!< Returns the body's string encoding - or fallbackEncoding if none was found
 {
 	NSString *textEncodingName;
@@ -234,7 +241,7 @@
 	return (responseDescription);
 }
 
-#pragma mark - Secure Coding
+// MARK: - Secure Coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

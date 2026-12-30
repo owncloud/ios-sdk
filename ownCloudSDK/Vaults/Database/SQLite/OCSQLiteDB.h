@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -113,45 +120,45 @@ typedef void(^OCSQLiteDBBusyStatusHandler)(NSProgress * _Nullable progress); //!
 @property(assign) BOOL logStatements;
 #endif /* OCSQLITE_RAWLOG_ENABLED */
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithURL:(nullable NSURL *)sqliteDatabaseFileURL;
 
-#pragma mark - Open & Close
+// MARK: - Open & Close
 - (void)openWithFlags:(OCSQLiteOpenFlags)flags completionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler;
 - (void)closeWithCompletionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler;
 
-#pragma mark - Table Schemas
+// MARK: - Table Schemas
 - (void)addTableSchema:(OCSQLiteTableSchema *)schema; //!< Adds a table schema to the database. All schemas must be added prior to calling -applyTableSchemasWithCompletionHandler: the database.
 - (void)applyTableSchemasWithCompletionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler; //!< Applies the table schemas: creates tables that don't yet exist, applies all available upgrades for existing tables
 - (void)dropTableSchemas; //!< Drops all table schemas. Useful to save memory after migrations and migration checks have run.
 
-#pragma mark - Execute
+// MARK: - Execute
 - (void)executeQuery:(OCSQLiteQuery *)query; //!< Executes a query. Usually async, but synchronous if called from with in a OCSQLiteTransactionBlock.
 - (void)executeTransaction:(OCSQLiteTransaction *)query; //!< Executes a transaction. Usually async, but synchronous if called from with in a OCSQLiteTransactionBlock.
 - (void)executeOperation:(NSError * _Nullable(^)(OCSQLiteDB *db))operationBlock completionHandler:(nullable OCSQLiteDBCompletionHandler)completionHandler; //!< Executes a block in the internal context, so all calls to -executeQuery: and -executeTransaction: inside this block will be executed synchronously. Will always be scheduled and not be executed immediately, even if called from the internal context.
 - (nullable NSError *)executeOperationSync:(NSError * _Nullable(^)(OCSQLiteDB *db))operationBlock; //!< Executes a block in the internal context synchronously. WARNING: This call may block or deadlock. Use with caution!
 
-#pragma mark - Debug tools
+// MARK: - Debug tools
 - (void)executeQueryString:(NSString *)queryString; //!< Runs a query and logs the result. Meant to simplify debugging.
 
-#pragma mark - WAL checkpointing
+// MARK: - WAL checkpointing
 - (void)checkpoint;
 
-#pragma mark - Background task interface
+// MARK: - Background task interface
 - (void)enterProcessing;
 - (void)leaveProcessing;
 
-#pragma mark - Error handling
+// MARK: - Error handling
 - (nullable NSError *)lastError;
 
-#pragma mark - Insertion Row ID
+// MARK: - Insertion Row ID
 - (nullable NSNumber *)lastInsertRowID; //!< Returns the last insert row ID. May only be used within query and transaction completionHandlers. Will return nil otherwise.
 
-#pragma mark - Collations
+// MARK: - Collations
 - (void)registerCollation:(OCSQLiteCollation *)collation;
 - (nullable OCSQLiteCollation *)collationForName:(OCSQLiteCollationName)name;
 
-#pragma mark - Miscellaneous
+// MARK: - Miscellaneous
 - (void)shrinkMemory; //!< Tells SQLite to release as much memory as it can.
 - (void)flushCache; //!< Tells SQLite to flush its in-memory cache to disk.
 + (int64_t)setMemoryLimit:(int64_t)memoryLimit; //!< Sets a soft heap memory limit for SQLite

@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -37,7 +44,7 @@
 	return (self);
 }
 
-#pragma mark - Convenience accessors
+// MARK: - Convenience accessors
 - (BOOL)isSuccess
 {
 	return ((_code >= 200) && (_code < 300));
@@ -164,7 +171,7 @@
 	return (@(_code).stringValue);
 }
 
-#pragma mark - Error creation
+// MARK: - Error creation
 - (NSError *)error
 {
 	return ([NSError errorWithDomain:OCHTTPStatusErrorDomain code:_code userInfo:nil]);
@@ -190,13 +197,13 @@
 	return ([NSString stringWithFormat:@"<%@: %p, code: %lu>", NSStringFromClass(self.class), self, (unsigned long)_code]);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	return ([[self class] HTTPStatusWithCode:_code]);
 }
 
-#pragma mark - Hash & equality
+// MARK: - Hash & equality
 - (NSUInteger)hash
 {
 	return ([[self class] hash] ^ _code);
@@ -212,7 +219,7 @@
 	return (NO);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

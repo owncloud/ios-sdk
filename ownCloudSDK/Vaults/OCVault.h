@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2018, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -169,23 +176,23 @@ typedef NSDictionary<OCVaultDriveMetadataKey,id>* OCVaultDriveMetadata; //!< Typ
 
 + (BOOL)vaultInitializedForBookmark:(OCBookmark *)bookmark;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)init NS_UNAVAILABLE; //!< Always returns nil. Please use the designated initializer instead.
 - (instancetype)initWithBookmark:(OCBookmark *)bookmark NS_DESIGNATED_INITIALIZER;
 
-#pragma mark - Open & Close
+// MARK: - Open & Close
 - (void)openWithCompletionHandler:(nullable OCCompletionHandler)completionHandler; //!< Opens the vault and its components
 - (void)closeWithCompletionHandler:(nullable OCCompletionHandler)completionHandler; //!< Closes the vault and its components
 
-#pragma mark - Offline operations
+// MARK: - Offline operations
 - (void)compactWithSelector:(nullable OCVaultCompactSelector)selector completionHandler:(nullable OCCompletionHandler)completionHandler; //!< Compacts the vaults contents, disposing of unneeded files. If a selector is provided, only files for which it ALSO returns YES are disposed off.
 - (void)eraseWithCompletionHandler:(nullable OCCompletionHandler)completionHandler; //!< Completely erases the vaults contents.
 
-#pragma mark - Wiping
+// MARK: - Wiping
 - (void)wipeItemAtURL:(NSURL *)itemURL returnAfterMove:(BOOL)returnAfterMove withCompletionHandler:(nullable OCCompletionHandler)inCompletionHandler; //!< Moves the filesystem item (file/folder) into a special to-be-wiped folder, then deletes it there. If the app is terminated while at it, the filesystem item to wipe will be deleted at the next call of -emptyWipeFoldersWithCompletionHandler:
 - (void)emptyWipeFoldersWithCompletionHandler:(void(^)(NSError * _Nullable error))completionHandler; //!< Deletes the contents of the vault's wipe folders.
 
-#pragma mark - Drives
+// MARK: - Drives
 @property(strong,readonly,nonatomic) NSArray<OCDrive *> *activeDrives; //!< All drives returned by the server
 @property(strong,readonly,nonatomic) NSArray<OCDrive *> *subscribedDrives; //!< All drives the user is subscribed to
 @property(strong,readonly,nonatomic) NSArray<OCDrive *> *disabledDrives; //!< All disabled drives
@@ -204,7 +211,7 @@ typedef NSDictionary<OCVaultDriveMetadataKey,id>* OCVaultDriveMetadata; //!< Typ
 
 - (void)eraseDrive:(OCDriveID)driveID withCompletionHandler:(nullable OCCompletionHandler)completionHandler; //!< Completely erases the contents of a drive.
 
-#pragma mark - URL and path builders
+// MARK: - URL and path builders
 - (nullable NSURL *)localDriveRootURLForDriveID:(nullable OCDriveID)driveID; //!< Returns the root folder for the drive with ID driveID
 - (nullable NSURL *)localURLForItem:(OCItem *)item; //!< Builds the URL to where an item should be stored. Follows <filesRootURL>/<localID>/<fileName> pattern.
 - (nullable NSURL *)localFolderURLForItem:(OCItem *)item; //!< Builds the URL to where an item's folder should be stored. Follows <filesRootURL>/<localID>/ pattern.
@@ -218,13 +225,13 @@ typedef NSDictionary<OCVaultDriveMetadataKey,id>* OCVaultDriveMetadata; //!< Typ
 
 @property(nullable,readonly,nonatomic,class) NSURL *httpPipelineRootURL;
 
-#pragma mark - URL/path parser
+// MARK: - URL/path parser
 + (nullable OCVaultLocation *)locationForURL:(NSURL *)url;
 + (nullable NSURL *)urlForLocation:(OCVaultLocation *)location;
 
 @end
 
-#pragma mark - VFS
+// MARK: - VFS
 @interface OCVault (VFSExtras)
 
 @property(strong,nullable,readonly,nonatomic) OCVFSCore *vfs; //!< Returns the VFS for the vault, if any. Requires implementation of the OCVaultVFSProvider protocol in an OCVault category.
