@@ -17,6 +17,7 @@ To be able to provide this functionality, the SDK also includes a rich set of ge
 - a [SQLite framework](../ownCloudSDK/Vaults/Database/SQLite) supporting transactions, schema versioning and migration
 - a class to manage [TLS certificates](../ownCloudSDK/Security) with [extensions](../ownCloudUI) supporting extracting, diffing, viewing metadata as well as implementing policy-driven alerts on unexpected certificate changes
 - a complete [logging system](../ownCloudSDK/Logging) capable of deriving additional information from it surrounding code
+- a policy-based [password generator + validator](../ownCloudSDK/Password%20Policy/)
 - a [code generator](../tools/ocapigen) to generate and update Objective-C classes for web APIs based on a YAML definition, with support for user-provided datatypes, overrides and additional code generation backends
 
 ## Principles
