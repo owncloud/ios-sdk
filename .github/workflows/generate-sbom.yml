@@ -7,6 +7,7 @@ on:
       - master
       - feature/*
       - fix/*
+      - license-change/*
   workflow_dispatch:
     inputs:
       force_refresh:
@@ -119,7 +120,10 @@ jobs:
             jq '.components[] |= 
                 (if .name == "SHA3IUF" 
                  then . + {
-                   licenses: [{license: {id: "MIT", "url": "https://github.com/brainhub/SHA3IUF/blob/fc8504750a5c2174a1874094dd05e6a0d8797753/LICENSE"}}],
+                   licenses: [{license: {
+                     id: "MIT", acknowledgement: "concluded",
+                     url: "https://github.com/brainhub/SHA3IUF/blob/fc8504750a5c2174a1874094dd05e6a0d8797753/LICENSE"
+                   }}],
                    externalReferences: ([.externalReferences[]?] + 
                      [{type: "vcs", url: "https://github.com/brainhub/SHA3IUF.git"}]),
                    type: "library",
@@ -137,7 +141,10 @@ jobs:
                 if .group == "github.com/krzyzanowskim"
                    and .name == "OpenSSL"
                 then . + {
-                    licenses: [{license: {id: "Apache-2.0", "url": "https://github.com/krzyzanowskim/OpenSSL/blob/\(.version)/LICENSE.txt"}}],
+                    licenses: [{license: {
+                      id: "Apache-2.0", acknowledgement: "concluded",
+                      url: "https://github.com/krzyzanowskim/OpenSSL/blob/\(.version)/LICENSE.txt"
+                    }}],
                     supplier: {
                         name: "Marcin Krzyżanowski",
                         url: ["https://github.com/krzyzanowskim"]
@@ -303,9 +310,12 @@ jobs:
             # Publish the full, unstripped CycloneDX SBOM.
             mv sbom-tmp.cdx.json sbom.cdx.json
 
-            # Generate SPDX3 from the published CycloneDX SBOM.
+            # Keep scanner evidence in CycloneDX without promoting it to a
+            # second declared license during SPDX conversion.
+            jq -e 'del(.metadata.component.evidence.licenses, .components[].evidence.licenses)' \
+              sbom.cdx.json > sbom-tmp.cdx.json
             cdx-convert \
-              -i sbom.cdx.json \
+              -i sbom-tmp.cdx.json \
               -o sbom.spdx3.json \
               --format spdx
 
